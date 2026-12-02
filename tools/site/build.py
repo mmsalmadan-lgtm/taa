@@ -653,10 +653,9 @@ price = f"""
     <ol class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
 
     <div class="q" id="s-have">
-      <h2>ما نوع مشروعك؟</h2><p>اختر ما يصف مشروعك.</p>
-      <div class="opts">
-        <button class="opt" data-go="land"><b>أرض أريد بناءها</b><span>أعمال العظم من تجهيز الأرض إلى سترة السطح والسور.</span>{ARROW}</button>
-        <button class="opt" data-go="finq"><b>مبنى عظم أريد تشطيبه</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
+      <div class="opts" role="group" aria-label="نوع العمل">
+        <button class="opt" data-go="land"><b>بناء الهيكل الخرساني (العظم)</b><span>من تجهيز الأرض إلى سترة السطح والسور.</span>{ARROW}</button>
+        <button class="opt" data-go="finq"><b>أعمال التشطيبات</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
       </div>
     </div>
 
