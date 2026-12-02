@@ -245,6 +245,20 @@ fieldset.field{border:0;margin:0;padding:0}
 .matq{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}.matq legend{font-weight:600;margin-bottom:8px}
 .matq span{display:block;padding:16px 16px;border:1.5px solid var(--line-2);border-radius:10px}
 .matq input:checked+span{border-color:var(--navy);background:var(--concrete)}
+.sumc{border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:24px;background:var(--concrete)}
+.sumh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.sumc small{color:var(--muted);font-size:15px}.sumc h3{font-size:22px;margin:0;line-height:1.4}
+.chg{font:inherit;font-size:17px;font-weight:600;color:var(--navy);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.sumchips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sumchips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-size:15px}
+.askh h3{font-size:28px;margin:0;line-height:1.25}.askh p{margin:8px 0 0;color:var(--muted)}
+.tel{display:flex;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;overflow:hidden}.tel:focus-within{border-color:var(--navy)}
+.tel span{display:flex;align-items:center;padding:0 16px;background:var(--concrete);color:var(--muted);font-size:19px;border-inline-end:1px solid var(--line)}
+.field .tel input{border:0;border-radius:0;letter-spacing:.04em}
+.hint{margin:0;font-size:15px;color:var(--muted)}.ferr{margin:0;font-size:15px;font-weight:600;color:var(--red)}.ferr:empty{display:none}
+.field.bad input{border-color:var(--red)}.field.bad .tel{border-color:var(--red)}
+.addnote summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center;list-style:none}.addnote summary::-webkit-details-marker{display:none}.addnote[open] summary{margin-bottom:8px}.addnote summary::before{content:"+";color:var(--red);font-size:22px;margin-inline-end:8px}.addnote[open] summary::before{content:"−"}.chipq.field label{font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.next{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;counter-reset:n}
+.next li{counter-increment:n;display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink-2)}.next li::before{content:counter(n);width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
 .rec{border:1px solid var(--navy);border-radius:10px;padding:32px;position:relative;margin-bottom:24px}
 .rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--red) 70% 100%);border-radius:10px 10px 0 0}
 .rec small{color:var(--red);font-weight:600}.rec h3{font-size:28px;margin:4px 0 8px}
@@ -400,17 +414,23 @@ footer{background:var(--navy);color:#fff;padding:80px 0 24px;font-size:17px}
     </div>
 
     <div class="q" id="s-info" hidden>
-      <div class="rec"><small>باقتك</small><h3 id="rec-t"></h3><ul class="ticks" id="rec-l"></ul></div>
+      <div class="sumc"><div class="sumh"><div><small>طلبك</small><h3 id="rec-t"></h3></div><button class="chg" type="button" data-back>تغيير</button></div><ul class="sumchips" id="rec-l"></ul></div>
       <form class="ask" id="info" novalidate>
-        <h3 style="font-size:28px;margin:0">بياناتك</h3><p style="margin:0;color:var(--muted)">نرسل لك رابطاً تتابع فيه طلبك خطوة بخطوة، ويظهر لك فيه السعر بعد اعتماد المهندس.</p>
-        <div class="field"><label for="w-name">الاسم</label><input id="w-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="w-phone">رقم الجوال (واتساب)</label><input id="w-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:right" required></div>
-        <div class="field"><label for="w-loc">موقع الأرض</label><input id="w-loc" name="loc" placeholder="الحي والمدينة" required></div>
-        <div class="field"><label for="w-note">ملاحظات (اختياري)</label><textarea id="w-note" name="note" placeholder="عدد الأدوار، الملحق، أي تفاصيل تفيدنا"></textarea></div>
+        <div class="askh"><h3>بيانات التواصل</h3><p>لنرسل لك السعر ورابطاً تتابع فيه طلبك.</p></div>
+        <div class="field"><label for="w-name">الاسم الكامل</label><input id="w-name" name="name" autocomplete="name" aria-describedby="e-name" required><p class="ferr" id="e-name"></p></div>
+        <div class="field"><label for="w-phone">رقم الجوال</label>
+          <div class="tel" dir="ltr"><span aria-hidden="true">+966</span><input id="w-phone" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" maxlength="12" aria-describedby="h-phone e-phone" required></div>
+          <p class="hint" id="h-phone">نتواصل معك عبر واتساب على هذا الرقم.</p><p class="ferr" id="e-phone"></p></div>
+        <fieldset class="field chipq"><legend>مدينة الأرض</legend>
+          <label><input type="radio" name="city" value="الخبر"><span>الخبر</span></label><label><input type="radio" name="city" value="الدمام"><span>الدمام</span></label><label><input type="radio" name="city" value="الظهران"><span>الظهران</span></label><label><input type="radio" name="city" value="القطيف"><span>القطيف</span></label><label><input type="radio" name="city" value="سيهات"><span>سيهات</span></label><label><input type="radio" name="city" value=""><span>مدينة أخرى</span></label>
+        </fieldset>
+        <div class="field"><label for="w-loc" id="l-loc">الحي</label><input id="w-loc" name="loc" autocomplete="address-level3" placeholder="مثال: حي الشراع" aria-describedby="e-loc" required><p class="ferr" id="e-loc"></p></div>
+        <details class="addnote"><summary>أضف ملاحظة (اختياري)</summary><div class="field"><label for="w-note" class="sr">ملاحظة</label><textarea id="w-note" name="note" placeholder="أي تفاصيل تفيد المهندس، مثل منسوب الأرض أو موعد البدء المتوقع"></textarea></div></details>
         <div class="hp" aria-hidden="true"><label>اتركه فارغاً<input name="hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="info-err" role="alert"></p>
-        <button class="btn red" type="submit" style="justify-content:center">متابعة إلى رفع المخططات</button>
-        <p class="fine">نستخدم رقمك للتواصل بخصوص طلبك فقط. <a href="../index.html#privacy">الخصوصية</a></p>
+        <button class="btn red" type="submit" style="justify-content:center">التالي: رفع المخططات</button>
+        <ol class="next"><li>ترفع مخططاتك</li><li>يراجعها المهندس ويسعّر مشروعك</li><li>يصلك السعر خلال 24 ساعة</li></ol>
+        <p class="fine">نستخدم بياناتك للتواصل بخصوص طلبك فقط. <a href="../index.html#privacy">الخصوصية</a></p>
       </form>
       <button class="back" data-back>رجوع</button>
     </div>
@@ -480,7 +500,8 @@ var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
 function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
-function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;$('rec-l').innerHTML=PK[p].l.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
+var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
+function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){FITSEEN=1;show('s-strpk')}else if(g==='spk')show('s-spk');else if(g==='finq')show('s-fin');else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
 var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8},LD={l1:250,l2:350,l3:450,l4:600,l5:800};
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
@@ -501,14 +522,19 @@ $('s-items').addEventListener('change',function(){$('items-err').textContent=''}
  sel={items:it,mat:m.value};PK.fi.l=[it.map(function(k){return IT[k]}).join('، '),m.value==='company'?'مع المواد: المقاول يورّد وينفّذ':'مصنعية فقط: المواد من المالك'];pick('fi')});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){hist.pop();show(hist.pop()||'s-have')})});
 function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
+document.querySelectorAll('[name=city]').forEach(function(r){r.addEventListener('change',function(){var o=r.value==='';$('l-loc').textContent=o?'المدينة والحي':'الحي';$('w-loc').placeholder=o?'مثال: الجبيل، حي الفناتير':'مثال: حي الشراع';$('w-loc').focus()})});
+function ferr(id,m){var e=$('e-'+id);e.textContent=m||'';e.parentNode.classList.toggle('bad',!!m);return !!m}
 $('info').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return (f.elements[n].value||'').trim()};var err=$('info-err');err.textContent='';
- if(v('name').length<2)return err.textContent='اكتب الاسم';
- if(!/^(?:\+?966|0)?5\d{8}$/.test(v('phone').replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)})))return err.textContent='رقم الجوال غير صحيح — مثال: 05XXXXXXXX';
- if(v('loc').length<3)return err.textContent='اكتب الحي والمدينة';
+ var ph=v('phone').replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/^(\+?966|0)/,''),city=(f.querySelector('[name=city]:checked')||{value:null}).value,bad=0;
+ bad+=ferr('name',v('name').length<2?'اكتب اسمك':'');
+ bad+=ferr('phone',/^5\d{8}$/.test(ph)?'':'اكتب رقم جوال سعودي من 9 أرقام يبدأ بـ 5');
+ bad+=ferr('loc',city===null?'اختر مدينة الأرض أولاً':v('loc').length<2?(city?'اكتب اسم الحي':'اكتب المدينة والحي'):'');
+ if(bad){var fe=f.querySelector('.bad input');if(fe)fe.focus();return}
+ var loc=city?v('loc')+'، '+city:v('loc');
  var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';
- call({op:'start',pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,name:v('name'),phone:v('phone'),loc:v('loc'),note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='متابعة إلى رفع المخططات';
+ call({op:'start',pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,name:v('name'),phone:'0'+ph,loc:loc,note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='التالي: رفع المخططات';
   if(j._s!==200||!j.token){err.textContent=j.error||'تعذّر الحفظ — حاول مرة أخرى';return}
-  token=j.token;no=j.no;need();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='متابعة إلى رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
+  token=j.token;no=j.no;need();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
 function guess(n){n=n.toLowerCase();var a=/arch|معمار/.test(n),s=/(^|[^a-z])str|structur|انشا|إنشا/.test(n);if(a&&s)return 'archstr';if(a)return 'arch';if(s)return 'str';if(/soil|geotech|تربة|تربه/.test(n))return 'soil';if(/elec|كهرب/.test(n))return 'elec';if(/plm|plumb|سباك/.test(n))return 'plumb';if(/\.(jpe?g|png|webp|heic)$/.test(n))return 'photos';return 'other'}
 function covered(k){return files.some(function(f){return f.ok&&(f.kind===k||(f.kind==='archstr'&&(k==='arch'||k==='str')))})}
 function need(){$('need').innerHTML=PK[pkg].need.map(function(k){return '<li class="'+(covered(k)?'ok':'')+'">'+(covered(k)?'✓ ':'')+DOC[k]+'</li>'}).join('');$('send').disabled=!files.some(function(f){return f.ok})||files.some(function(f){return f.busy})}
