@@ -269,6 +269,19 @@ fieldset.field{border:0;margin:0;padding:0}
 .drop b{display:block;font-size:var(--fs-body)}.drop span{color:var(--muted);font-size:var(--fs-body)}
 .need{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-4);padding:0;list-style:none}
 .need li{font-size:var(--fs-body);padding:var(--s-1) var(--s-4);border-radius:var(--r-pill);background:var(--surface-2);color:var(--text)}.need li.ok{background:#e6f4ea;color:#1e6b34}
+.cnt{display:grid;gap:var(--s-2);margin:0 0 var(--s-4)}.cnt b{font-size:var(--fs-body)}
+.slots{list-style:none;margin:0 0 var(--s-4);padding:0;display:grid;gap:var(--s-2)}
+.slot{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-4);display:grid;gap:var(--s-2);background:var(--surface)}
+.slot.ok{border-color:#9fd1ad;background:#f3faf5}.slot.later{background:var(--surface-2)}.slot.over{border-color:var(--navy)}
+.slot-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s-2)}
+.slot-h b{font-size:var(--fs-body)}.slot-h small{font-size:var(--fs-sm);color:var(--muted)}.slot.ok .slot-h small{color:#1e6b34;font-weight:600}
+.slot-a{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.slot-a label.up{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border-radius:var(--r-sm);background:var(--navy);color:#fff;font-weight:600;font-size:var(--fs-sm);cursor:pointer}
+.slot-a label.up:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.slot-a .lt{font:inherit;font-size:var(--fs-sm);background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;padding:0 var(--s-2)}
+.slot-a .both{display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm);color:var(--muted)}
+.sfiles{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}.sfiles li{display:grid;gap:var(--s-1)}
+.sfiles .nm{font-size:var(--fs-sm);overflow-wrap:anywhere}.sfiles .st{font-size:var(--fs-sm);color:var(--muted)}.sfiles .st.bad{color:var(--primary)}.sfiles .st.ok{color:#1e6b34}
 .files{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2)}
 .files li{display:grid;grid-template-columns:1fr auto;gap:var(--s-2) var(--s-4);align-items:center;padding:var(--s-4) var(--s-4);border:1px solid var(--line);border-radius:var(--r-sm)}
 .files .nm{font-weight:600;overflow-wrap:anywhere}.files select{font:inherit;font-size:var(--fs-body);padding:var(--s-2) var(--s-2);border:1px solid var(--line-2);border-radius:var(--r-sm)}
@@ -436,13 +449,13 @@ footer{background:var(--navy);color:#fff;padding:var(--s-20) 0 var(--s-6);font-s
     </div>
 
     <div class="q" id="s-files" hidden>
-      <h2>ارفع المخططات</h2><p>PDF أو DWG أو صور، حتى 15 ميجا للملف.</p>
-      <ul class="need" id="need"></ul>
-      <label class="drop" id="drop"><input type="file" id="pick" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden><b>اختر الملفات أو اسحبها هنا</b><span>ارفع كل مخطط في ملف، أو المعماري والإنشائي معاً</span></label>
-      <ul class="files" id="flist"></ul>
-      <p class="err" id="files-err" role="alert" style="margin-top:var(--s-4)"></p>
-      <button class="btn red" id="send" type="button" style="justify-content:center;width:100%;margin-top:var(--s-2)" disabled>إرسال الطلب</button>
-      <p class="fine" style="margin-top:var(--s-2)">لا تتوفر لديك كل المخططات؟ أرسل الموجود، ونتواصل معك بخصوص الباقي.</p>
+      <h2>ارفع المخططات</h2><p>ملف لكل مخطط: PDF أو DWG أو صورة، حتى 15 ميجا للملف.</p>
+      <div class="cnt"><b id="cnt"></b><span class="bar2"><i id="cnt-bar"></i></span></div>
+      <ul class="slots" id="slots"></ul>
+      <p class="err" id="files-err" role="alert"></p>
+      <button class="btn red" id="send" type="button" style="justify-content:center;width:100%" disabled>أرسل الطلب</button>
+      <p class="fine" style="margin-top:var(--s-2)">ما ليس عندك الآن أرسله لاحقاً على واتساب، ونكمل التسعير بما وصلنا.</p>
+      <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q done" id="s-done" hidden>
@@ -534,16 +547,30 @@ $('info').addEventListener('submit',function(e){e.preventDefault();var f=e.targe
  var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';
  call({op:'start',pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,name:v('name')+' '+v('fam'),phone:'0'+ph,loc:loc,note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='التالي: رفع المخططات';
   if(j._s!==200||!j.token){err.textContent=j.error||'تعذّر الحفظ — حاول مرة أخرى';return}
-  token=j.token;no=j.no;need();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
+  token=j.token;no=j.no;drawSlots();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
 function guess(n){n=n.toLowerCase();var a=/arch|معمار/.test(n),s=/(^|[^a-z])str|structur|انشا|إنشا/.test(n);if(a&&s)return 'archstr';if(a)return 'arch';if(s)return 'str';if(/soil|geotech|تربة|تربه/.test(n))return 'soil';if(/elec|كهرب/.test(n))return 'elec';if(/plm|plumb|سباك/.test(n))return 'plumb';if(/\.(jpe?g|png|webp|heic)$/.test(n))return 'photos';return 'other'}
+var SLOTS={p1:['arch','str','elec','plumb','soil'],p2:['arch','str','soil','elec','plumb'],p3:['arch','str','soil','elec','plumb']},OPT={p1:['soil']},later={};
+function slotsOf(){return (SLOTS[pkg]||['arch','elec','plumb']).concat(['other'])}
+function reqOf(){return slotsOf().filter(function(k){return k!=='other'&&(OPT[pkg]||[]).indexOf(k)<0})}
 function covered(k){return files.some(function(f){return f.ok&&(f.kind===k||(f.kind==='archstr'&&(k==='arch'||k==='str')))})}
-function need(){$('need').innerHTML=PK[pkg].need.map(function(k){return '<li class="'+(covered(k)?'ok':'')+'">'+(covered(k)?'✓ ':'')+DOC[k]+'</li>'}).join('');$('send').disabled=!files.some(function(f){return f.ok})||files.some(function(f){return f.busy})}
-function opts(sel){return Object.keys(DOC).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+DOC[k]+'</option>'}).join('')}
-function add(list){[].slice.call(list).forEach(function(file){
- var f={file:file,kind:guess(file.name),busy:true,ok:false},li=document.createElement('li');
- li.innerHTML='<span class="nm"></span><select aria-label="نوع الملف">'+opts(f.kind)+'</select><span class="bar2"><i></i></span><span class="st">جاري الرفع…</span>';
- li.querySelector('.nm').textContent=file.name;f.li=li;files.push(f);$('flist').appendChild(li);
- li.querySelector('select').addEventListener('change',function(ev){f.kind=ev.target.value;need()});need();
+function drawSlots(){$('slots').innerHTML=slotsOf().map(function(k){var req=reqOf().indexOf(k)>=0;
+ return '<li class="slot" data-k="'+k+'"><div class="slot-h"><b>'+(k==='other'?'ملفات أخرى':DOC[k])+'</b><small></small></div><ul class="sfiles"></ul><div class="slot-a"><label class="up"><input type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden data-k="'+k+'"><span>ارفع</span></label>'+(req?'<button class="lt" type="button" data-later="'+k+'">ليس عندي الآن</button>':'')+(k==='arch'?'<label class="both"><input type="checkbox" id="both"> الملف فيه الإنشائي أيضاً</label>':'')+'</div></li>'}).join('');
+ [].slice.call($('slots').querySelectorAll('input[type=file]')).forEach(function(inp){inp.addEventListener('change',function(e){add(e.target.files,inp.dataset.k);e.target.value=''})});
+ [].slice.call($('slots').querySelectorAll('[data-later]')).forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.later;later[k]=!later[k];need()})});
+ [].slice.call($('slots').querySelectorAll('.slot')).forEach(function(li){['dragenter','dragover'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.add('over')})});['dragleave','drop'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.remove('over')})});li.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files,li.dataset.k)})});
+ need()}
+function need(){var req=reqOf(),done=req.filter(covered).length;
+ [].slice.call(document.querySelectorAll('.slot')).forEach(function(li){var k=li.dataset.k,c=k==='other'?files.some(function(f){return f.ok&&f.kind==='other'}):covered(k),lt=!c&&later[k];
+  li.classList.toggle('ok',c);li.classList.toggle('later',!!lt);li.querySelector('small').textContent=c?(k==='str'&&!files.some(function(f){return f.ok&&f.kind==='str'})?'✓ ضمن ملف المعماري':'✓ وصل'):lt?'ترسله لاحقاً':k==='other'?'اختياري':(OPT[pkg]||[]).indexOf(k)>=0?'إن وجد':'';
+  var b=li.querySelector('[data-later]');if(b){b.hidden=c;b.textContent=lt?'تراجع':'ليس عندي الآن'}
+  var up=li.querySelector('.up span');if(up)up.textContent=c?'أضف ملفاً':'ارفع'});
+ $('cnt').textContent=done+' من '+req.length+' وصلت';$('cnt-bar').style.width=Math.round(100*done/req.length)+'%';
+ var ok=files.some(function(f){return f.ok}),busy=files.some(function(f){return f.busy});$('send').disabled=!ok||busy;$('send').textContent=done===req.length?'أرسل الطلب':'أرسل الموجود'}
+function add(list,k){[].slice.call(list).forEach(function(file){
+ var kk=k==='arch'&&$('both')&&$('both').checked?'archstr':k==='other'?guess(file.name):k;if(k==='other'&&['arch','str','archstr','soil','elec','plumb'].indexOf(kk)>=0)kk='other';
+ var f={file:file,kind:kk,busy:true,ok:false},li=document.createElement('li');
+ li.innerHTML='<span class="nm"></span><span class="bar2"><i></i></span><span class="st">جاري الرفع…</span>';
+ li.querySelector('.nm').textContent=file.name;f.li=li;files.push(f);document.querySelector('.slot[data-k="'+k+'"] .sfiles').appendChild(li);need();
  queue=queue.then(function(){return up(f)});})}
 var queue=Promise.resolve();
 function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i');
@@ -553,11 +580,9 @@ function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i'
  return new Promise(function(res){var rd=new FileReader();rd.onload=function(){bar.style.width='60%';var b64=String(rd.result).split(',')[1]||'';
   call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
   rd.onerror=function(){f.busy=false;st.textContent='تعذّر قراءة الملف';st.className='st bad';need();res()};rd.readAsDataURL(f.file)})}
-$('pick').addEventListener('change',function(e){add(e.target.files);e.target.value=''});
-var drop=$('drop');['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
- queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='إرسال الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك فريق العناية بالعملاء بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تتابع فيه طلبك خطوة بخطوة، ويظهر لك فيه السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+ queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
+  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك فريق العناية بالعملاء بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تتابع فيه طلبك خطوة بخطوة، ويظهر لك فيه السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 show('s-have');hist=['s-have'];
 })();
 </script>
