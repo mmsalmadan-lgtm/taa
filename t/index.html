@@ -53,6 +53,7 @@ header span{font-size:15px;color:var(--muted)}
 h2{font-size:22px;margin:0 0 8px;line-height:1.4}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+.vd{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--ink)}.vd.x{color:var(--red)}
 </style>
 </head>
 <body>
@@ -78,6 +79,7 @@ function steps(){var done=D.steps.filter(function(s){return s.st==='done'}).leng
 function who(){return '<div class="who"><span class="av" aria-hidden="true">'+esc((D.sales.name||'م').trim().charAt(0))+'</span><div><small style="color:var(--muted)">ممثل المبيعات</small><b style="display:block">'+esc(D.sales.name)+'</b></div><a href="https://wa.me/966'+D.sales.phone.slice(1)+'">تواصل</a></div>'}
 function price(){var p=D.price;
  return '<div class="card"><p class="lbl">المبلغ الإجمالي شامل الضريبة</p><p class="big">'+fmt(p.total)+' <span style="font-size:28px">'+SAR+'</span></p><p class="lbl">سعر إجمالي حسب التصميم المعتمد</p>'
+ +(p.validUntil?(p.expired?'<p class="vd x">انتهت صلاحية هذا السعر. تواصل مع '+esc(D.sales.name)+' لتحديثه.</p>':'<p class="vd">السعر صالح حتى '+new Date(p.validUntil).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+'</p>'):'')
  +'<div class="two">'+(p.months?'<div><small class="lbl">المدة</small><b>'+p.months+(p.months>10?' شهراً':' شهور')+'</b></div>':'')+'<div><small class="lbl">الضمان</small><b>'+esc(p.warranty)+'</b></div></div>'
  +(p.chips.length?'<p class="lbl">يشمل السعر</p><ul class="chips">'+p.chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
  +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
@@ -87,7 +89,7 @@ function files(){var o=D.offer;if(!o)return'';
   return '<label>'+(x.paid?'<input type="checkbox" checked disabled>':'<input type="checkbox" data-k="'+x.k+'"'+(pick[x.k]?' checked':'')+'>')+'<span>'+esc(x.t)+'</span>'+r+'</label>'}).join('');
  var unpaid=o.items.filter(function(x){return !x.paid}),allLeft=Math.max(0,o.bundle-o.paidAmount);
  return '<div class="card" id="files"><h2>الدراسة الهندسية لمشروعك</h2><p class="lbl">الملفات التي بنينا عليها السعر. اختر ما تحتاجه، أو احصل عليها كلها بسعر أقل.</p><div class="menu">'+it+'</div>'
- +(unpaid.length?'<div class="bundle"><div class="r"><b>الملف الهندسي الكامل</b><s>'+fmt(o.sum)+'</s></div><p class="v">'+fmt(o.paidAmount?Math.min(allLeft,unpaid.reduce(function(s,x){return s+x.p},0)):o.bundle)+' '+SAR+'</p><small>'+(o.paidAmount?'المتبقي من سعر الملف الكامل':'الملفات الخمسة معاً — توفّر '+fmt(o.sum-o.bundle))+'</small></div>'
+ +(unpaid.length?'<div class="bundle"><div class="r"><b>الملف الهندسي الكامل</b><s>'+fmt(o.sum)+'</s></div><p class="v">'+fmt(o.paidAmount?Math.min(allLeft,unpaid.reduce(function(s,x){return s+x.p},0)):o.bundle)+' '+SAR+'</p><small>'+(o.paidAmount?'المتبقي من سعر الملف الكامل':'الملفات الخمسة معاً — توفّر '+fmt(o.sum-o.bundle)+' '+SAR)+'</small>'+(D.price&&D.price.total>0&&!o.paidAmount?'<small>أي '+(Math.ceil(o.bundle/D.price.total*1000)/10)+'% فقط من قيمة مشروعك.</small>':'')+'</div>'
  +'<div style="display:grid;gap:8px"><button class="btn red" id="buy-all">احصل على الملف الكامل</button><button class="btn line" id="buy-pick" disabled>ادفع للملفات التي اخترتها</button></div>':'<p class="lbl">دفعت رسوم جميع الملفات ✓</p>')
  +'<p class="note">تُخصم رسوم الملفات كاملة من قيمة العقد عند توقيعه معنا.</p><p class="err" id="buy-m" role="status"></p>'
  +(o.pending?'<p class="note">طلبت ملفات بقيمة '+fmt(o.pending.amount)+' '+SAR+'، ويتواصل معك '+esc(D.sales.name)+' لإتمام الدفع.</p>':'')+'</div>'}
