@@ -222,6 +222,14 @@ fieldset.field{border:0;margin:0;padding:0}
 .fpk .ex{margin:0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
 .fpk .btn{justify-content:center;margin-top:4px}
 .fnote{color:var(--muted);font-size:15px;margin:18px 0 0}
+.chk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+.chk label,.matq label{cursor:pointer}.chk input,.matq input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{display:inline-block;padding:10px 18px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:500;min-height:44px;line-height:22px}
+.chk input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chk input:focus-visible+span,.matq input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.matq{border:0;padding:0;margin:0 0 18px;display:grid;gap:10px}.matq legend{font-weight:600;margin-bottom:8px}
+.matq span{display:block;padding:14px 18px;border:1.5px solid var(--line-2);border-radius:10px}
+.matq input:checked+span{border-color:var(--navy);background:var(--concrete)}
 .rec{border:1px solid var(--navy);border-radius:10px;padding:30px;position:relative;margin-bottom:22px}
 .rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--red) 70% 100%);border-radius:10px 10px 0 0}
 .rec small{color:var(--red);font-weight:600}.rec h3{font-size:26px;margin:4px 0 10px}
