@@ -199,6 +199,36 @@ fieldset.field{border:0;margin:0;padding:0}
 .has-preview .phead{padding-top:200px}
 .phead h1{font-size:clamp(36px,5vw,68px);line-height:1.12;margin:0 0 16px;font-weight:700}
 .phead p{color:var(--muted);font-size:19px;max-width:38em;margin:0}
+
+/* pricing tool */
+.tool{max-width:820px;margin:0 auto}
+.steps{display:flex;gap:6px;margin:0 0 34px;padding:0;list-style:none}
+.steps li{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps li.on{background:var(--navy)}.steps li.cur{background:var(--red)}
+.q h2{font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0 0 8px;font-weight:700}.q>p{color:var(--muted);margin:0 0 26px}
+.opts{display:grid;gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:22px 24px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--navy)}.opt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.opt b{font-size:19px;font-weight:600}.opt span{grid-column:1;color:var(--muted);font-size:15.5px;line-height:1.6}
+.opt svg{grid-row:1/span 2;grid-column:2;width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2}
+.back{all:unset;cursor:pointer;color:var(--muted);font-weight:500;font-size:15px;margin-top:22px;display:inline-block}.back:hover{color:var(--ink)}
+.rec{border:1px solid var(--navy);border-radius:10px;padding:30px;position:relative;margin-bottom:22px}
+.rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--red) 70% 100%);border-radius:10px 10px 0 0}
+.rec small{color:var(--red);font-weight:600}.rec h3{font-size:26px;margin:4px 0 10px}
+.err{color:var(--red);font-weight:500;margin:0;min-height:1.6em}
+.q [tabindex="-1"]:focus{outline:none}
+.drop{display:block;border:2px dashed var(--line-2);border-radius:10px;padding:34px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--navy);background:var(--concrete)}
+.drop b{display:block;font-size:18px}.drop span{color:var(--muted);font-size:15px}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.need li{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--concrete);color:var(--ink-2)}.need li.ok{background:#e6f4ea;color:#1e6b34}
+.files{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.files li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.files .nm{font-weight:500;overflow-wrap:anywhere}.files select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line-2);border-radius:8px}
+.files .st{grid-column:1/-1;font-size:13.5px;color:var(--muted)}.files .st.bad{color:var(--red)}.files .st.ok{color:#1e6b34}
+.bar2{height:4px;border-radius:2px;background:var(--line);overflow:hidden;grid-column:1/-1}.bar2 i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
+.done{text-align:center;padding:30px 0}.done .big{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin:12px 0}
+.done .no{display:inline-block;font-size:22px;font-weight:700;padding:6px 18px;border-radius:10px;background:var(--concrete);margin:6px 0 18px}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 /* footer */
 footer{background:var(--navy);color:#fff;padding:80px 0 26px;font-size:15px}
 .ft{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:44px}
@@ -228,7 +258,7 @@ var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e
 })();
 """
 
-def page(fname, title, desc, body, hero=True, current=None):
+def page(fname, title, desc, body, hero=True, current=None, extra=""):
     navlinks = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -251,14 +281,14 @@ def page(fname, title, desc, body, hero=True, current=None):
   <div class="wrap bar">
     <a class="logo" href="index.html" aria-label="مؤسسة طاء الرائدة — الرئيسية"><img class="lw" src="../assets/logo-white.png" alt="" width="73" height="50"><img class="ln" src="../assets/logo-navy.png" alt="مؤسسة طاء الرائدة" width="73" height="50"></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
-    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">{navlinks}<a class="cta" href="contact.html">اطلب عرض سعر</a></nav>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">{navlinks}<a class="cta" href="price.html">اطلب عرض سعر</a></nav>
   </div>
 </header>
 <main id="main">
 {body}
 </main>
 {FOOTER}
-<script>{JS}</script>
+<script>{JS}{extra}</script>
 </body>
 </html>"""
 
@@ -272,7 +302,7 @@ FOOTER = """<footer>
         <div class="reg"><img src="../vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
       <div><h4>الخدمات</h4><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
-      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
+      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
       <div><h4>تواصل معنا</h4><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
         <li><a href="https://wa.me/966534854554">مقاولو الباطن والمشتريات: <span class="ltr">0534854554</span></a></li>
@@ -307,7 +337,7 @@ home = f"""
     <p class="crumb">مقاول عام · المنطقة الشرقية</p>
     <h1 id="h1">نبني بيتك كما رُسم، مرحلةً مرحلة.</h1>
     <p class="lede">أعمال العظم والتشطيبات للفلل والمباني السكنية، وفق المخططات المعتمدة وتحت رقابة الاستشاري.</p>
-    <div class="btns"><a class="btn red" href="contact.html">اطلب عرض سعر {ARROW}</a><a class="btn line" href="projects.html">شاهد مشاريعنا</a></div>
+    <div class="btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn line" href="projects.html">شاهد مشاريعنا</a></div>
   </div>
 </section>
 <div class="paths" aria-label="من أين تبدأ؟">
@@ -373,7 +403,7 @@ home = f"""
   </div>
 </section>
 
-<div class="band"><div class="wrap"><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2><a class="btn" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
 """
 
 # ---------- structure ----------
@@ -427,7 +457,7 @@ structure = f"""
     </div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>أرسل مخططاتك ونعطيك سعراً للباقات الثلاث.</h2><a class="btn" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>أرسل مخططاتك ونعطيك سعراً للباقات الثلاث.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
 """
 
 # ---------- finishing ----------
@@ -452,7 +482,7 @@ finishing = f"""
 </section>
 <section class="grey">
   <div class="wrap">
-    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">المواد</p><h3>المواد من المالك أو من المقاول.</h3><p>في أغلب مشاريع التشطيب يورّد المالك المواد وننفّذ نحن. وإن رغبت يورّدها المقاول ضمن سقوف أسعار تختار منها مستوى التشطيب.</p><a class="more" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">المواد</p><h3>المواد من المالك أو من المقاول.</h3><p>في أغلب مشاريع التشطيب يورّد المالك المواد وننفّذ نحن. وإن رغبت يورّدها المقاول ضمن سقوف أسعار تختار منها مستوى التشطيب.</p><a class="more" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
   </div>
 </section>
 <section>
@@ -465,7 +495,7 @@ finishing = f"""
     </div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>حدّد البنود التي تحتاجها ونرسل لك السعر.</h2><a class="btn" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>حدّد البنود التي تحتاجها ونرسل لك السعر.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
 """
 
 # ---------- projects ----------
@@ -482,7 +512,7 @@ projects = f"""
     <div class="cards">{"".join(pcard(p,i+1) for i,p in enumerate(PROJECTS))}</div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>مشروعك القادم يبدأ بالمخططات.</h2><a class="btn" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>مشروعك القادم يبدأ بالمخططات.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
 """
 
 # ---------- one project (template) ----------
@@ -520,7 +550,7 @@ project = f"""
     </ol>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>تريد بيتاً مثله؟</h2><a class="btn" href="contact.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>تريد بيتاً مثله؟</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
 """
 
 # ---------- about ----------
@@ -576,7 +606,7 @@ join = f"""
 
 # ---------- contact ----------
 contact = f"""
-<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / تواصل معنا</p><h1>اطلب عرض سعر</h1><p>اكتب بيانات مشروعك، فتُفتح لك رسالة واتساب جاهزة إلى المبيعات، ثم أرفق المخططات فيها.</p></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / تواصل معنا</p><h1>تواصل معنا</h1><p>للاستفسارات العامة. لطلب عرض سعر استخدم <a href="price.html">صفحة طلب التسعير</a>.</p></div></div>
 <section>
   <div class="wrap">
     <div class="contact-grid">
@@ -602,6 +632,125 @@ contact = f"""
 </section>
 """
 
+price = f"""
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة لنعرف الباقة المناسبة، ثم ارفع مخططاتك. يُبنى السعر على مخططات مشروعك، ويراجعه مهندس قبل أن يصلك.</p></div></div>
+<section style="padding-top:56px">
+  <div class="wrap tool">
+    <ol class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+
+    <div class="q" id="s-have">
+      <h2>ماذا لديك الآن؟</h2><p>اختر ما يصف مشروعك.</p>
+      <div class="opts">
+        <button class="opt" data-go="land"><b>أرض أريد بناءها</b><span>أعمال العظم من تجهيز الأرض إلى سترة السطح والسور.</span>{ARROW}</button>
+        <button class="opt" data-go="fin"><b>مبنى عظم أريد تشطيبه</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
+      </div>
+    </div>
+
+    <div class="q" id="s-mat" hidden>
+      <h2>من يورّد مواد البناء؟</h2><p>الحديد والخرسانة والطابوق وبقية مواد العظم.</p>
+      <div class="opts">
+        <button class="opt" data-go="p1"><b>أنا أورّدها</b><span>ويتولى المقاول التنفيذ والإدارة، ويسلّمك حصر كميات كل مرحلة قبل بدئها.</span>{ARROW}</button>
+        <button class="opt" data-go="ground"><b>المقاول يورّدها</b><span>تنفيذ وتوريد وإدارة في عقد واحد.</span>{ARROW}</button>
+      </div>
+      <button class="back" data-back>رجوع</button>
+    </div>
+
+    <div class="q" id="s-ground" hidden>
+      <h2>هل تريد تجهيز الأرض ضمن العقد؟</h2><p>الحفر والإحلال والدفان.</p>
+      <div class="opts">
+        <button class="opt" data-go="p3"><b>نعم، ضمن العقد</b><span>المقاول يجهّز الأرض ثم ينفّذ ويورّد.</span>{ARROW}</button>
+        <button class="opt" data-go="p2"><b>لا، الأرض جاهزة أو سأجهّزها</b><span>يبدأ المقاول من القواعد.</span>{ARROW}</button>
+      </div>
+      <button class="back" data-back>رجوع</button>
+    </div>
+
+    <div class="q" id="s-info" hidden>
+      <div class="rec"><small>الباقة المناسبة لمشروعك</small><h3 id="rec-t"></h3><ul class="ticks" id="rec-l"></ul></div>
+      <form class="ask" id="info" novalidate>
+        <h3 style="font-size:22px;margin:0">بياناتك</h3>
+        <div class="field"><label for="w-name">الاسم</label><input id="w-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="w-phone">رقم الجوال (واتساب)</label><input id="w-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:right" required></div>
+        <div class="field"><label for="w-loc">موقع الأرض</label><input id="w-loc" name="loc" placeholder="الحي والمدينة" required></div>
+        <div class="field"><label for="w-note">ملاحظات (اختياري)</label><textarea id="w-note" name="note" placeholder="عدد الأدوار، الملحق، أي تفاصيل تفيدنا"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>اتركه فارغاً<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="info-err" role="alert"></p>
+        <button class="btn red" type="submit" style="justify-content:center">متابعة إلى رفع المخططات</button>
+        <p class="fine">نستخدم رقمك للتواصل بخصوص طلبك فقط. <a href="../index.html#privacy">الخصوصية</a></p>
+      </form>
+      <button class="back" data-back>رجوع</button>
+    </div>
+
+    <div class="q" id="s-files" hidden>
+      <h2>ارفع المخططات</h2><p>PDF أو DWG أو صور، حتى 15 ميجا للملف.</p>
+      <ul class="need" id="need"></ul>
+      <label class="drop" id="drop"><input type="file" id="pick" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden><b>اختر الملفات أو اسحبها هنا</b><span>ارفع كل مخطط في ملف، أو المعماري والإنشائي معاً</span></label>
+      <ul class="files" id="flist"></ul>
+      <p class="err" id="files-err" role="alert" style="margin-top:16px"></p>
+      <button class="btn red" id="send" type="button" style="justify-content:center;width:100%;margin-top:8px" disabled>إرسال الطلب</button>
+      <p class="fine" style="margin-top:10px">إذا ما عندك أحد المخططات الآن أرسل الموجود، ونتواصل معك بخصوص الباقي.</p>
+    </div>
+
+    <div class="q done" id="s-done" hidden>
+      <p class="eyebrow" style="justify-content:center">وصل طلبك</p>
+      <p class="big">شكراً لك.</p>
+      <p>رقم طلبك</p><span class="no" id="done-no"></span>
+      <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto 26px"></p>
+      <a class="btn ghost" href="index.html">العودة للرئيسية</a>
+    </div>
+  </div>
+</section>
+"""
+PRICE_JS = r"""
+(function(){
+var API='https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/web-lead';
+var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بنفسك','المقاول ينفّذ ويدير الموقع','حصر كميات كل مرحلة قبل بدئها'],need:['arch','str']},
+ p2:{t:'التنفيذ والتوريد والإدارة',l:['المقاول يورّد المواد وينفّذ','إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة','يبدأ من القواعد'],need:['arch','str','soil']},
+ p3:{t:'تجهيز الأرض والتنفيذ والتوريد والإدارة',l:['الحفر والإحلال والدفان','المقاول يورّد المواد وينفّذ','إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة'],need:['arch','str','soil']},
+ fin:{t:'التشطيبات',l:['تختار البنود التي تحتاجها','المصنعية بالمتر المربع أو بالنقطة','المواد من المالك أو من المقاول'],need:['arch']}};
+var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
+var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
+var $=function(id){return document.getElementById(id)};
+var STEP={'s-have':0,'s-mat':0,'s-ground':0,'s-info':1,'s-files':2,'s-done':3};
+function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<k?'on':i===k?'cur':''});var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
+function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;$('rec-l').innerHTML=PK[p].l.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land')show('s-mat');else if(g==='ground')show('s-ground');else pick(g)})});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){hist.pop();show(hist.pop()||'s-have')})});
+function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
+$('info').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return (f.elements[n].value||'').trim()};var err=$('info-err');err.textContent='';
+ if(v('name').length<2)return err.textContent='اكتب الاسم';
+ if(!/^(?:\+?966|0)?5\d{8}$/.test(v('phone').replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)})))return err.textContent='رقم الجوال غير صحيح — مثال: 05XXXXXXXX';
+ if(v('loc').length<3)return err.textContent='اكتب الحي والمدينة';
+ var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';
+ call({op:'start',pkg:pkg,name:v('name'),phone:v('phone'),loc:v('loc'),note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='متابعة إلى رفع المخططات';
+  if(j._s!==200||!j.token){err.textContent=j.error||'تعذّر الحفظ — حاول مرة أخرى';return}
+  token=j.token;no=j.no;need();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='متابعة إلى رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
+function guess(n){n=n.toLowerCase();var a=/arch|معمار/.test(n),s=/(^|[^a-z])str|structur|انشا|إنشا/.test(n);if(a&&s)return 'archstr';if(a)return 'arch';if(s)return 'str';if(/soil|geotech|تربة|تربه/.test(n))return 'soil';if(/elec|كهرب/.test(n))return 'elec';if(/plm|plumb|سباك/.test(n))return 'plumb';if(/\.(jpe?g|png|webp|heic)$/.test(n))return 'photos';return 'other'}
+function covered(k){return files.some(function(f){return f.ok&&(f.kind===k||(f.kind==='archstr'&&(k==='arch'||k==='str')))})}
+function need(){$('need').innerHTML=PK[pkg].need.map(function(k){return '<li class="'+(covered(k)?'ok':'')+'">'+(covered(k)?'✓ ':'')+DOC[k]+'</li>'}).join('');$('send').disabled=!files.some(function(f){return f.ok})||files.some(function(f){return f.busy})}
+function opts(sel){return Object.keys(DOC).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+DOC[k]+'</option>'}).join('')}
+function add(list){[].slice.call(list).forEach(function(file){
+ var f={file:file,kind:guess(file.name),busy:true,ok:false},li=document.createElement('li');
+ li.innerHTML='<span class="nm"></span><select aria-label="نوع الملف">'+opts(f.kind)+'</select><span class="bar2"><i></i></span><span class="st">جاري الرفع…</span>';
+ li.querySelector('.nm').textContent=file.name;f.li=li;files.push(f);$('flist').appendChild(li);
+ li.querySelector('select').addEventListener('change',function(ev){f.kind=ev.target.value;need()});need();
+ queue=queue.then(function(){return up(f)});})}
+var queue=Promise.resolve();
+function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i');
+ if(!/\.(pdf|dwg|dxf|jpe?g|png|webp|heic)$/i.test(f.file.name)){f.busy=false;st.textContent='نوع غير مدعوم — PDF أو DWG أو صور';st.className='st bad';need();return}
+ if(f.file.size>15*1024*1024){f.busy=false;st.textContent='أكبر من 15 ميجا — أرسله على واتساب 0573763445';st.className='st bad';need();return}
+ bar.style.width='30%';
+ return new Promise(function(res){var rd=new FileReader();rd.onload=function(){bar.style.width='60%';var b64=String(rd.result).split(',')[1]||'';
+  call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
+  rd.onerror=function(){f.busy=false;st.textContent='تعذّر قراءة الملف';st.className='st bad';need();res()};rd.readAsDataURL(f.file)})}
+$('pick').addEventListener('change',function(e){add(e.target.files);e.target.value=''});
+var drop=$('drop');['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
+$('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
+ queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='إرسال الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
+  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويصلك عرض السعر عبر واتساب خلال '+(j.days||5)+' أيام عمل إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+show('s-have');hist=['s-have'];
+})();
+"""
+
 PAGES = [
     ("index.html", "مؤسسة طاء الرائدة للمقاولات العامة", home, True),
     ("services-structure.html", "أعمال العظم | مؤسسة طاء الرائدة", structure, True),
@@ -610,9 +759,10 @@ PAGES = [
     ("project.html", "فيلا سكنية — الظهران | مؤسسة طاء الرائدة", project, True),
     ("about.html", "عن المؤسسة | مؤسسة طاء الرائدة", about, True),
     ("join.html", "اعمل معنا | مؤسسة طاء الرائدة", join, False),
-    ("contact.html", "اطلب عرض سعر | مؤسسة طاء الرائدة", contact, False),
+    ("contact.html", "تواصل معنا | مؤسسة طاء الرائدة", contact, False),
+    ("price.html", "اطلب عرض سعر | مؤسسة طاء الرائدة", price, False),
 ]
 for f, t, b, hero in PAGES:
     cur = f if f in dict(NAV) else ("projects.html" if f == "project.html" else None)
-    open(os.path.join(OUT, f), "w").write(page(f, t, "مؤسسة طاء الرائدة للمقاولات العامة — أعمال العظم والتشطيبات.", b, hero, cur))
+    open(os.path.join(OUT, f), "w").write(page(f, t, "مؤسسة طاء الرائدة للمقاولات العامة — أعمال العظم والتشطيبات.", b, hero, cur, PRICE_JS if f == "price.html" else ""))
 print("built", len(PAGES))
