@@ -402,7 +402,7 @@ $('pick').addEventListener('change',function(e){add(e.target.files);e.target.val
 var drop=$('drop');['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
  queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='إرسال الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويصلك عرض السعر عبر واتساب خلال '+(j.days||5)+' أيام عمل إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك ممثل المبيعات بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 show('s-have');hist=['s-have'];
 })();
 </script>
