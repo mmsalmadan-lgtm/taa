@@ -654,7 +654,7 @@ price = f"""
 <div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p></div></div>
 <section style="padding-top:56px">
   <div class="wrap tool">
-    <ol class="steps" aria-hidden="true"><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li><li><span>تم</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
+    <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
 
     <div class="q" id="s-have">
       <div class="opts" role="group" aria-label="نوع العمل">
@@ -789,7 +789,7 @@ var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي
 var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-have':0,'s-strpk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<k?'on':i===k?'cur':''});var X=['اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','الخطوة 2 من 3. بقي بعدها رفع المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
+function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;$('rec-l').innerHTML=PK[p].l.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land')show('s-strpk');else if(g==='finq')show('s-fin');else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
 var sel={items:[],mat:''};var IT={elec:'الكهرباء',plumb:'السباكة',plaster:'اللياسة',tile:'البلاط',paint:'الدهان',gypsum:'الجبس',insul:'العزل'};
