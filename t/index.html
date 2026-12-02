@@ -53,6 +53,7 @@ header span{font-size:15px;color:var(--muted)}
 h2{font-size:22px;margin:0 0 8px;line-height:1.4}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+.vd{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--ink)}.vd.x{color:var(--red)}
 </style>
 </head>
 <body>
@@ -78,6 +79,7 @@ function steps(){var done=D.steps.filter(function(s){return s.st==='done'}).leng
 function who(){return '<div class="who"><span class="av" aria-hidden="true">'+esc((D.sales.name||'م').trim().charAt(0))+'</span><div><small style="color:var(--muted)">ممثل المبيعات</small><b style="display:block">'+esc(D.sales.name)+'</b></div><a href="https://wa.me/966'+D.sales.phone.slice(1)+'">تواصل</a></div>'}
 function price(){var p=D.price;
  return '<div class="card"><p class="lbl">المبلغ الإجمالي شامل الضريبة</p><p class="big">'+fmt(p.total)+' <span style="font-size:28px">'+SAR+'</span></p><p class="lbl">سعر إجمالي حسب التصميم المعتمد</p>'
+ +(p.validUntil?(p.expired?'<p class="vd x">انتهت صلاحية هذا السعر. تواصل مع '+esc(D.sales.name)+' لتحديثه.</p>':'<p class="vd">السعر صالح حتى '+new Date(p.validUntil).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+'</p>'):'')
  +'<div class="two">'+(p.months?'<div><small class="lbl">المدة</small><b>'+p.months+(p.months>10?' شهراً':' شهور')+'</b></div>':'')+'<div><small class="lbl">الضمان</small><b>'+esc(p.warranty)+'</b></div></div>'
  +(p.chips.length?'<p class="lbl">يشمل السعر</p><ul class="chips">'+p.chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
  +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
