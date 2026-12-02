@@ -374,5 +374,6 @@ var fb=document.querySelectorAll('.filters button');fb.forEach(function(x){x.add
 var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e){e.preventDefault();var v=function(n){var el=a.elements[n];return el?(el.value||'').trim():''};var L=['السلام عليكم، أرغب في عرض سعر.'];if(v('name'))L.push('الاسم: '+v('name'));var k=a.querySelector('input[name=kind]:checked');if(k)L.push('نوع العمل: '+k.value);if(v('loc'))L.push('الموقع: '+v('loc'));if(v('note'))L.push('ملاحظات: '+v('note'));L.push('سأرفق المخططات في المحادثة.');window.open('https://wa.me/966573763445?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')});
 })();
 </script>
+<script src="../assets/ticker.js" defer></script>
 </body>
 </html>
