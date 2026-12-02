@@ -207,7 +207,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .steps li span{position:absolute;top:12px;inset-inline-start:0;font-size:15px;color:var(--muted);line-height:1.4;white-space:nowrap}.steps li.cur span,.steps li.on span{color:var(--ink)}
 .steps{margin-bottom:40px}.stepx{margin:0 0 24px;font-size:15px;color:var(--muted)}
 .fpk.hl{border-color:var(--navy)}.fpk .sug{margin-inline-start:8px;background:var(--navy);color:#fff;border-radius:999px;padding:0 8px;font-size:15px;font-weight:600}
-.fit{display:grid;gap:24px;margin:0 0 32px}
+.fit{display:grid;gap:24px;margin:0 0 32px}#s-spk .rec-why{margin-bottom:24px}
 .chipq{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.chipq legend{font-weight:600;font-size:17px;margin-bottom:8px;padding:0}
 .chipq label{position:relative}.chipq input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .chipq span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line-2);border-radius:999px;font-size:17px;background:#fff;transition:background .15s,border-color .15s,color .15s}
@@ -691,8 +691,14 @@ price = f"""
           <input type="range" id="bud" min="1" max="7" step="1" value="5">
           <div class="bud-ends" aria-hidden="true"><span>أقل</span><span>أكثر</span></div>
         </div>
-        <div class="rec-why"><p id="rec-why" aria-live="polite"></p><button class="btn ghost" type="button" data-go="p1" id="rec-p1" hidden>التنفيذ والإدارة بدون مواد</button></div>
       </div>
+      <button class="btn red" type="button" data-go="spk" style="justify-content:center;width:100%">اعرض الباقات المناسبة</button>
+      <button class="back" data-back>رجوع</button>
+    </div>
+
+    <div class="q" id="s-spk" hidden>
+      <h2>باقات العظم</h2><p>رتّبناها حسب مشروعك وميزانيتك، ويبقى لك الاختيار.</p>
+      <div class="rec-why"><p id="rec-why" aria-live="polite"></p><button class="btn ghost" type="button" data-go="p1" id="rec-p1" hidden>التنفيذ والإدارة بدون مواد</button></div>
       <div class="fpks">
         <div class="fpk" data-pk="p1"><small>الباقة الأولى<span class="fitb"></span></small><h3>التنفيذ والإدارة</h3><p class="ad">تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع.</p>
           <ul class="ticks"><li>أنت تورّد المواد</li><li>حصر كميات قبل كل مرحلة لتشتري بنفسك</li><li>يبدأ المقاول من القواعد</li></ul>
@@ -816,10 +822,10 @@ var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بن
 var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
 var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
-var STEP={'s-have':0,'s-strpk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
+var STEP={'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
 function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;$('rec-l').innerHTML=PK[p].l.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
-document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){FITSEEN=1;show('s-strpk')}else if(g==='finq')show('s-fin');else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){FITSEEN=1;show('s-strpk')}else if(g==='spk')show('s-spk');else if(g==='finq')show('s-fin');else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
 var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8},LD={l1:250,l2:350,l3:450,l4:600,l5:800};
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
 // rough per comparison m², incl. VAT, from our own package quotes (internal; never shown): package 2 ≈ 1,050; package 3 ≈ +6% (ground preparation and yard backfill)
@@ -830,7 +836,7 @@ function fitCalc(){var mt=(document.querySelector('[name=mt]:checked')||{}).valu
  $('bud-v').textContent=b[1];$('bud').setAttribute('aria-valuetext',b[1]);
  ['p1','p2','p3'].forEach(function(k){var e=area*RATE[k],st=e<=b[2]?'ok':e<=b[2]*1.15?'near':'over';if(st==='ok'&&k!=='p1'&&mt==='with')rec=k;
   var c=document.querySelector('.fpk[data-pk='+k+']');c.dataset.st=st;var t=c.querySelector('.fitb');t.className='fitb '+st;t.textContent=st==='ok'?'ضمن ميزانيتك':st==='near'?'قريبة من ميزانيتك':'أعلى من ميزانيتك'});
- if(mt==='without')rec='p1';document.querySelectorAll('#s-strpk .fpk').forEach(function(c){var r=c.dataset.pk===rec;c.classList.toggle('hl',r);if(r){var t=c.querySelector('.fitb');t.className='fitb rec';t.textContent='نقترحها لك'}});
+ if(mt==='without')rec='p1';document.querySelectorAll('#s-spk .fpk').forEach(function(c){var r=c.dataset.pk===rec;c.classList.toggle('hl',r);if(r){var t=c.querySelector('.fitb');t.className='fitb rec';t.textContent='نقترحها لك'}});
  $('rec-why').textContent=WHY[rec||'none'];$('rec-p1').hidden=!!rec||mt==='without';FITV={mat:mt,floors:fl,land:ld,budget:b[0],rec:rec}}
 document.querySelectorAll('#s-strpk input').forEach(function(i){i.addEventListener('input',fitCalc);i.addEventListener('change',fitCalc)});fitCalc();
 var sel={items:[],mat:''};var IT={elec:'الكهرباء',plumb:'السباكة',plaster:'اللياسة',tile:'البلاط',paint:'الدهان',gypsum:'الجبس',insul:'العزل'};
