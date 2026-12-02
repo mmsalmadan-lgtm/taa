@@ -348,6 +348,7 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
 </main>
 {FOOTER}
 <script>{JS}{extra}</script>
+<script src="../assets/ticker.js" defer></script>
 </body>
 </html>"""
 
