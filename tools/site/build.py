@@ -211,6 +211,12 @@ fieldset.field{border:0;margin:0;padding:0}
 .opt b{font-size:19px;font-weight:600}.opt span{grid-column:1;color:var(--muted);font-size:15.5px;line-height:1.6}
 .opt svg{grid-row:1/span 2;grid-column:2;width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2}
 .back{all:unset;cursor:pointer;color:var(--muted);font-weight:500;font-size:15px;margin-top:22px;display:inline-block}.back:hover{color:var(--ink)}
+.fpks{display:grid;gap:14px;margin-top:6px}
+.fpk{border:1.5px solid var(--line-2);border-radius:10px;padding:24px;background:#fff;display:grid;gap:10px}
+.fpk h3{margin:0;font-size:21px;line-height:1.4}.fpk .ad{margin:0;color:var(--muted);font-size:14.5px}
+.fpk .ex{margin:0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.fpk .btn{justify-content:center;margin-top:4px}
+.fnote{color:var(--muted);font-size:15px;margin:18px 0 0}
 .rec{border:1px solid var(--navy);border-radius:10px;padding:30px;position:relative;margin-bottom:22px}
 .rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--red) 70% 100%);border-radius:10px 10px 0 0}
 .rec small{color:var(--red);font-weight:600}.rec h3{font-size:26px;margin:4px 0 10px}
@@ -642,7 +648,7 @@ price = f"""
       <h2>ماذا لديك الآن؟</h2><p>اختر ما يصف مشروعك.</p>
       <div class="opts">
         <button class="opt" data-go="land"><b>أرض أريد بناءها</b><span>أعمال العظم من تجهيز الأرض إلى سترة السطح والسور.</span>{ARROW}</button>
-        <button class="opt" data-go="fin"><b>مبنى عظم أريد تشطيبه</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
+        <button class="opt" data-go="finpk"><b>مبنى عظم أريد تشطيبه</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
       </div>
     </div>
 
@@ -661,6 +667,31 @@ price = f"""
         <button class="opt" data-go="p3"><b>نعم، ضمن العقد</b><span>المقاول يجهّز الأرض ثم ينفّذ ويورّد.</span>{ARROW}</button>
         <button class="opt" data-go="p2"><b>لا، الأرض جاهزة أو سأجهّزها</b><span>يبدأ المقاول من القواعد.</span>{ARROW}</button>
       </div>
+      <button class="back" data-back>رجوع</button>
+    </div>
+
+    <div class="q" id="s-fin" hidden>
+      <h2>اختر باقة التشطيب</h2><p>الباقات الخمس تشمل المواد والتنفيذ والإدارة. كل باقة تشمل ما في التي قبلها وتضيف عليها.</p>
+      <div class="fpks">
+        <div class="fpk"><h3>الباقة الأساسية</h3>
+          <ul class="ticks"><li>الكهرباء والسباكة بالمواد</li><li>اللياسة والدهان والجبس بالمواد</li><li>العزل بالمواد</li><li>تركيب البلاط مع مواد التسوية</li></ul>
+          <p class="ex">غير مشمول: البلاط واللاصق والترويب (يوفرها المالك).</p>
+          <button class="btn red" type="button" data-go="f1">اختر الباقة الأساسية</button></div>
+        <div class="fpk"><h3>الباقة المتقدمة</h3><p class="ad">كل ما في الأساسية، وتضيف:</p>
+          <ul class="ticks"><li>مواد البلاط الداخلي والدرج</li><li>الأبواب الداخلية</li><li>النوافذ</li><li>ماء الموقع وكهرباؤه</li></ul>
+          <button class="btn red" type="button" data-go="f2">اختر الباقة المتقدمة</button></div>
+        <div class="fpk"><h3>الباقة المتميزة</h3><p class="ad">كل ما في المتقدمة، وتضيف:</p>
+          <ul class="ticks"><li>مواد البلاط الخارجي</li><li>الأبواب الخارجية والبوابات</li></ul>
+          <button class="btn red" type="button" data-go="f3">اختر الباقة المتميزة</button></div>
+        <div class="fpk"><h3>الباقة الفاخرة</h3><p class="ad">كل ما في المتميزة، وتضيف:</p>
+          <ul class="ticks"><li>المطابخ</li><li>أنظمة التيار الخفيف</li><li>التجهيزات الداخلية</li><li>الأعمال الخارجية</li></ul>
+          <button class="btn red" type="button" data-go="f4">اختر الباقة الفاخرة</button></div>
+        <div class="fpk"><h3>الباقة الشاملة</h3><p class="ad">كل ما في الفاخرة، وتضيف:</p>
+          <ul class="ticks"><li>المصعد</li><li>أعمال الديكور</li><li>المسبح إن وُجد في المخططات</li></ul>
+          <button class="btn red" type="button" data-go="f5">اختر الباقة الشاملة</button></div>
+      </div>
+      <p class="fnote">التكييف غير مشمول في الباقات، ويُضاف عند الطلب. ستصلك تفاصيل الباقة ومواصفات موادها مع عرض السعر.</p>
+      <div class="opts" style="margin-top:18px"><button class="opt" data-go="fin"><b>سأورّد مواد التشطيب بنفسي</b><span>مصنعية فقط: التنفيذ والإدارة، والمواد من المالك.</span>{ARROW}</button></div>
       <button class="back" data-back>رجوع</button>
     </div>
 
@@ -706,14 +737,19 @@ var API='https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/web-
 var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بنفسك','المقاول ينفّذ ويدير الموقع','حصر كميات كل مرحلة قبل بدئها'],need:['arch','str']},
  p2:{t:'التنفيذ والتوريد والإدارة',l:['المقاول يورّد المواد وينفّذ','إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة','يبدأ من القواعد'],need:['arch','str','soil']},
  p3:{t:'تجهيز الأرض والتنفيذ والتوريد والإدارة',l:['الحفر والإحلال والدفان','المقاول يورّد المواد وينفّذ','إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة'],need:['arch','str','soil']},
- fin:{t:'التشطيبات',l:['تختار البنود التي تحتاجها','المصنعية بالمتر المربع أو بالنقطة','المواد من المالك أو من المقاول'],need:['arch']}};
+ fin:{t:'التشطيب — مصنعية',l:['التنفيذ والإدارة','المواد من المالك','المصنعية بالمتر المربع أو بالنقطة'],need:['arch']},
+ f1:{t:'التشطيب — الباقة الأساسية',l:['الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد','تركيب البلاط مع مواد التسوية','البلاط واللاصق والترويب يوفرها المالك'],need:['arch']},
+ f2:{t:'التشطيب — الباقة المتقدمة',l:['كل ما في الأساسية','مواد البلاط الداخلي والدرج','الأبواب الداخلية والنوافذ، وماء الموقع وكهرباؤه'],need:['arch']},
+ f3:{t:'التشطيب — الباقة المتميزة',l:['كل ما في المتقدمة','مواد البلاط الخارجي','الأبواب الخارجية والبوابات'],need:['arch']},
+ f4:{t:'التشطيب — الباقة الفاخرة',l:['كل ما في المتميزة','المطابخ وأنظمة التيار الخفيف','التجهيزات الداخلية والأعمال الخارجية'],need:['arch']},
+ f5:{t:'التشطيب — الباقة الشاملة',l:['كل ما في الفاخرة','المصعد وأعمال الديكور','المسبح إن وُجد في المخططات'],need:['arch']}};
 var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
 var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
-var STEP={'s-have':0,'s-mat':0,'s-ground':0,'s-info':1,'s-files':2,'s-done':3};
+var STEP={'s-have':0,'s-mat':0,'s-ground':0,'s-fin':0,'s-info':1,'s-files':2,'s-done':3};
 function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<k?'on':i===k?'cur':''});var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;$('rec-l').innerHTML=PK[p].l.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
-document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land')show('s-mat');else if(g==='ground')show('s-ground');else pick(g)})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land')show('s-mat');else if(g==='ground')show('s-ground');else if(g==='finpk')show('s-fin');else pick(g)})});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){hist.pop();show(hist.pop()||'s-have')})});
 function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
 $('info').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return (f.elements[n].value||'').trim()};var err=$('info-err');err.textContent='';
