@@ -647,13 +647,13 @@ contact = f"""
 """
 
 price = f"""
-<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة لنعرف الباقة المناسبة، ثم ارفع مخططاتك. يُبنى السعر على مخططات مشروعك، ويراجعه مهندس قبل أن يصلك.</p></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p></div></div>
 <section style="padding-top:56px">
   <div class="wrap tool">
     <ol class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
 
     <div class="q" id="s-have">
-      <h2>ماذا لديك الآن؟</h2><p>اختر ما يصف مشروعك.</p>
+      <h2>ما نوع مشروعك؟</h2><p>اختر ما يصف مشروعك.</p>
       <div class="opts">
         <button class="opt" data-go="land"><b>أرض أريد بناءها</b><span>أعمال العظم من تجهيز الأرض إلى سترة السطح والسور.</span>{ARROW}</button>
         <button class="opt" data-go="finq"><b>مبنى عظم أريد تشطيبه</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span>{ARROW}</button>
@@ -755,12 +755,11 @@ price = f"""
       <ul class="files" id="flist"></ul>
       <p class="err" id="files-err" role="alert" style="margin-top:16px"></p>
       <button class="btn red" id="send" type="button" style="justify-content:center;width:100%;margin-top:8px" disabled>إرسال الطلب</button>
-      <p class="fine" style="margin-top:8px">إذا ما عندك أحد المخططات الآن أرسل الموجود، ونتواصل معك بخصوص الباقي.</p>
+      <p class="fine" style="margin-top:8px">لا تتوفر لديك كل المخططات؟ أرسل الموجود، ونتواصل معك بخصوص الباقي.</p>
     </div>
 
     <div class="q done" id="s-done" hidden>
-      <p class="eyebrow" style="justify-content:center">وصل طلبك</p>
-      <p class="big">شكراً لك.</p>
+      <p class="big">وصل طلبك، شكراً لك.</p>
       <p>رقم طلبك</p><span class="no" id="done-no"></span>
       <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto 24px"></p>
       <a class="btn red" id="done-track" href="#" hidden style="margin:0 8px 8px">تابع طلبك</a><a class="btn ghost" href="index.html">العودة للرئيسية</a>
@@ -824,7 +823,7 @@ $('pick').addEventListener('change',function(e){add(e.target.files);e.target.val
 var drop=$('drop');['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
  queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='إرسال الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك ممثل المبيعات بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تشوف فيه طلبك خطوة بخطوة، وفيه يظهر لك السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك ممثل المبيعات بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تتابع فيه طلبك خطوة بخطوة، ويظهر لك فيه السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 show('s-have');hist=['s-have'];
 })();
 """

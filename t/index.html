@@ -70,31 +70,31 @@ function call(b){return fetch(API,{method:'POST',headers:{'content-type':'applic
 function msg(t){app.innerHTML='<p class="msg">'+esc(t)+'</p>'}
 if(!tok){msg('الرابط ناقص — افتح الرابط كما وصلك');return}
 function load(){call({op:'view'}).then(function(j){if(j._s!==200){msg(j.error||'تعذّر فتح الطلب');return}D=j;draw()}).catch(function(){msg('تعذّر الاتصال — حاول مرة أخرى')})}
-function left(){if(!D.due)return'';var h=Math.round((new Date(D.due)-new Date())/36e5);return h>1?'باقي تقريباً '+h+' ساعة':h>0?'خلال ساعة تقريباً':'نعتذر عن التأخير، نخلصه الحين'}
+function left(){if(!D.due)return'';var h=Math.round((new Date(D.due)-new Date())/36e5);return h>=11?'يصلك السعر خلال '+h+' ساعة تقريباً':h>=3?'يصلك السعر خلال '+h+' ساعات تقريباً':h===2?'يصلك السعر خلال ساعتين تقريباً':h>0?'يصلك السعر خلال ساعة تقريباً':'نعتذر عن التأخير، نعمل على إنهائه الآن'}
 function steps(){var done=D.steps.filter(function(s){return s.st==='done'}).length;
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>طلبك</h2><small style="color:var(--muted)">'+esc(D.price?'':left())+'</small></div>'
  +'<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+done+'"><i style="width:'+Math.max(8,done*20)+'%"></i></div>'
- +D.steps.map(function(s,i){return '<div class="step '+s.st+'"><span class="dot '+s.st+'" aria-hidden="true">'+(s.st==='done'?'✓':(i+1))+'</span><div><b>'+esc(s.t)+'</b>'+(i===3&&s.st!=='done'?'<small>ما يطلع سعر بدون اعتماد المهندس</small>':'')+'</div></div>'}).join('')+'</div>'}
+ +D.steps.map(function(s,i){return '<div class="step '+s.st+'"><span class="dot '+s.st+'" aria-hidden="true">'+(s.st==='done'?'✓':(i+1))+'</span><div><b>'+esc(s.t)+'</b>'+(i===3&&s.st!=='done'?'<small>لا يصلك سعر قبل أن يعتمده المهندس.</small>':'')+'</div></div>'}).join('')+'</div>'}
 function who(){return '<div class="who"><span class="av" aria-hidden="true">'+esc((D.sales.name||'م').trim().charAt(0))+'</span><div><small style="color:var(--muted)">ممثل المبيعات</small><b style="display:block">'+esc(D.sales.name)+'</b></div><a href="https://wa.me/966'+D.sales.phone.slice(1)+'">تواصل</a></div>'}
 function price(){var p=D.price;
  return '<div class="card"><p class="lbl">المبلغ الإجمالي شامل الضريبة</p><p class="big">'+fmt(p.total)+' <span style="font-size:28px">'+SAR+'</span></p><p class="lbl">سعر إجمالي حسب التصميم المعتمد</p>'
  +'<div class="two">'+(p.months?'<div><small class="lbl">المدة</small><b>'+p.months+(p.months>10?' شهراً':' شهور')+'</b></div>':'')+'<div><small class="lbl">الضمان</small><b>'+esc(p.warranty)+'</b></div></div>'
  +(p.chips.length?'<p class="lbl">يشمل السعر</p><ul class="chips">'+p.chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
- +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أبغى أكمل مع طاء</button><a class="btn line" href="#files" id="go-files">أبغى التفاصيل الهندسية</a></div>'
- +'<p class="note">عرض السعر الكامل يرسله لك '+esc(D.sales.name)+' ويشرحه لك</p><p class="err" id="want-m" role="status"></p></div>'}
+ +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
+ +'<p class="note">يرسل لك '+esc(D.sales.name)+' عرض السعر الكامل ويشرحه لك.</p><p class="err" id="want-m" role="status"></p></div>'}
 function files(){var o=D.offer;if(!o)return'';
- var it=o.items.map(function(x){var r=x.paid?(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح الملف</a>':'<span class="ok">مدفوع — يُجهَّز</span>'):'<span class="p">'+fmt(x.p)+' '+SAR+'</span>';
+ var it=o.items.map(function(x){var r=x.paid?(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح الملف</a>':'<span class="ok">مدفوع — قيد التجهيز</span>'):'<span class="p">'+fmt(x.p)+' '+SAR+'</span>';
   return '<label>'+(x.paid?'<input type="checkbox" checked disabled>':'<input type="checkbox" data-k="'+x.k+'"'+(pick[x.k]?' checked':'')+'>')+'<span>'+esc(x.t)+'</span>'+r+'</label>'}).join('');
  var unpaid=o.items.filter(function(x){return !x.paid}),allLeft=Math.max(0,o.bundle-o.paidAmount);
- return '<div class="card" id="files"><h2>الدراسة اللي سعّرنا منها بيتك — بين يديك</h2><p class="lbl">اختر اللي تحتاجه، أو خذها كلها ووفّر.</p><div class="menu">'+it+'</div>'
- +(unpaid.length?'<div class="bundle"><div class="r"><b>الملف الهندسي الكامل</b><s>'+fmt(o.sum)+'</s></div><p class="v">'+fmt(o.paidAmount?Math.min(allLeft,unpaid.reduce(function(s,x){return s+x.p},0)):o.bundle)+' '+SAR+'</p><small>'+(o.paidAmount?'الباقي من الملف الكامل':'الخمسة مع بعض — توفّر '+fmt(o.sum-o.bundle))+'</small></div>'
- +'<div style="display:grid;gap:8px"><button class="btn red" id="buy-all">أبغى الملف الكامل</button><button class="btn line" id="buy-pick" disabled>ادفع للملفات المختارة</button></div>':'<p class="lbl">دفعت كل الملفات ✓</p>')
- +'<p class="note">'+esc(o.credit)+'</p><p class="err" id="buy-m" role="status"></p>'
- +(o.pending?'<p class="note">طلبت '+fmt(o.pending.amount)+' '+SAR+' — يتواصل معك '+esc(D.sales.name)+' لإتمام الدفع</p>':'')+'</div>'}
+ return '<div class="card" id="files"><h2>الدراسة الهندسية لمشروعك</h2><p class="lbl">الملفات التي بنينا عليها السعر. اختر ما تحتاجه، أو احصل عليها كلها بسعر أقل.</p><div class="menu">'+it+'</div>'
+ +(unpaid.length?'<div class="bundle"><div class="r"><b>الملف الهندسي الكامل</b><s>'+fmt(o.sum)+'</s></div><p class="v">'+fmt(o.paidAmount?Math.min(allLeft,unpaid.reduce(function(s,x){return s+x.p},0)):o.bundle)+' '+SAR+'</p><small>'+(o.paidAmount?'المتبقي من سعر الملف الكامل':'الملفات الخمسة معاً — توفّر '+fmt(o.sum-o.bundle))+'</small></div>'
+ +'<div style="display:grid;gap:8px"><button class="btn red" id="buy-all">احصل على الملف الكامل</button><button class="btn line" id="buy-pick" disabled>ادفع للملفات التي اخترتها</button></div>':'<p class="lbl">دفعت رسوم جميع الملفات ✓</p>')
+ +'<p class="note">تُخصم رسوم الملفات كاملة من قيمة العقد عند توقيعه معنا.</p><p class="err" id="buy-m" role="status"></p>'
+ +(o.pending?'<p class="note">طلبت ملفات بقيمة '+fmt(o.pending.amount)+' '+SAR+'، ويتواصل معك '+esc(D.sales.name)+' لإتمام الدفع.</p>':'')+'</div>'}
 function draw(){document.getElementById('no').textContent='طلب '+D.no;
- var head='<div class="hero"><p class="s">أهلاً '+esc(D.name)+'</p><h1>'+(D.price?'عرضك جاهز':D.steps[4].st==='done'?'عرضك جاهز — يرسله لك ممثل المبيعات':'وصلتنا مخططاتك، ومهندسنا يشتغل عليها')+'</h1><p class="s">'+esc(D.pkg||D.kind)+'</p></div>';
+ var head='<div class="hero"><p class="s">أهلاً '+esc(D.name)+'</p><h1>'+(D.price?'عرضك جاهز':D.steps[4].st==='done'?'عرضك جاهز، ويرسله لك ممثل المبيعات':'وصلتنا مخططاتك، ويعمل مهندسنا عليها الآن')+'</h1><p class="s">'+esc(D.pkg||D.kind)+'</p></div>';
  app.innerHTML=head+(D.price?price()+files():steps())+who();
- var w=document.getElementById('want');if(w)w.onclick=function(){w.disabled=true;call({op:'want'}).then(function(j){document.getElementById('want-m').textContent=j._s===200?'وصل طلبك ✓ يتواصل معك '+D.sales.name+' قريب':(j.error||'تعذّر الإرسال');if(j._s!==200)w.disabled=false})};
+ var w=document.getElementById('want');if(w)w.onclick=function(){w.disabled=true;call({op:'want'}).then(function(j){document.getElementById('want-m').textContent=j._s===200?'وصل طلبك ✓ يتواصل معك '+D.sales.name+' قريباً':(j.error||'تعذّر الإرسال');if(j._s!==200)w.disabled=false})};
  var bp=document.getElementById('buy-pick'),cb=app.querySelectorAll('input[data-k]');
  function sync(){var n=0;cb.forEach(function(c){pick[c.dataset.k]=c.checked;if(c.checked)n++});if(bp)bp.disabled=!n}
  cb.forEach(function(c){c.onchange=sync});sync();
