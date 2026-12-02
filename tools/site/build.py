@@ -240,7 +240,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .matq{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}.matq legend{font-weight:600;margin-bottom:8px}
 .matq span{display:block;padding:16px 16px;border:1.5px solid var(--line-2);border-radius:10px}
 .matq input:checked+span{border-color:var(--navy);background:var(--concrete)}
-.sumc{border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:24px;background:var(--concrete)}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.sumc{border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:24px;background:var(--concrete)}
 .sumh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.sumc small{color:var(--muted);font-size:15px}.sumc h3{font-size:22px;margin:0;line-height:1.4}
 .chg{font:inherit;font-size:17px;font-weight:600;color:var(--navy);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .sumchips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sumchips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-size:15px}
@@ -789,7 +789,7 @@ price = f"""
       <div class="sumc"><div class="sumh"><div><small>طلبك</small><h3 id="rec-t"></h3></div><button class="chg" type="button" data-back>تغيير</button></div><ul class="sumchips" id="rec-l"></ul></div>
       <form class="ask" id="info" novalidate>
         <div class="askh"><h3>بيانات التواصل</h3><p>لنرسل لك السعر ورابطاً تتابع فيه طلبك.</p></div>
-        <div class="field"><label for="w-name">الاسم الكامل</label><input id="w-name" name="name" autocomplete="name" aria-describedby="e-name" required><p class="ferr" id="e-name"></p></div>
+        <div class="two-f"><div class="field"><label for="w-name">الاسم</label><input id="w-name" name="name" autocomplete="given-name" aria-describedby="e-name" required><p class="ferr" id="e-name"></p></div><div class="field"><label for="w-fam">اسم العائلة</label><input id="w-fam" name="fam" autocomplete="family-name" aria-describedby="e-fam" required><p class="ferr" id="e-fam"></p></div></div>
         <div class="field"><label for="w-phone">رقم الجوال</label>
           <div class="tel" dir="ltr"><span aria-hidden="true">+966</span><input id="w-phone" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" maxlength="12" aria-describedby="h-phone e-phone" required></div>
           <p class="hint" id="h-phone">نتواصل معك عبر واتساب على هذا الرقم.</p><p class="ferr" id="e-phone"></p></div>
@@ -870,13 +870,13 @@ document.querySelectorAll('[name=city]').forEach(function(r){r.addEventListener(
 function ferr(id,m){var e=$('e-'+id);e.textContent=m||'';e.parentNode.classList.toggle('bad',!!m);return !!m}
 $('info').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return (f.elements[n].value||'').trim()};var err=$('info-err');err.textContent='';
  var ph=v('phone').replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/^(\+?966|0)/,''),city=(f.querySelector('[name=city]:checked')||{value:null}).value,bad=0;
- bad+=ferr('name',v('name').length<2?'اكتب اسمك':'');
+ bad+=ferr('name',v('name').length<2?'اكتب اسمك':'');bad+=ferr('fam',v('fam').length<2?'اكتب اسم العائلة':'');
  bad+=ferr('phone',/^5\d{8}$/.test(ph)?'':'اكتب رقم جوال سعودي من 9 أرقام يبدأ بـ 5');
  bad+=ferr('loc',city===null?'اختر مدينة الأرض أولاً':v('loc').length<2?(city?'اكتب اسم الحي':'اكتب المدينة والحي'):'');
  if(bad){var fe=f.querySelector('.bad input');if(fe)fe.focus();return}
  var loc=city?v('loc')+'، '+city:v('loc');
  var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';
- call({op:'start',pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,name:v('name'),phone:'0'+ph,loc:loc,note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='التالي: رفع المخططات';
+ call({op:'start',pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,name:v('name')+' '+v('fam'),phone:'0'+ph,loc:loc,note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='التالي: رفع المخططات';
   if(j._s!==200||!j.token){err.textContent=j.error||'تعذّر الحفظ — حاول مرة أخرى';return}
   token=j.token;no=j.no;need();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
 function guess(n){n=n.toLowerCase();var a=/arch|معمار/.test(n),s=/(^|[^a-z])str|structur|انشا|إنشا/.test(n);if(a&&s)return 'archstr';if(a)return 'arch';if(s)return 'str';if(/soil|geotech|تربة|تربه/.test(n))return 'soil';if(/elec|كهرب/.test(n))return 'elec';if(/plm|plumb|سباك/.test(n))return 'plumb';if(/\.(jpe?g|png|webp|heic)$/.test(n))return 'photos';return 'other'}
