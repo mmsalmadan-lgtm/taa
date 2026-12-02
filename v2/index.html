@@ -247,6 +247,32 @@ fieldset.field{border:0;margin:0;padding:0}
 .fpk .ex{margin:0;color:var(--muted);font-size:var(--fs-body);border-top:1px solid var(--line);padding-top:var(--s-2)}
 .fpk .btn{justify-content:center;margin-top:var(--s-1)}
 .fnote{color:var(--muted);font-size:var(--fs-body);margin:var(--s-4) 0 0}
+.cmpb{font:inherit;font-size:var(--fs-body);font-weight:600;color:var(--navy);background:none;border:0;padding:var(--s-2) 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+.cmpd{border:0;padding:0;width:min(680px,calc(100vw - var(--s-8)));max-height:86vh;border-radius:var(--r-lg);box-shadow:var(--sh-3);background:var(--surface);color:var(--text)}
+.cmpd::backdrop{background:var(--scrim-2)}
+.cmpd-in{padding:var(--s-6);display:grid;gap:var(--s-4)}.cmpd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4)}.cmpd-h h3{margin:0;font-size:var(--fs-title);line-height:1.3}.cmpd-h p{margin:var(--s-1) 0 0;color:var(--muted);font-size:var(--fs-sm)}
+.cmpx{font:inherit;font-size:var(--fs-body);font-weight:600;background:var(--surface-2);border:0;border-radius:var(--r-pill);min-width:44px;min-height:44px;padding:0 var(--s-4);cursor:pointer;color:var(--text)}
+.cmpw{overflow-x:auto;margin:0 calc(-1*var(--s-2))}
+.cmpt{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.cmpt th,.cmpt td{padding:var(--s-2);border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmpt th:first-child,.cmpt td:first-child{text-align:start;min-width:7.5em}.cmpt thead th{font-weight:600;vertical-align:bottom;line-height:1.35}
+.cmpt .hl{background:var(--surface-2)}.cmpt thead .hl small{display:block;color:var(--primary);font-weight:600}
+.cmpt .y{color:var(--success);font-weight:700;font-size:var(--fs-body)}.cmpt .n{color:var(--muted)}
+.cmpt tfoot td{border-bottom:0;padding-top:var(--s-4)}.cmpt tfoot button{font:inherit;font-size:var(--fs-sm);font-weight:600;background:var(--navy);color:var(--on-dark);border:0;border-radius:var(--r-pill);min-height:44px;padding:0 var(--s-4);cursor:pointer;white-space:nowrap}
+.cmpc{margin:0;color:var(--muted);font-size:var(--fs-sm);line-height:1.8}.cmpc b{color:var(--text)}
+.cfg{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .25s ease}
+body.has-tk .cfg{bottom:40px}.cfg[hidden]{display:flex;transform:translateY(calc(100% + 40px));visibility:hidden}
+.cfg-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:var(--s-4);padding:var(--s-2) var(--s-4);min-height:64px}
+.cfg-l{flex:1;min-width:0}.cfg-l small{display:block;color:var(--muted);font-size:var(--fs-sm)}
+.cfg-c{list-style:none;margin:var(--s-1) 0 0;padding:0;display:flex;gap:var(--s-2);overflow-x:auto;scrollbar-width:none}.cfg-c::-webkit-scrollbar{display:none}
+.cfg-c li{flex:none;background:var(--surface-2);border-radius:var(--r-pill);padding:var(--s-1) var(--s-4);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
+.cfg-l p{margin:0;font-weight:600}
+.cfg-h{flex:none;display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1.5px solid var(--line-2);border-radius:var(--r-pill);color:var(--text);font-weight:600;text-decoration:none;font-size:var(--fs-sm)}
+.cfg-h svg{width:18px;height:18px;stroke:var(--success);fill:none;stroke-width:2}.cfg-h:hover{border-color:var(--navy)}
+body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
+@media (prefers-reduced-motion:reduce){.cfg{transition:none}}
+.cmpt tbody th,.cmpt thead th:first-child,.cmpt tfoot td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
+@media (max-width:600px){.cmpd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:90vh}.cmpd-in{padding:var(--s-4)}.cmpw{margin:0}
+.cmpt th,.cmpt td{padding:var(--s-2) var(--s-1)}.cmpt th:first-child,.cmpt td:first-child{min-width:6.5em}.cmpt .lg{display:none}}
 .chk{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-2) 0 var(--s-6)}
 .chk label,.matq label{cursor:pointer}.chk input,.matq input{position:absolute;opacity:0;width:1px;height:1px}
 .chk span{display:inline-block;padding:var(--s-2) var(--s-4);border:1.5px solid var(--line-2);border-radius:var(--r-pill);font-weight:600;min-height:44px;line-height:22px}

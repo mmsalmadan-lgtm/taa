@@ -247,6 +247,32 @@ fieldset.field{border:0;margin:0;padding:0}
 .fpk .ex{margin:0;color:var(--muted);font-size:var(--fs-body);border-top:1px solid var(--line);padding-top:var(--s-2)}
 .fpk .btn{justify-content:center;margin-top:var(--s-1)}
 .fnote{color:var(--muted);font-size:var(--fs-body);margin:var(--s-4) 0 0}
+.cmpb{font:inherit;font-size:var(--fs-body);font-weight:600;color:var(--navy);background:none;border:0;padding:var(--s-2) 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+.cmpd{border:0;padding:0;width:min(680px,calc(100vw - var(--s-8)));max-height:86vh;border-radius:var(--r-lg);box-shadow:var(--sh-3);background:var(--surface);color:var(--text)}
+.cmpd::backdrop{background:var(--scrim-2)}
+.cmpd-in{padding:var(--s-6);display:grid;gap:var(--s-4)}.cmpd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4)}.cmpd-h h3{margin:0;font-size:var(--fs-title);line-height:1.3}.cmpd-h p{margin:var(--s-1) 0 0;color:var(--muted);font-size:var(--fs-sm)}
+.cmpx{font:inherit;font-size:var(--fs-body);font-weight:600;background:var(--surface-2);border:0;border-radius:var(--r-pill);min-width:44px;min-height:44px;padding:0 var(--s-4);cursor:pointer;color:var(--text)}
+.cmpw{overflow-x:auto;margin:0 calc(-1*var(--s-2))}
+.cmpt{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}.cmpt th,.cmpt td{padding:var(--s-2);border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmpt th:first-child,.cmpt td:first-child{text-align:start;min-width:7.5em}.cmpt thead th{font-weight:600;vertical-align:bottom;line-height:1.35}
+.cmpt .hl{background:var(--surface-2)}.cmpt thead .hl small{display:block;color:var(--primary);font-weight:600}
+.cmpt .y{color:var(--success);font-weight:700;font-size:var(--fs-body)}.cmpt .n{color:var(--muted)}
+.cmpt tfoot td{border-bottom:0;padding-top:var(--s-4)}.cmpt tfoot button{font:inherit;font-size:var(--fs-sm);font-weight:600;background:var(--navy);color:var(--on-dark);border:0;border-radius:var(--r-pill);min-height:44px;padding:0 var(--s-4);cursor:pointer;white-space:nowrap}
+.cmpc{margin:0;color:var(--muted);font-size:var(--fs-sm);line-height:1.8}.cmpc b{color:var(--text)}
+.cfg{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .25s ease}
+body.has-tk .cfg{bottom:40px}.cfg[hidden]{display:flex;transform:translateY(calc(100% + 40px));visibility:hidden}
+.cfg-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:var(--s-4);padding:var(--s-2) var(--s-4);min-height:64px}
+.cfg-l{flex:1;min-width:0}.cfg-l small{display:block;color:var(--muted);font-size:var(--fs-sm)}
+.cfg-c{list-style:none;margin:var(--s-1) 0 0;padding:0;display:flex;gap:var(--s-2);overflow-x:auto;scrollbar-width:none}.cfg-c::-webkit-scrollbar{display:none}
+.cfg-c li{flex:none;background:var(--surface-2);border-radius:var(--r-pill);padding:var(--s-1) var(--s-4);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
+.cfg-l p{margin:0;font-weight:600}
+.cfg-h{flex:none;display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1.5px solid var(--line-2);border-radius:var(--r-pill);color:var(--text);font-weight:600;text-decoration:none;font-size:var(--fs-sm)}
+.cfg-h svg{width:18px;height:18px;stroke:var(--success);fill:none;stroke-width:2}.cfg-h:hover{border-color:var(--navy)}
+body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
+@media (prefers-reduced-motion:reduce){.cfg{transition:none}}
+.cmpt tbody th,.cmpt thead th:first-child,.cmpt tfoot td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
+@media (max-width:600px){.cmpd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:90vh}.cmpd-in{padding:var(--s-4)}.cmpw{margin:0}
+.cmpt th,.cmpt td{padding:var(--s-2) var(--s-1)}.cmpt th:first-child,.cmpt td:first-child{min-width:6.5em}.cmpt .lg{display:none}}
 .chk{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-2) 0 var(--s-6)}
 .chk label,.matq label{cursor:pointer}.chk input,.matq input{position:absolute;opacity:0;width:1px;height:1px}
 .chk span{display:inline-block;padding:var(--s-2) var(--s-4);border:1.5px solid var(--line-2);border-radius:var(--r-pill);font-weight:600;min-height:44px;line-height:22px}
@@ -380,6 +406,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
     <div class="q" id="s-spk" hidden>
       <h2>باقات العظم</h2><p>رتّبناها حسب مشروعك وميزانيتك، ويبقى لك الاختيار.</p>
       <div class="rec-why"><p id="rec-why" aria-live="polite"></p><button class="btn ghost" type="button" data-go="p1" id="rec-p1" hidden>التنفيذ والإدارة بدون مواد</button></div>
+      <button class="cmpb" type="button" data-cmp="str">أي باقة تناسبني؟ قارن الباقات الثلاث</button>
       <div class="fpks">
         <div class="fpk" data-pk="p1"><small>الباقة الأولى<span class="fitb"></span></small><h3>التنفيذ والإدارة</h3><p class="ad">تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع.</p>
           <ul class="ticks"><li>أنت تورّد المواد</li><li>حصر كميات قبل كل مرحلة لتشتري بنفسك</li><li>يبدأ المقاول من القواعد</li></ul>
@@ -430,6 +457,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 
     <div class="q" id="s-finpk" hidden>
       <h2>اختر باقة التشطيب</h2><p>الباقات الخمس تشمل المواد والتنفيذ والإدارة. كل باقة تشمل ما في التي قبلها وتضيف عليها.</p>
+      <button class="cmpb" type="button" data-cmp="fin">أي باقة تناسبني؟ قارن الباقات الخمس</button>
       <div class="fpks">
         <div class="fpk"><h3>الباقة الأساسية</h3>
           <ul class="ticks"><li>الكهرباء والسباكة بالمواد</li><li>اللياسة والدهان والجبس بالمواد</li><li>العزل بالمواد</li><li>تركيب البلاط مع مواد التسوية</li></ul>
@@ -490,6 +518,8 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
       <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto var(--s-6)"></p>
       <a class="btn red" id="done-track" href="#" hidden style="margin:0 var(--s-2) var(--s-2)">تابع طلبك</a><a class="btn ghost" href="index.html">العودة للرئيسية</a>
     </div>
+    <dialog class="cmpd" id="cmpd" aria-labelledby="cmpd-t"><div class="cmpd-in"><div class="cmpd-h"><div><h3 id="cmpd-t"></h3><p id="cmpd-s"></p></div><button class="cmpx" type="button" id="cmpd-x" aria-label="إغلاق المقارنة">إغلاق</button></div><div class="cmpw"><table class="cmpt" id="cmpd-tb"></table></div><p class="cmpc" id="cmpd-c"></p></div></dialog>
+    <div class="cfg" id="cfg" hidden><div class="cfg-in"><div class="cfg-l" id="cfg-l"></div><a class="cfg-h" id="cfg-h" href="https://wa.me/966573763445" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><span>مساعدة</span></a></div></div>
   </div>
 </section>
 
@@ -538,11 +568,11 @@ var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي
 var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
+function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:'smooth'})}
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value)}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
-document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;show('s-have')})});
-document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){FITSEEN=1;show('s-strpk')}else if(g==='spk'){var pc=document.querySelector('[name=pcity]:checked');$('e-pcity').textContent=pc?'':'اختر موقع المشروع';if(!pc){document.querySelector('[name=pcity]').focus();return}show('s-spk')}else if(g==='finq')show('s-fin');else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
+document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;show('s-have')})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){WORK='str';FITSEEN=1;show('s-strpk')}else if(g==='spk'){var pc=document.querySelector('[name=pcity]:checked');$('e-pcity').textContent=pc?'':'اختر موقع المشروع';if(!pc){document.querySelector('[name=pcity]').focus();return}show('s-spk')}else if(g==='finq'){WORK='fin';FITSEEN=0;show('s-fin')}else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
 var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8},LD={l1:250,l2:350,l3:450,l4:600,l5:800};
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
 // rough per comparison m², incl. VAT, from our own package quotes (internal; never shown): package 2 ≈ 1,050; package 3 ≈ +6% (ground preparation and yard backfill)
@@ -565,7 +595,7 @@ function fitCalc(){var mt=(document.querySelector('[name=mt]:checked')||{}).valu
   var c=document.querySelector('.fpk[data-pk='+k+']');c.dataset.st=st;var t=c.querySelector('.fitb');t.className='fitb '+st;t.textContent=st==='ok'?'ضمن ميزانيتك':st==='near'?'قريبة من ميزانيتك':'أعلى من ميزانيتك'});
  if(mt==='without')rec='p1';document.querySelectorAll('#s-spk .fpk').forEach(function(c){var r=c.dataset.pk===rec;c.classList.toggle('hl',r);if(r){var t=c.querySelector('.fitb');t.className='fitb rec';t.textContent='نقترحها لك'}});
  $('rec-why').textContent=WHY[rec||'none'];$('rec-p1').hidden=!!rec||mt==='without';var pc=(document.querySelector('[name=pcity]:checked')||{}).value;if(pc!==undefined)$('e-pcity').textContent='';$('sups').hidden=mt!=='with';var hd=document.querySelector('.haddad');var near=QAT.indexOf(pc)>=0;hd.hidden=!near;if(!near&&hd.querySelector('input').checked){document.querySelector('[name=sp-concrete][value=gulf]').checked=true}
- FITV={mat:mt,floors:fl,land:ld,budget:b[0],rec:rec,sup:mt==='with'?supOf():undefined};supDeltas()}
+ FITV={mat:mt,floors:fl,land:ld,budget:b[0],rec:rec,sup:mt==='with'?supOf():undefined};supDeltas();if(window.cfgSync)cfgSync()}
 document.querySelectorAll('#s-strpk input').forEach(function(i){i.addEventListener('input',fitCalc);i.addEventListener('change',fitCalc)});fitCalc();
 var sel={items:[],mat:''};var IT={elec:'الكهرباء',plumb:'السباكة',plaster:'اللياسة',tile:'البلاط',paint:'الدهان',gypsum:'الجبس',insul:'العزل'};
 $('s-items').addEventListener('change',function(){$('items-err').textContent=''});$('items-go').addEventListener('click',function(){var it=[].slice.call(document.querySelectorAll('#items input:checked')).map(function(i){return i.value});var m=document.querySelector('.matq input:checked');var e=$('items-err');e.textContent='';
@@ -621,6 +651,38 @@ function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i'
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
  queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
   $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك فريق العناية بالعملاء بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تتابع فيه طلبك خطوة بخطوة، ويظهر لك فيه السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+
+var WORK=null,CUR='s-use',BUDT={b1:'أقل من 300 ألف',b2:'300 إلى 450 ألف',b3:'450 إلى 600 ألف',b4:'600 إلى 800 ألف',b5:'800 ألف إلى مليون',b6:'مليون إلى 1.3 مليون',b7:'أكثر من 1.3 مليون'};
+function supName(k){var r=document.querySelector('[name=sp-'+k+']:checked');return r?r.parentNode.querySelector('.sn').textContent:''}
+function cfgChips(){var c=[];if(USE)c.push(USET[USE]);if(WORK)c.push(WORK==='str'?'العظم':'التشطيبات');
+ if(WORK==='str'&&FITV&&CUR!=='s-have'){var pc=document.querySelector('[name=pcity]:checked');if(pc&&pc.value)c.push(pc.value);c.push(FITV.mat==='without'?'غير شامل المواد':'شامل المواد');
+  if(FITV.mat==='with')c.push('حديد '+supName('steel'),'خرسانة '+supName('concrete'),'طابوق '+supName('block'),'مواسير '+supName('pipe'));c.push(FLT[FITV.floors],LDT[FITV.land],'ميزانية '+BUDT[FITV.budget])}
+ return c}
+window.cfgSync=function(){var bar=$('cfg'),l=$('cfg-l');if(!bar)return;var off=CUR==='s-done';bar.hidden=off;document.body.classList.toggle('has-cfg',!off);if(off)return;
+ var c=(CUR==='s-info'||CUR==='s-files')?[]:cfgChips();
+ l.innerHTML=c.length?'<small>اختيارك حتى الآن</small><ul class="cfg-c"></ul>':'<p>'+(CUR==='s-info'||CUR==='s-files'?'عندك سؤال عن طلبك؟':'تحتاج مساعدة في الاختيار؟')+'</p><small>فريق العناية بالعملاء على واتساب</small>';
+ if(c.length){var ul=l.querySelector('ul');c.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)})}
+ var msg=(pkg&&(CUR==='s-info'||CUR==='s-files')?'السلام عليكم، عندي سؤال عن طلبي من موقع طاء: '+PK[pkg].t+'.':'السلام عليكم، أحتاج مساعدة في اختيار باقتي من موقع طاء.')+(c.length?'\nاختياري حتى الآن: '+c.join('، '):'');
+ var h=$('cfg-h');h.href='https://wa.me/966573763445?text='+encodeURIComponent(msg);h.setAttribute('aria-label','تحتاج مساعدة في الاختيار؟ كلّم فريق العناية بالعملاء على واتساب')};
+var CMP={str:{t:'قارن باقات العظم',s:'ما يختلف بين الباقات. والسعر يصلك بعد مراجعة مخططاتك.',cols:[['p1','<span class="lg">الباقة </span>الأولى','التنفيذ والإدارة'],['p2','<span class="lg">الباقة </span>الثانية','التنفيذ والتوريد والإدارة'],['p3','<span class="lg">الباقة </span>الثالثة','تجهيز الأرض والتنفيذ والتوريد والإدارة']],
+  rows:[['حصر كميات كل مرحلة قبل بدئها لتشتري المواد بنفسك','100'],['توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق','011'],['إسناد جوانب الحفر','011'],['ماء الموقع وكهرباؤه والحراسة','011'],['الحفر والإحلال والدفان داخل المبنى وحول القواعد','001'],['دفان الحوش','001']],
+  common:'الهيكل الخرساني كاملاً، والطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية، والسور الدائم والوارش وسترة السطح، وسباكة وكهرباء العظم، والمسامير والشنبر والفواصل وسلك الربط، والسور المؤقت ولوحة المشروع، وكاميرا للموقع، واعتماد الاستشاري والتأمين قبل كل صبة، وضمان 10 سنوات حسب كود البناء السعودي.'},
+ fin:{t:'قارن باقات التشطيب',s:'كل باقة تشمل ما في التي قبلها وتضيف عليها.',cols:[['f1','الأساسية'],['f2','المتقدمة'],['f3','المتميزة'],['f4','الفاخرة'],['f5','الشاملة']],
+  rows:[['مواد البلاط الداخلي والدرج','01111'],['الأبواب الداخلية','01111'],['النوافذ','01111'],['ماء الموقع وكهرباؤه','01111'],['مواد البلاط الخارجي','00111'],['الأبواب الخارجية والبوابات','00111'],['المطابخ','00011'],['أنظمة التيار الخفيف','00011'],['التجهيزات الداخلية','00011'],['الأعمال الخارجية','00011'],['المصعد','00001'],['أعمال الديكور','00001'],['المسبح إن وُجد في المخططات','00001']],
+  common:'الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد، وتركيب البلاط مع مواد التسوية. التكييف غير مشمول ويُضاف عند الطلب.'}};
+var CMPBACK=null;
+function openCmp(k,from){var d=CMP[k],rec=k==='str'&&FITV?FITV.rec:null,tb=$('cmpd-tb');CMPBACK=from;$('cmpd-t').textContent=d.t;$('cmpd-s').textContent=d.s;
+ var hc=function(i){return d.cols[i][0]===rec?' class="hl"':''};
+ var h='<thead><tr><th scope="col"><span class="sr">البند</span></th>'+d.cols.map(function(c,i){return '<th scope="col"'+hc(i)+'>'+c[1]+(c[0]===rec?'<small>نقترحها لك</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
+ h+=d.rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r[1].split('').map(function(v,i){return '<td'+hc(i)+'>'+(v==='1'?'<span class="y" aria-label="مشمول">✓</span>':'<span class="n" aria-label="غير مشمول">—</span>')+'</td>'}).join('')+'</tr>'}).join('');
+ h+='</tbody><tfoot><tr><td></td>'+d.cols.map(function(c,i){return '<td'+hc(i)+'><button type="button" data-cp="'+c[0]+'" aria-label="اختر '+(c[2]||'الباقة '+c[1])+'">اختر</button></td>'}).join('')+'</tr></tfoot>';
+ tb.innerHTML=h;$('cmpd-c').innerHTML='<b>'+(k==='str'?'وفي الباقات الثلاث: ':'وفي الباقات الخمس: ')+'</b>'+d.common;
+ [].slice.call(tb.querySelectorAll('[data-cp]')).forEach(function(bt){bt.addEventListener('click',function(){CMPBACK=null;$('cmpd').close();pick(bt.dataset.cp)})});
+ var dl=$('cmpd');if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
+document.querySelectorAll('[data-cmp]').forEach(function(b){b.addEventListener('click',function(){openCmp(b.dataset.cmp,b)})});
+$('cmpd-x').addEventListener('click',function(){$('cmpd').close()});
+$('cmpd').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('cmpd').addEventListener('close',function(){if(CMPBACK)CMPBACK.focus();CMPBACK=null});
 show('s-use');hist=['s-use'];
 })();
 </script>
