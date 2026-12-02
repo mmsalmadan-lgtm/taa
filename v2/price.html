@@ -391,7 +391,7 @@ footer{background:var(--navy);color:#fff;padding:80px 0 26px;font-size:15px}
       <p class="big">شكراً لك.</p>
       <p>رقم طلبك</p><span class="no" id="done-no"></span>
       <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto 26px"></p>
-      <a class="btn ghost" href="index.html">العودة للرئيسية</a>
+      <a class="btn red" id="done-track" href="#" hidden style="margin:0 6px 10px">تابع طلبك</a><a class="btn ghost" href="index.html">العودة للرئيسية</a>
     </div>
   </div>
 </section>
@@ -480,7 +480,7 @@ $('pick').addEventListener('change',function(e){add(e.target.files);e.target.val
 var drop=$('drop');['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
  queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='إرسال الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك ممثل المبيعات بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+  $('done-no').textContent=j.no;$('done-t').textContent='يراجع المهندس مخططاتك، ويتواصل معك ممثل المبيعات بعرض السعر '+(j.promise||'خلال 24 ساعة')+' إن شاء الله'+(j.missing&&j.missing.length?'، ونتواصل معك بخصوص: '+j.missing.join('، '):'')+'.';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=' احفظ رابط «تابع طلبك»: تشوف فيه طلبك خطوة بخطوة، وفيه يظهر لك السعر.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='إرسال الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 show('s-have');hist=['s-have'];
 })();
 </script>
