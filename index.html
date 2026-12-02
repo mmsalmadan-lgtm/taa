@@ -17,7 +17,7 @@
 <style>
   /* Brand: the approved quote template (assets/taa-brand on the bot's quotes branch) — navy #1d2533, Taa red #c62026,
      the 70/30 navy–red bar, IBM Plex Sans Arabic. One memorable thing: the villa section drawing itself in the hero. */
-  :root{
+  :root{--sh-card:0 1px 2px rgb(29 37 51/.08),0 8px 24px rgb(29 37 51/.06);--sh-drop:0 1px 2px rgb(29 37 51/.1),0 12px 32px rgb(29 37 51/.12);--sh-modal:0 2px 4px rgb(29 37 51/.1),0 24px 48px rgb(29 37 51/.16);
     --navy:#1d2533; --navy-2:#252f41; --ink:#1d2533; --ink-2:#3a4253; --muted:#5a6270;
     --red:#c62026; --red-dk:#a51b20; --red-soft:#fbeaea;
     --concrete:#f1f2f4; --line:#e3e5e9; --line-2:#d0d3d9; --paper:#fff;
@@ -41,7 +41,7 @@
 
   /* ---------- header ---------- */
   .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-  .top.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgb(29 37 51/.5)}
+  .top.scrolled{border-color:var(--line);box-shadow:var(--sh-card)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
   .logo img{height:48px;width:auto}
   .nav{display:flex;align-items:center;gap:6px}
@@ -55,7 +55,7 @@
   .menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
   @media (max-width:980px){
     .menu-btn{display:flex}
-    .nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgb(29 37 51/.4);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s var(--ease)}
+    .nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;border-bottom:1px solid var(--line);box-shadow:var(--sh-drop);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s var(--ease)}
     .nav.open{opacity:1;transform:none;pointer-events:auto}
     .nav a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:17px}
     .nav .cta{margin:14px 0 0;text-align:center;border-radius:10px;border:0}
