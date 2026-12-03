@@ -395,3 +395,8 @@ Known good totals (2026-11-09): contracts 14,259,433.75 · collected 7,751,477.4
   activate / stop buttons. Actions through `masAct` → `actForm` with `D.cmd.assist.acts` (sec `passist`); `wsAct` routes `a.sec === "passist"` there.
 - Checked on the local end-to-end bot (`tools/taa-browse/localbot`, `/_tick` added, `PORT` env): block rendered, activation refused for a recipient
   outside the approved scope, 375 px without horizontal scroll. Strings are Arabic only (not yet in `EN`).
+
+## Building-materials store (3 Dec 2026)
+- `store/index.html` = taaa.sa/store («مواد»), built on the price page's shell (same head, header, footer, ticker); talks to the bot's
+  `…/bird-webhook/shop` (catalog / order / view). The business now belongs to Rent a Tool — open changes and decisions are in the bot
+  repo's `HANDOFF.md` (VAT on the fee, Ali Reda as recipient, RAT payment, brand name, switching it on). Menu link «مواد» on index, price and store.
