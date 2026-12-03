@@ -487,7 +487,7 @@ FOOTER = """<footer>
         <a class="reg" href="https://qr.saudibusiness.gov.sa/viewcr?nCrNumber=KW+GlTMvFlPN5T3lu9RGoQ==" target="_blank" rel="noopener"><img src="../cr-logo.png" alt="السجل التجاري" width="46" height="47"><dl><div><dt>السجل التجاري</dt><dd class="ltr">2053120305</dd></div><div><dt>الرقم الوطني الموحد</dt><dd class="ltr">7027449532</dd></div></dl></a>
         <div class="reg"><img src="../vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
-      <div><h2>الخدمات</h2><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
+      <div><h2>الخدمات</h2><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">أعمال التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
       <div><h2>المؤسسة</h2><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
       <div><h2>تواصل معنا</h2><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
@@ -598,7 +598,7 @@ home = f"""
     <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
     <div class="tiles">
       <a class="tile rv" href="services-structure.html">{ph("rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
-      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
+      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>أعمال التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
     </div>
   </div>
 </section>
@@ -688,7 +688,7 @@ finishing = f"""
   {ph("finishing.svg","تشطيب داخلي")}
   <div class="wrap">
     <p class="crumb"><a href="index.html">الرئيسية</a> / خدماتنا</p>
-    <h1>التشطيبات</h1>
+    <h1>أعمال التشطيبات</h1>
     <p class="lede">خمس باقات تشمل المواد والتنفيذ والإدارة، أو التشطيب الكامل بالمصنعية فقط، أو بنود محددة تختارها.</p>
   </div>
 </section>
@@ -1188,7 +1188,7 @@ show('s-use');hist=['s-use'];
 PAGES = [
     ("index.html", "مؤسسة طاء الرائدة للمقاولات العامة", home, True),
     ("services-structure.html", "أعمال العظم | مؤسسة طاء الرائدة", structure, True),
-    ("services-finishing.html", "التشطيبات | مؤسسة طاء الرائدة", finishing, True),
+    ("services-finishing.html", "أعمال التشطيبات | مؤسسة طاء الرائدة", finishing, True),
     ("projects.html", "مشاريعنا | مؤسسة طاء الرائدة", projects, True),
     ("project.html", "فيلا سكنية — الظهران | مؤسسة طاء الرائدة", project, True),
     ("about.html", "عن المؤسسة | مؤسسة طاء الرائدة", about, True),
