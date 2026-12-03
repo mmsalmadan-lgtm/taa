@@ -284,7 +284,7 @@ body.has-tk .cfg{bottom:40px}.cfg[hidden]{display:flex;transform:translateY(calc
 .cfg-l p{margin:0;font-weight:600}
 .cfg-h{flex:none;display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1.5px solid var(--line-2);border-radius:var(--r-pill);color:var(--text);font-weight:600;text-decoration:none;font-size:var(--fs-sm)}
 .cfg-h svg{width:18px;height:18px;stroke:var(--success);fill:none;stroke-width:2}.cfg-h:hover{border-color:var(--navy)}
-body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
+body.has-cfg{padding-bottom:80px}body.has-cfg.has-tk{padding-bottom:120px}html{scroll-padding-bottom:128px}
 @media (prefers-reduced-motion:reduce){.cfg{transition:none}}
 .cmpt tbody th,.cmpt thead th:first-child,.cmpt tfoot td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
 @media (max-width:600px){.cmpd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:90vh}.cmpd-in{padding:var(--s-4)}.cmpw{margin:0}
@@ -359,6 +359,8 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 @media (max-width:1040px){.ft{grid-template-columns:1fr 1fr;gap:var(--s-8)}}@media (max-width:620px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (max-width:620px){.wrap{padding:0 var(--s-4)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
+/* short screens (laptops about 730 px tall): the first question shows when the page opens */
+@media (max-height:860px) and (min-width:621px){.phead{padding:calc(84px + var(--s-6)) 0 var(--s-6)}.phead h1{font-size:var(--fs-title);margin-bottom:var(--s-2)}.phead p{font-size:var(--fs-body)}.trust{margin-top:var(--s-4)}.phead+section{padding-top:var(--s-6)!important}.steps{margin-bottom:var(--s-8)}}
 </style>
 </head>
 <body>
@@ -679,8 +681,9 @@ function cfgChips(){var c=[];if(USE)c.push(USET[USE]);if(WORK)c.push(WORK==='str
  if(WORK==='str'&&FITV&&CUR!=='s-have'){var pc=document.querySelector('[name=pcity]:checked');if(pc&&pc.value)c.push(pc.value);c.push(FITV.mat==='without'?'غير شامل المواد':'شامل المواد');
   if(FITV.mat==='with')c.push('حديد '+supName('steel'),'خرسانة '+supName('concrete'),'طابوق '+supName('block'),'مواسير '+supName('pipe'));c.push(FLT[FITV.floors],LDT[FITV.land],'ميزانية '+BUDT[FITV.budget])}
  return c}
-window.cfgSync=function(){var bar=$('cfg'),l=$('cfg-l');if(!bar)return;var off=CUR==='s-done';bar.hidden=off;document.body.classList.toggle('has-cfg',!off);if(off)return;
- var c=(CUR==='s-info'||CUR==='s-files')?[]:cfgChips();
+window.cfgSync=function(){var bar=$('cfg'),l=$('cfg-l');if(!bar)return;var late=CUR==='s-info'||CUR==='s-files',c=late?[]:cfgChips();
+ // the bar appears with the first choice (and stays for help on the last two steps); before that it only covers the first question
+ var off=CUR==='s-done'||(!late&&!c.length);bar.hidden=off;document.body.classList.toggle('has-cfg',!off);if(off)return;
  l.innerHTML=c.length?'<small>اختيارك حتى الآن</small><ul class="cfg-c"></ul>':'<p>'+(CUR==='s-info'||CUR==='s-files'?'عندك سؤال عن طلبك؟':'تحتاج مساعدة في الاختيار؟')+'</p><small>فريق العناية بالعملاء على واتساب</small>';
  if(c.length){var ul=l.querySelector('ul');ul.classList.toggle('all',CFGX);var show=CFGX||c.length<=3?c:c.slice(0,2);show.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
   if(c.length>3){var mb=document.createElement('button');mb.type='button';mb.className='cfg-m';mb.textContent=CFGX?'أقل':'+'+(c.length-2);mb.setAttribute('aria-expanded',CFGX?'true':'false');mb.setAttribute('aria-label',CFGX?'أخفِ بقية اختياراتك':'اعرض كل اختياراتك ('+c.length+')');mb.addEventListener('click',function(){CFGX=!CFGX;cfgSync();var b2=document.querySelector('.cfg-m');if(b2)b2.focus({preventScroll:true});var u2=document.querySelector('.cfg-c');if(u2)u2.scrollTop=0});var li2=document.createElement('li');li2.className='mli';li2.appendChild(mb);ul.appendChild(li2)}}
