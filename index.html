@@ -158,7 +158,7 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 /* packages */
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .pkg{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:var(--s-4);background:var(--surface);position:relative}
-.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;inset:-1px;border-radius:var(--r-lg);background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%) top/100% 4px no-repeat;pointer-events:none}
 .pkg small{color:var(--primary);font-weight:600;font-size:var(--fs-body)}.pkg h3{font-size:var(--fs-title);margin:0;line-height:1.4}
 .pkg p{margin:0;color:var(--muted);font-size:var(--fs-body)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
@@ -166,6 +166,8 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 .ticks li::before{content:"";width:9px;height:9px;margin-top:var(--s-2);border-radius:var(--r-xs);background:var(--primary)}
 .dark .ticks li{color:var(--on-dark-2)}
 @media (max-width:1040px){.pkgs{grid-template-columns:1fr}}
+.pkgs.five{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-4)}
+.pkg .ex{font-size:var(--fs-sm)}
 .trades{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-6)}
 .trade{border-top:3px solid var(--navy);padding-top:var(--s-4)}.trade h3{font-size:var(--fs-title);margin:0 0 var(--s-2)}.trade p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.7}
 .trade .unit{display:inline-block;margin-top:var(--s-2);font-size:var(--fs-sm);font-weight:600;color:var(--primary)}
@@ -324,9 +326,6 @@ body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .next{list-style:none;margin:0;padding:var(--s-4) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--s-2);counter-reset:n}
 .next li{counter-increment:n;display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm);color:var(--text)}.next li::before{content:counter(n);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--on-dark);font-size:var(--fs-sm);display:grid;place-items:center;flex:none}
-.rec{border:1px solid var(--navy);border-radius:var(--r-lg);padding:var(--s-6);position:relative;margin-bottom:var(--s-6)}
-.rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
-.rec small{color:var(--primary);font-weight:600}.rec h3{font-size:var(--fs-title);margin:var(--s-1) 0 var(--s-2)}
 .err{color:var(--primary);font-weight:600;margin:0;min-height:1.6em}
 .q [tabindex="-1"]:focus{outline:none}
 .drop{display:block;border:2px dashed var(--line-2);border-radius:var(--r-lg);padding:var(--s-8) var(--s-6);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
@@ -430,7 +429,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
   <div class="wrap">
     <h2>من أين تبدأ؟</h2>
     <a class="path" href="/structure/"><b>أرض أريد بناءها <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></b><span>أعمال العظم كاملة، من تجهيز الأرض إلى سترة السطح والسور.</span></a>
-    <a class="path" href="/finishing/"><b>مبنى عظم أريد تشطيبه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل، حسب حاجتك.</span></a>
+    <a class="path" href="/finishing/"><b>مبنى عظم أريد تشطيبه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></b><span>خمس باقات تشمل المواد، أو المصنعية فقط، أو بنود محددة.</span></a>
     <a class="path" href="/join/"><b>أنا مقاول باطن أو مورد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></b><span>نعمل مع فرق وموردين ملتزمين بالمواعيد والجودة.</span></a>
   </div>
 </div>
@@ -480,7 +479,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
     <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
     <div class="tiles">
       <a class="tile np rv" href="/structure/"><div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div></a>
-      <a class="tile np rv" href="/finishing/"><div class="in"><h3>التشطيبات</h3><p>تختار البنود التي تحتاجها، ولكل بند وحدة سعر واضحة.</p><span class="more">بنود التشطيب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div></a>
+      <a class="tile np rv" href="/finishing/"><div class="in"><h3>التشطيبات</h3><p>خمس باقات تشمل المواد والتنفيذ والإدارة، أو المصنعية فقط، أو بنود محددة تختارها.</p><span class="more">باقات التشطيب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div></a>
     </div>
   </div>
 </section>

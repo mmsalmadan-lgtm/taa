@@ -147,7 +147,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 /* packages */
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .pkg{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:var(--s-4);background:var(--surface);position:relative}
-.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;inset:-1px;border-radius:var(--r-lg);background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%) top/100% 4px no-repeat;pointer-events:none}
 .pkg small{color:var(--primary);font-weight:600;font-size:var(--fs-body)}.pkg h3{font-size:var(--fs-title);margin:0;line-height:1.4}
 .pkg p{margin:0;color:var(--muted);font-size:var(--fs-body)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
@@ -311,9 +311,6 @@ body.has-cfg{padding-bottom:80px}body.has-cfg.has-tk{padding-bottom:120px}html{s
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .next{list-style:none;margin:0;padding:var(--s-4) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--s-2);counter-reset:n}
 .next li{counter-increment:n;display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm);color:var(--text)}.next li::before{content:counter(n);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--on-dark);font-size:var(--fs-sm);display:grid;place-items:center;flex:none}
-.rec{border:1px solid var(--navy);border-radius:var(--r-lg);padding:var(--s-6);position:relative;margin-bottom:var(--s-6)}
-.rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
-.rec small{color:var(--primary);font-weight:600}.rec h3{font-size:var(--fs-title);margin:var(--s-1) 0 var(--s-2)}
 .err{color:var(--primary);font-weight:600;margin:0;min-height:1.6em}
 .q [tabindex="-1"]:focus{outline:none}
 .drop{display:block;border:2px dashed var(--line-2);border-radius:var(--r-lg);padding:var(--s-8) var(--s-6);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
