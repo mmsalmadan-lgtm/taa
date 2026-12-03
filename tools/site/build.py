@@ -40,6 +40,7 @@ img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:var(--wrap);mar
 .top.solid .nav a:hover,.top.scrolled .nav a:hover,.top.solid .nav a[aria-current=page],.top.scrolled .nav a[aria-current=page]{background:var(--surface-2)}
 .nav .cta{background:var(--primary);color:var(--on-dark)!important;padding:var(--s-2) var(--s-6);margin-inline-start:var(--s-2);opacity:1}
 .nav .cta:hover{background:var(--primary-dk)!important}
+.nav .wa{display:none}
 .menu-btn{display:none;width:46px;height:46px;border:1px solid currentColor;border-radius:var(--r-sm);background:transparent;color:inherit;align-items:center;justify-content:center;cursor:pointer;opacity:.85}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;content:""}
 .menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
@@ -47,7 +48,9 @@ img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:var(--wrap);mar
 .nav{position:fixed;inset:84px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--surface);color:var(--text);padding:var(--s-2) var(--s-8) var(--s-6);box-shadow:var(--sh-2);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .18s,transform .18s var(--ease)}
 .has-preview .nav{top:117px}
 .nav.open{opacity:1;pointer-events:auto;transform:none}.nav a{padding:var(--s-4) var(--s-1);border-bottom:1px solid var(--line);border-radius:0;font-size:var(--fs-body)}
-.nav .cta{margin:var(--s-4) 0 0;text-align:center;border-radius:var(--r-sm);border:0}}
+.nav .cta{margin:var(--s-4) 0 0;text-align:center;border-radius:var(--r-sm);border:0}
+.nav .wa{display:block}
+.nav.open{box-shadow:var(--sh-2),0 0 0 100vmax var(--scrim-2)}}
 /* hero with photo */
 .hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:flex-end;color:var(--on-dark);background:var(--navy)}
 .hero.short{min-height:min(70vh,640px)}
@@ -186,6 +189,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s-8);flex-wrap:wrap}
 .band h2{font-size:var(--fs-display);margin:0;line-height:1.25;font-weight:700;max-width:18em}
 .band .btn{background:var(--surface);color:var(--primary)}.band .btn:hover{background:var(--primary-soft)}
+.band .btn.wa{background:transparent;color:var(--on-dark);border-color:var(--on-dark-3)}.band .btn.wa:hover{border-color:var(--on-dark);background:var(--fill-on-dark)}
 /* forms */
 form.ask{background:var(--surface);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1);border:1px solid var(--line);display:grid;gap:var(--s-4)}
 .field{display:grid;gap:var(--s-2)}.field label,.field legend{font-weight:600;font-size:var(--fs-body);padding:0}
@@ -351,12 +355,20 @@ body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
 .nextd b{font-size:var(--fs-body)}.nextd span{font-size:var(--fs-sm);color:var(--muted)}
 .done .no{display:inline-block;font-size:var(--fs-title);font-weight:700;padding:var(--s-2) var(--s-4);border-radius:var(--r-sm);background:var(--surface-2);margin:var(--s-2) 0 var(--s-4)}
 .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+/* phone action bar (LIVE pages, phones only) */
+.actbar{display:none}
+@media (max-width:720px){.actbar{position:fixed;inset-inline:0;bottom:0;z-index:65;display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s-2);padding:var(--s-2) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .2s var(--ease)}
+.actbar .btn{justify-content:center;padding:var(--s-2) var(--s-4);min-height:48px}
+.actbar .btn.wa{border-color:var(--line-2);color:var(--text)}
+.actbar.off{transform:translateY(110%)}
+body.has-ab{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.menu-open .actbar{transform:translateY(110%)}}
 /* footer */
 footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s-6);font-size:var(--fs-body)}
 .ft{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:var(--s-12)}
 .ft-logo{height:76px;width:auto;margin-bottom:var(--s-6)}
 .ft h4{font-size:var(--fs-body);font-weight:600;margin:0 0 var(--s-4);opacity:.9}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
-.ft a{text-decoration:none;opacity:.78}.ft a:hover{opacity:1}
+.ft a{text-decoration:none;opacity:.78}.ft ul a{display:inline-flex;align-items:center;min-height:44px}.ft ul{gap:0}.ft a:hover{opacity:1}
 .reg{display:flex;align-items:center;gap:var(--s-4);text-decoration:none;margin-top:var(--s-4)}
 .reg img{width:46px;height:auto;border-radius:var(--r-xs)}.reg dl{margin:0;display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-6)}
 .reg dt{font-size:var(--fs-sm);opacity:.7}.reg dd{margin:0;font-size:var(--fs-body);font-weight:600}
@@ -396,10 +408,15 @@ NAV = [("index.html", "الرئيسية"), ("services-structure.html", "العظ
 if LIVE:  # no projects page until real projects exist; the store joins the menu, as on price/ and store/
     NAV = [n for n in NAV if n[0] != "projects.html"] + [("/store/", "مواد")]
 
+WA = "https://wa.me/966573763445"
+# Phone bar: the two ways to start, always one thumb away on phones (hidden while the hero buttons are on screen).
+ACTBAR = f'<div class="actbar" id="actbar"><a class="btn red" href="price.html">اطلب عرض سعر</a><a class="btn wa" href="{WA}" rel="noopener">واتساب</a></div>'
+
 JS = r"""
 (function(){var t=document.getElementById('top');if(!t.classList.contains('solid')){var f=function(){t.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',f,{passive:true});f()}
-var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');function s(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});n.addEventListener('click',function(e){if(e.target.closest('a'))s()});addEventListener('keydown',function(e){if(e.key==='Escape')s()});
+var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');function s(){n.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');document.body.classList.toggle('menu-open',o)});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('#nav,.menu-btn')){e.preventDefault();e.stopPropagation();s()}},true);n.addEventListener('click',function(e){if(e.target.closest('a'))s()});addEventListener('keydown',function(e){if(e.key==='Escape')s()});
+var ab=document.getElementById('actbar'),hb=document.querySelector('.hero .btns');if(ab){document.body.classList.add('has-ab');if(hb&&'IntersectionObserver' in window)new IntersectionObserver(function(e){ab.classList.toggle('off',e[0].isIntersecting)}).observe(hb)}
 var fb=document.querySelectorAll('.filters button');fb.forEach(function(x){x.addEventListener('click',function(){fb.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var k=x.dataset.k;document.querySelectorAll('[data-kind]').forEach(function(c){c.hidden=!(k==='all'||c.dataset.kind.indexOf(k)>=0)})})});
 var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e){e.preventDefault();var v=function(n){var el=a.elements[n];return el?(el.value||'').trim():''};var L=['السلام عليكم، أرغب في عرض سعر.'];if(v('name'))L.push('الاسم: '+v('name'));var k=a.querySelector('input[name=kind]:checked');if(k)L.push('نوع العمل: '+k.value);if(v('loc'))L.push('الموقع: '+v('loc'));if(v('note'))L.push('ملاحظات: '+v('note'));L.push('سأرفق المخططات في المحادثة.');window.open('https://wa.me/966573763445?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')});
 })();
@@ -410,11 +427,13 @@ def live(html):
     html = re.sub(r'href="([a-z-]+\.html)"', lambda m: f'href="{URL.get(m.group(1), m.group(1))}"', html)
     return html.replace('"../assets/', '"/assets/').replace('"../cr-logo.png"', '"/cr-logo.png"').replace('"../vat-logo.png"', '"/vat-logo.png"')
 
-def nav_html(current=None):
-    return "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV) + '<a class="cta" href="price.html">اطلب عرض سعر</a>'
+def nav_html(current=None, wa=False):
+    links = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
+    if wa: links += f'<a class="wa" href="{WA}" rel="noopener">واتساب المبيعات</a>'
+    return links + '<a class="cta" href="price.html">اطلب عرض سعر</a>'
 
 def page(fname, title, desc, body, hero=True, current=None, extra=""):
-    navlinks = nav_html(current)
+    navlinks = nav_html(current, wa=True)
     url = SITE + URL.get(fname, "/")
     meta = ('<meta name="robots" content="noindex, nofollow">' if not LIVE or fname == "404.html" else
             f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_SA">\n'
@@ -453,8 +472,8 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
 {body}
 </main>
 {FOOTER}
+{ACTBAR if LIVE else ""}
 <script>{JS}{extra}</script>
-<script src="../assets/ticker.js" defer></script>
 </body>
 </html>"""
 
@@ -594,7 +613,7 @@ home = f"""
   </div>
 </section>
 
-<div class="band"><div class="wrap"><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- structure ----------
@@ -641,7 +660,7 @@ structure = f"""
     </div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>أرسل مخططاتك ونعطيك سعراً للباقات الثلاث.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>أرسل مخططاتك ونعطيك سعراً للباقات الثلاث.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- finishing ----------
@@ -679,7 +698,7 @@ finishing = f"""
     </div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>حدّد البنود التي تحتاجها ونرسل لك السعر.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>حدّد البنود التي تحتاجها ونرسل لك السعر.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- projects ----------
@@ -696,7 +715,7 @@ projects = f"""
     <div class="cards">{"".join(pcard(p,i+1) for i,p in enumerate(PROJECTS))}</div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>مشروعك القادم يبدأ بالمخططات.</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>مشروعك القادم يبدأ بالمخططات.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- one project (template) ----------
@@ -734,7 +753,7 @@ project = f"""
     </ol>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>تريد بيتاً مثله؟</h2><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+<div class="band"><div class="wrap"><h2>تريد بيتاً مثله؟</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- about ----------
