@@ -11,7 +11,8 @@ LIVE = "--live" in sys.argv[2:]
 SITE = "https://taaa.sa"
 # live URL of each template page (the review templates keep their file names)
 URL = {"index.html": "/", "services-structure.html": "/structure/", "services-finishing.html": "/finishing/",
-       "about.html": "/about/", "join.html": "/join/", "contact.html": "/contact/", "price.html": "/price/"}
+       "about.html": "/about/", "join.html": "/join/", "contact.html": "/contact/", "price.html": "/price/",
+       "privacy.html": "/privacy/"}
 os.makedirs(OUT, exist_ok=True)
 
 CSS = r"""@font-face{font-family:"SAR";src:url(data:font/woff2;base64,d09GMgABAAAAAAT0AA0AAAAAC2QAAASeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhgGYACCZhEICocEhXcLGgABNgIkAzAEIAWHLgeBBRvVCSCOwnEvSojJ5ORhKiWep9/bPPc32mdnUaW+wXeJKlVIJCg8CIfcQWViVHSETJeZqNqErgZPp/28VaAy13pTkXvNQZv4IHCbHD9In+dyevP5Cfy7K+slmC3ybGwuLx2T18L1PKA2pnPbFCvQCdbLLSJq0N0AB31thACv29f9APD1k6ZUJ0tAD4aoQDO8bhmyFC1UI+oCuAO15AO2Q8G5MwSqDefwClCi9Be6wX9nQPsMEKAeA1AQUIMaLCGACzQCljAqQE+OwoCjcu0D6kv8/x/sl6sfkIpP/3/9/WpgdgoEQAeYoIR0QACkAlSghuJ31w3LAXyr/P+vAvSAOTCAzAK5B6CBQzRNhcGgGoYLL+dYrlnFKgu9iOcEj646uXaI2W3sJ9lTI4EetCRQAgulmH6SYMZBziQb1xBipCaQaS6l0vWRWr1q1aFDnTA52r1fr8fUTpXKWvLQ4KnSwb0+PppFHxtVC1at2uXrO9JOSIUWTzV+QWdXLT0K2uhG0jpJEiZs6WjSR9KuG9Zv1u+P2q1UujpcsT1L3dNzqhQszNevVtPHSYnHKlXoGEWtDpi6yX/duUgVJGGvzwIypcpt/Ni4Jly1atcq32n6zc+V4+ld7k6gz53h7vgOHLKN10L3KkUS7kouYUcPhGVony1zOi//ctkTdm/3kAqubk+P0MptoSFlXH1d5ZyIwuAyWX7+z+picypWzAjs1xCbVaGJLgqt5qqbqg/Y6ntEjm76aneF9Yjvano5HXrdrjSkllfHmVOk+o/IY8O89mBNc9Lbwcoe28z7DRmFzSmN4wbrT5X+B/E2SdMQn2S1PFaUu1OkJfIXKxVt+w1pFa2xjdll47yrvsvczl7/4ETotcmj56Zkzxs3b+7w0ZMNx9wX7srQ8rIsghhH+yj839cG7rwS/FVUQnWXgYUdjUP+HL5C8fybvBJ6ZQRWMKOhfsi7ZqHZEz4e3TZxMtEqXR8kGN0n/5/a9jk9IKKiFlmPtlWvYKy8rF34efCtxR9snP0uNWnu7Jj8kj9HHV1INdJDNT2jhozoFXwqYPLE+VjfWDBpsq7FUrJmU3brXPVwppI6gm8PCAjcX9RU3FdX8KtcJcczkIBc+4K9C8ZdxNPL/LtD9KcF19fLgOpBtODVPMNO+5d0/C2p2BEBPefddskgYA8Aa9mMABgKQwChUg9RkbGjprcJDW9v0SJ+QccrQRhDkk6Os7mYoEtPTCIZQk6xo9ALyCFMI3lIDtjnGFLlm9EzZJUcNNIoAAUACL10ULSMoCUYAkaUk2BRfgAnwm+QoZJMytlMKIQkH0pUBpAqdhjUMjIGGlTuklr2MTzoI92UJ23+wONVGmQ40WC8UgM5iCwsRBYopXLQcHEwXzrQIVosogW4IRrFwqmv4ZzGEQ2Em8tRFmff4c5x4kDgmpXdKAOJhsMnRWOAIg8/SVZ+YGXZ5ee18vMkZYbYopod2PHxMh22lbggxy4aiTp8UzunkRxGMUliNsQgyayTKk8k+l05RzpGmT7YjNb5FSWKKTxHRVTCPj0ISoRIUaJDEZowhCWctufXnHPwkJG/e0pZDQA=) format("woff2");font-weight:100 500;unicode-range:U+20C1}
@@ -363,16 +364,16 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 @media (max-width:1040px){.ft{grid-template-columns:1fr 1fr;gap:var(--s-8)}}@media (max-width:620px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (max-width:620px){.wrap{padding:0 var(--s-4)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
-/* live site without photos yet: the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
-.hero:not(:has(>.ph)){min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
-.hero.short:not(:has(>.ph)){min-height:min(56vh,520px)}
-.hero:not(:has(>.ph)) .wrap{padding-top:calc(84px + var(--s-12))}
-.hero:not(:has(>.ph))::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
+/* live site without photos yet (.np = no photo, set by page() when LIVE): the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
+.hero.np{min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
+.hero.short.np{min-height:min(56vh,520px)}
+.hero.np .wrap{padding-top:calc(84px + var(--s-12))}
+.hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
 .split>:only-child{grid-column:1/-1;max-width:44em}
-.tile:not(:has(.ph)){min-height:320px;background:var(--navy);transition:background .2s}.tile:not(:has(.ph)):hover{background:var(--navy-2)}
-.tile:not(:has(.ph))::after{display:none}
+.tile.np{min-height:320px;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np::after{display:none}
 .lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
-@media (max-width:900px){.tile:not(:has(.ph)){min-height:260px}}
+@media (max-width:900px){.tile.np{min-height:260px}}
 """
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
@@ -406,6 +407,11 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
             f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_SA">\n'
             f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{SITE}/assets/logo-navy.png">')
+    if LIVE:  # no photos live yet: mark photo-less heroes and tiles (plain classes, so browsers without :has get them too)
+        body = body.replace('class="hero short"', 'class="hero short np"').replace('class="hero"', 'class="hero np"').replace('class="tile rv"', 'class="tile np rv"')
+        if fname == "index.html":  # Meta's domain verification (was on the old home) and the old privacy anchor
+            meta += '\n<meta name="facebook-domain-verification" content="aycffcljudn747i5xb2561mej8nihe">'
+            extra += "\nif(location.hash==='#privacy')location.replace('/privacy/');"
     preview = "" if LIVE else '<div class="preview">نسخة تجريبية للمراجعة — الصور والمشاريع تجريبية وتُستبدل بصور ومشاريع حقيقية قبل النشر.</div>\n'
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -449,7 +455,7 @@ FOOTER = """<footer>
         <div class="reg"><img src="../vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
       <div><h4>الخدمات</h4><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
-      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
+      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
       <div><h4>تواصل معنا</h4><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
         <li><a href="https://wa.me/966534854554">مقاولو الباطن والمشتريات: <span class="ltr">0534854554</span></a></li>
@@ -752,6 +758,17 @@ join = f"""
 <section>
   <div class="wrap">
     <div class="split rv">{ph("team.svg","فريق المؤسسة")}<div><p class="eyebrow">الوظائف</p><h3>مهندسو مواقع، ومشرفون، وفنيون.</h3><p>أرسل سيرتك الذاتية والتخصص الذي تتقدّم له إلى البريد الإلكتروني.</p><a class="btn navy" href="mailto:info@taaa.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9">أرسل سيرتك الذاتية</a></div></div>
+  </div>
+</section>
+"""
+
+# ---------- privacy (the old home's notice, word for word; Meta's WhatsApp policy link may point here) ----------
+privacy = f"""
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / الخصوصية</p><h1>الخصوصية والتواصل عبر واتساب</h1><p>المبيعات <a href="tel:+966573763445" class="ltr">0573763445</a> · <a href="mailto:info@taaa.sa" class="ltr">info@taaa.sa</a></p></div></div>
+<section>
+  <div class="wrap prose" style="max-width:48em">
+    <p>تستخدم المؤسسة واتساب للتواصل مع عملائها وفريق العمل بخصوص مشاريعهم: تحديثات الأعمال، والاستلام، والدفعات، والملاحظات. تُستخدم البيانات المرسلة (الاسم، رقم الجوال، صور الأعمال) لتنفيذ المشروع ومتابعته فقط، ولا تُباع ولا تُشارك لأغراض تسويقية. يمكن لأي شخص طلب إيقاف الرسائل في أي وقت بالرد على الرسالة أو التواصل مع الرقم أعلاه.</p>
+    <p lang="en" dir="ltr" style="text-align:left">We use WhatsApp to communicate with our clients and team about their projects (work updates, handovers, payments and notes). Data shared with us (name, mobile number, site photos) is used only to deliver and follow up the project and is never sold or shared for marketing. Anyone can ask to stop messages at any time by replying or contacting the number above.</p>
   </div>
 </section>
 """
@@ -1104,6 +1121,7 @@ PAGES = [
     ("join.html", "اعمل معنا | مؤسسة طاء الرائدة", join, False),
     ("contact.html", "تواصل معنا | مؤسسة طاء الرائدة", contact, False),
     ("price.html", "اطلب عرض سعر | مؤسسة طاء الرائدة", price, False),
+    ("privacy.html", "الخصوصية | مؤسسة طاء الرائدة", privacy, False),
 ]
 DESC = "مؤسسة طاء الرائدة للمقاولات العامة — أعمال العظم والتشطيبات للفلل والمباني السكنية في المنطقة الشرقية."
 
@@ -1140,6 +1158,8 @@ else:
         s2 = re.sub(r'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">.*?</nav>',
                     lambda m: live(f'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">{nav_html(cur)}</nav>'), s, count=1, flags=re.S)
         s2 = re.sub(r"<footer>.*?</footer>", lambda m: live(FOOTER), s2, count=1, flags=re.S)
+        canon = f'<link rel="canonical" href="{SITE}/{rel[:-len("index.html")]}">'
+        if canon not in s2: s2 = s2.replace("<title>", canon + "\n<title>", 1)
         assert s2.count("<footer>") == 1 and "/#partners" not in s2, rel
         write(rel, s2)
     print("built live", len(built), "pages + 404, sitemap, robots; menu and footer stamped into price/ and store/")

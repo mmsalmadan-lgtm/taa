@@ -365,16 +365,16 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 @media (max-width:1040px){.ft{grid-template-columns:1fr 1fr;gap:var(--s-8)}}@media (max-width:620px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (max-width:620px){.wrap{padding:0 var(--s-4)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
-/* live site without photos yet: the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
-.hero:not(:has(>.ph)){min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
-.hero.short:not(:has(>.ph)){min-height:min(56vh,520px)}
-.hero:not(:has(>.ph)) .wrap{padding-top:calc(84px + var(--s-12))}
-.hero:not(:has(>.ph))::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
+/* live site without photos yet (.np = no photo, set by page() when LIVE): the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
+.hero.np{min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
+.hero.short.np{min-height:min(56vh,520px)}
+.hero.np .wrap{padding-top:calc(84px + var(--s-12))}
+.hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
 .split>:only-child{grid-column:1/-1;max-width:44em}
-.tile:not(:has(.ph)){min-height:320px;background:var(--navy);transition:background .2s}.tile:not(:has(.ph)):hover{background:var(--navy-2)}
-.tile:not(:has(.ph))::after{display:none}
+.tile.np{min-height:320px;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np::after{display:none}
 .lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
-@media (max-width:900px){.tile:not(:has(.ph)){min-height:260px}}
+@media (max-width:900px){.tile.np{min-height:260px}}
 </style>
 </head>
 <body>
@@ -388,7 +388,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 </header>
 <main id="main">
 
-<section class="hero short" style="padding:0">
+<section class="hero short np" style="padding:0">
   
   <div class="wrap">
     <p class="crumb"><a href="/">الرئيسية</a> / خدماتنا</p>
@@ -450,7 +450,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
         <div class="reg"><img src="/vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
       <div><h4>الخدمات</h4><ul><li><a href="/structure/">أعمال العظم</a></li><li><a href="/finishing/">التشطيبات</a></li><li><a href="/store/">مواد</a></li></ul></div>
-      <div><h4>المؤسسة</h4><ul><li><a href="/about/">عن المؤسسة</a></li><li><a href="/join/">اعمل معنا</a></li><li><a href="/price/">اطلب عرض سعر</a></li><li><a href="/contact/">تواصل معنا</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
+      <div><h4>المؤسسة</h4><ul><li><a href="/about/">عن المؤسسة</a></li><li><a href="/join/">اعمل معنا</a></li><li><a href="/price/">اطلب عرض سعر</a></li><li><a href="/contact/">تواصل معنا</a></li><li><a href="/privacy/">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
       <div><h4>تواصل معنا</h4><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
         <li><a href="https://wa.me/966534854554">مقاولو الباطن والمشتريات: <span class="ltr">0534854554</span></a></li>
