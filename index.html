@@ -149,6 +149,9 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 .qa small{color:var(--primary);font-weight:600;font-size:var(--fs-sm)}
 .qa h3{font-size:var(--fs-title);margin:0;line-height:1.4}
 .qa p{margin:0;color:var(--muted)}
+@media (min-width:1041px){.commit.c3{grid-template-columns:repeat(3,1fr)}}
+/* two same-colour sections in a row keep a visible break */
+.grey+.grey,section:not([class])+section:not([class]){border-top:1px solid var(--line)}
 @media (max-width:1040px){.qa{grid-template-columns:1fr 1fr}}@media (max-width:620px){.qa{grid-template-columns:1fr}}
 @media (max-width:1040px){.commit{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}.commit div:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 @media (max-width:620px){.commit{grid-template-columns:1fr}.commit div{border-inline-start:0!important;padding-inline-start:0!important}}
@@ -508,9 +511,8 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 <section>
   <div class="wrap">
     <div class="head rv"><div><p class="eyebrow">التزاماتنا</p><h2 class="big">قواعد لا نتنازل عنها.</h2></div><p>ثابتة في كل مشروع، مهما كانت الباقة أو السعر.</p></div>
-    <div class="commit rv">
+    <div class="commit c3 rv">
       <div><h3>الكميات</h3><p>حصر كميات للمالك قبل كل مرحلة.</p></div>
-      <div><h3>الاستلام</h3><p>يُفحص كل بند قبل استلامه.</p></div>
       <div><h3>الموقع</h3><p>السور المؤقت ولوحة المشروع قبل بدء الحفر، وإسناد جوانب الحفر عند الحاجة.</p></div>
       <div><h3>الضمان</h3><p>10 سنوات على الهيكل الإنشائي، ومعالجة ملاحظات الضمان خلال أسبوع.</p></div>
     </div>
