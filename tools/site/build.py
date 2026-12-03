@@ -135,11 +135,12 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .tile .more{color:var(--on-dark)}
 @media (max-width:900px){.tiles{grid-template-columns:1fr}.tile{min-height:420px}.tile .in{padding:var(--s-6)}}
 /* commitments */
-.commit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-on-dark)}
-.commit div{padding:var(--s-8) var(--s-6) 0 0;border-inline-start:1px solid var(--line-on-dark)}.commit div:first-child{border-inline-start:0;padding-inline-start:0}
+.commit{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-2)}
+.commit div{padding:var(--s-8) var(--s-6) 0 0;border-inline-start:1px solid var(--line-2)}.commit div:first-child{border-inline-start:0;padding-inline-start:0}
 .commit h3{font-size:var(--fs-title);margin:0 0 var(--s-2);font-weight:600;display:flex;gap:var(--s-2);align-items:center}
 .commit h3::before{content:"";width:10px;height:10px;border-radius:var(--r-xs);background:var(--primary)}
-.commit p{margin:0;color:var(--on-dark-2);font-size:var(--fs-body);line-height:1.7;padding-inline-end:var(--s-4)}
+.commit p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.7;padding-inline-end:var(--s-4)}
+.dark .commit,.dark .commit div{border-color:var(--line-on-dark)}.dark .commit p{color:var(--on-dark-2)}
 @media (max-width:1040px){.commit{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}.commit div:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 @media (max-width:620px){.commit{grid-template-columns:1fr}.commit div{border-inline-start:0!important;padding-inline-start:0!important}}
 /* steps */
@@ -601,13 +602,13 @@ home = f"""
 </section>
 
 {HOME_PROJECTS}
-<section class="dark">
+<section class="grey">
   <div class="wrap">
-    <div class="head rv"><div><p class="eyebrow" style="color:var(--on-dark)">التزاماتنا</p><h2 class="big">قواعد لا نتنازل عنها.</h2></div><p>ثابتة في كل مشروع، مهما كانت الباقة أو السعر.</p></div>
+    <div class="head rv"><div><p class="eyebrow">التزاماتنا</p><h2 class="big">قواعد لا نتنازل عنها.</h2></div><p>ثابتة في كل مشروع، مهما كانت الباقة أو السعر.</p></div>
     <div class="commit rv">
-      <div><h3>الجودة</h3><p>لا تُصب خرسانة قبل اعتماد الاستشاري ومفتش التأمين، ويُفحص كل بند قبل استلامه.</p></div>
+      <div><h3>الكميات</h3><p>حصر كميات للمالك قبل كل مرحلة.</p></div>
+      <div><h3>الاستلام</h3><p>يُفحص كل بند قبل استلامه.</p></div>
       <div><h3>الموقع</h3><p>السور المؤقت ولوحة المشروع قبل بدء الحفر، وإسناد جوانب الحفر عند الحاجة.</p></div>
-      <div><h3>الوضوح</h3><p>حصر كميات للمالك قبل كل مرحلة، وتقارير وصور يومية من الموقع.</p></div>
       <div><h3>الضمان</h3><p>10 سنوات على الهيكل الإنشائي، ومعالجة ملاحظات الضمان خلال أسبوع.</p></div>
     </div>
   </div>
