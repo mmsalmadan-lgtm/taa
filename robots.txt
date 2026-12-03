@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /d/
+Disallow: /f/
+Disallow: /q/
+Disallow: /t/
+
+Sitemap: https://taaa.sa/sitemap.xml

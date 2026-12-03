@@ -5,7 +5,12 @@ Static site of مؤسسة طاء الرائدة للمقاولات العامة 
 The bot (repo mmsalmadan-lgtm/taa-bot) is the back end; read its CLAUDE.md for the data model and business rules.
 
 ## Layout
-- `index.html` — public company site.
+- Public company site (launched 3 Dec 2026, Arabic only, owner's choice): `index.html`, `structure/`, `finishing/`, `about/`,
+  `join/`, `contact/`, `404.html`, `robots.txt`, `sitemap.xml` are GENERATED — edit `tools/site/build.py`, then run
+  `python3 tools/site/build.py . --live` from the repo root (it also stamps the shared menu and footer into the hand-kept
+  `price/` and `store/`). No demo pictures and no projects pages go live: the projects templates and demo images come back
+  only with real projects, photos and each customer's consent. `python3 tools/site/build.py <dir>` (no `--live`) writes the
+  review templates with demo pictures into `<dir>` for trying a section first — never commit that output.
 - `f/index.html` — the bot's web forms page (`FORM_PAGE` = https://taaa.sa/f/), opened from signed WhatsApp links.
 - `d/index.html` — «لوحة متابعة طاء», the office dashboard (the main work here).
 - `d/audit.html` — the old «تدقيق طاء» audit app's code with a data shim. It is NOT shown to users: the dashboard runs it in a
