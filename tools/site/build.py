@@ -377,7 +377,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 .ft-bottom{border-top:1px solid var(--line-on-dark);margin-top:var(--s-14);padding-top:var(--s-4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2);font-size:var(--fs-sm);opacity:.7}
 @media (max-width:1040px){.ft{grid-template-columns:1fr 1fr;gap:var(--s-8)}}@media (max-width:620px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media (max-width:620px){.wrap{padding:0 var(--s-4)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
+@media (max-width:620px){.wrap{padding:0 var(--s-6)}.paths h2{padding:var(--s-6) var(--s-6) var(--s-2)}.path{padding:var(--s-6)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
 /* live site without photos yet (.np = no photo, set by page() when LIVE): the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
 .hero.np{min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
 .hero.short.np{min-height:min(56vh,520px)}
