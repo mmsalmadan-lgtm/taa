@@ -219,7 +219,20 @@ fieldset.field{border:0;margin:0;padding:0}
 .sopt:has(input:checked){border:2px solid var(--navy);padding:calc(var(--s-2) - 1px) calc(var(--s-4) - 1px)}.sopt:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
 .sopt .sn{font-size:var(--fs-body);font-weight:600}.sopt .sd{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}.sopt:has(input:checked) .sd{color:var(--text)}
 .sopt .sar{font-family:"SAR"}
-.sups{display:grid;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-md);background:var(--surface-2)}.sups[hidden]{display:none}
+.sups{display:grid;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-md);background:var(--surface-2)}
+.sups{gap:var(--s-2)}.sups-h{margin-bottom:var(--s-2)}
+.sdet{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface)}
+.ssum{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);min-height:64px;padding:var(--s-2) var(--s-4);cursor:pointer;border-radius:var(--r-sm)}
+.ssum::-webkit-details-marker{display:none}.ssum:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ssum .sl{display:grid;line-height:1.4}.ssum small{font-size:var(--fs-sm);color:var(--muted)}.ssum b{font-size:var(--fs-body)}
+.ssum .sp{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+.ssum .sp::after{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.sdet[open] .ssum .sp::after{transform:rotate(-45deg)}.sdet[open] .ssum{border-bottom:1px solid var(--line);border-radius:var(--r-sm) var(--r-sm) 0 0}
+.sdet .sgrp{padding:var(--s-2) var(--s-4) var(--s-4)}
+.trust{list-style:none;margin:var(--s-6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.trust li{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-4);border-radius:var(--r-pill);background:var(--success-soft);color:var(--text);font-size:var(--fs-sm);font-weight:600}
+.trust li::before{content:"✓";color:var(--success)}
+@media (prefers-reduced-motion:reduce){.ssum .sp::after{transition:none}}.sups[hidden]{display:none}
 .sups-h{margin:0;display:grid;gap:var(--s-1)}.sups-h b{font-size:var(--fs-body)}.sups-h span{font-size:var(--fs-sm);color:var(--muted)}
 .chipq label[hidden],fieldset.chipq[hidden]{display:none}
 .fit{display:grid;gap:var(--s-6);margin:0 0 var(--s-8)}#s-spk .rec-why{margin-bottom:var(--s-6)}
