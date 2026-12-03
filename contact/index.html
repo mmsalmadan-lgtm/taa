@@ -142,6 +142,16 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 .commit h3::before{content:"";width:10px;height:10px;border-radius:var(--r-xs);background:var(--primary)}
 .commit p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.7;padding-inline-end:var(--s-4)}
 .dark .commit,.dark .commit div{border-color:var(--line-on-dark)}.dark .commit p{color:var(--on-dark-2)}
+/* quality steps (home) */
+.qa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-6)}
+.qa li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);display:grid;gap:var(--s-2);align-content:start}
+.qa small{color:var(--primary);font-weight:600;font-size:var(--fs-sm)}
+.qa h3{font-size:var(--fs-title);margin:0;line-height:1.4}
+.qa p{margin:0;color:var(--muted)}
+@media (min-width:1041px){.commit.c3{grid-template-columns:repeat(3,1fr)}}
+/* two same-colour sections in a row keep a visible break */
+.grey+.grey,section:not([class])+section:not([class]){border-top:1px solid var(--line)}
+@media (max-width:1040px){.qa{grid-template-columns:1fr 1fr}}@media (max-width:620px){.qa{grid-template-columns:1fr}}
 @media (max-width:1040px){.commit{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}.commit div:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 @media (max-width:620px){.commit{grid-template-columns:1fr}.commit div{border-inline-start:0!important;padding-inline-start:0!important}}
 /* steps */
