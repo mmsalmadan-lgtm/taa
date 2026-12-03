@@ -384,7 +384,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 .hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
 .split>:only-child{grid-column:1/-1;max-width:44em}
 .tile.np{min-height:0;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
-.tile.np .in{position:static;padding:var(--s-8)}.tile.np h3{font-size:var(--fs-title)}
+.tile.np{display:flex}.tile.np .in{position:static;padding:var(--s-8);flex:1;display:flex;flex-direction:column;align-items:flex-start}.tile.np .more{margin-top:auto}.tile.np h3{font-size:var(--fs-title)}
 .tile.np::after{display:none}
 .lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
 @media (max-width:900px){.tile.np .in{padding:var(--s-6)}}
@@ -598,7 +598,7 @@ home = f"""
     <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
     <div class="tiles">
       <a class="tile rv" href="services-structure.html">{ph("rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
-      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>التشطيبات</h3><p>خمس باقات تشمل المواد والتنفيذ والإدارة، أو المصنعية فقط، أو بنود محددة تختارها.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
+      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
     </div>
   </div>
 </section>
