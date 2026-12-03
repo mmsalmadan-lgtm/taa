@@ -1,8 +1,18 @@
-# Builds the v2 site templates (taaa.sa/v2/) — every page one self-contained HTML file (inline CSS/JS),
-# shared header/footer written once here. Demo images live in v2/img and are marked «صورة تجريبية».
-# Usage: python3 build.py <out dir>
-import os, sys
+# Builds the public site — every page one self-contained HTML file (inline CSS/JS), shared header/footer written once here.
+# Usage:
+#   python3 build.py <repo root> --live   the live site (owner, 3 Dec 2026): / structure/ finishing/ about/ join/ contact/ + 404.html,
+#                                          robots.txt, sitemap.xml; stamps the same menu and footer into price/ and store/.
+#                                          No demo pictures and no projects pages until real ones exist.
+#   python3 build.py <out dir>            the review templates with demo pictures (img/, marked «صورة تجريبية») and the
+#                                          projects pages, noindex — for trying a section before it goes live.
+import os, re, sys
 OUT = sys.argv[1]
+LIVE = "--live" in sys.argv[2:]
+SITE = "https://taaa.sa"
+# live URL of each template page (the review templates keep their file names)
+URL = {"index.html": "/", "services-structure.html": "/structure/", "services-finishing.html": "/finishing/",
+       "about.html": "/about/", "join.html": "/join/", "contact.html": "/contact/", "price.html": "/price/",
+       "privacy.html": "/privacy/"}
 os.makedirs(OUT, exist_ok=True)
 
 CSS = r"""@font-face{font-family:"SAR";src:url(data:font/woff2;base64,d09GMgABAAAAAAT0AA0AAAAAC2QAAASeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhgGYACCZhEICocEhXcLGgABNgIkAzAEIAWHLgeBBRvVCSCOwnEvSojJ5ORhKiWep9/bPPc32mdnUaW+wXeJKlVIJCg8CIfcQWViVHSETJeZqNqErgZPp/28VaAy13pTkXvNQZv4IHCbHD9In+dyevP5Cfy7K+slmC3ybGwuLx2T18L1PKA2pnPbFCvQCdbLLSJq0N0AB31thACv29f9APD1k6ZUJ0tAD4aoQDO8bhmyFC1UI+oCuAO15AO2Q8G5MwSqDefwClCi9Be6wX9nQPsMEKAeA1AQUIMaLCGACzQCljAqQE+OwoCjcu0D6kv8/x/sl6sfkIpP/3/9/WpgdgoEQAeYoIR0QACkAlSghuJ31w3LAXyr/P+vAvSAOTCAzAK5B6CBQzRNhcGgGoYLL+dYrlnFKgu9iOcEj646uXaI2W3sJ9lTI4EetCRQAgulmH6SYMZBziQb1xBipCaQaS6l0vWRWr1q1aFDnTA52r1fr8fUTpXKWvLQ4KnSwb0+PppFHxtVC1at2uXrO9JOSIUWTzV+QWdXLT0K2uhG0jpJEiZs6WjSR9KuG9Zv1u+P2q1UujpcsT1L3dNzqhQszNevVtPHSYnHKlXoGEWtDpi6yX/duUgVJGGvzwIypcpt/Ni4Jly1atcq32n6zc+V4+ld7k6gz53h7vgOHLKN10L3KkUS7kouYUcPhGVony1zOi//ctkTdm/3kAqubk+P0MptoSFlXH1d5ZyIwuAyWX7+z+picypWzAjs1xCbVaGJLgqt5qqbqg/Y6ntEjm76aneF9Yjvano5HXrdrjSkllfHmVOk+o/IY8O89mBNc9Lbwcoe28z7DRmFzSmN4wbrT5X+B/E2SdMQn2S1PFaUu1OkJfIXKxVt+w1pFa2xjdll47yrvsvczl7/4ETotcmj56Zkzxs3b+7w0ZMNx9wX7srQ8rIsghhH+yj839cG7rwS/FVUQnWXgYUdjUP+HL5C8fybvBJ6ZQRWMKOhfsi7ZqHZEz4e3TZxMtEqXR8kGN0n/5/a9jk9IKKiFlmPtlWvYKy8rF34efCtxR9snP0uNWnu7Jj8kj9HHV1INdJDNT2jhozoFXwqYPLE+VjfWDBpsq7FUrJmU3brXPVwppI6gm8PCAjcX9RU3FdX8KtcJcczkIBc+4K9C8ZdxNPL/LtD9KcF19fLgOpBtODVPMNO+5d0/C2p2BEBPefddskgYA8Aa9mMABgKQwChUg9RkbGjprcJDW9v0SJ+QccrQRhDkk6Os7mYoEtPTCIZQk6xo9ALyCFMI3lIDtjnGFLlm9EzZJUcNNIoAAUACL10ULSMoCUYAkaUk2BRfgAnwm+QoZJMytlMKIQkH0pUBpAqdhjUMjIGGlTuklr2MTzoI92UJ23+wONVGmQ40WC8UgM5iCwsRBYopXLQcHEwXzrQIVosogW4IRrFwqmv4ZzGEQ2Em8tRFmff4c5x4kDgmpXdKAOJhsMnRWOAIg8/SVZ+YGXZ5ee18vMkZYbYopod2PHxMh22lbggxy4aiTp8UzunkRxGMUliNsQgyayTKk8k+l05RzpGmT7YjNb5FSWKKTxHRVTCPj0ISoRIUaJDEZowhCWctufXnHPwkJG/e0pZDQA=) format("woff2");font-weight:100 500;unicode-range:U+20C1}
@@ -354,12 +364,24 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 @media (max-width:1040px){.ft{grid-template-columns:1fr 1fr;gap:var(--s-8)}}@media (max-width:620px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (max-width:620px){.wrap{padding:0 var(--s-4)}body{font-size:var(--fs-body)}.btns .btn{width:100%;justify-content:center}.hero .wrap{padding-bottom:var(--s-12)}}
+/* live site without photos yet (.np = no photo, set by page() when LIVE): the hero is a drawing sheet (a fine grid on navy), text-only splits and tiles */
+.hero.np{min-height:min(78vh,720px);background-color:var(--navy);background-image:linear-gradient(var(--fill-on-dark) 1px,transparent 1px),linear-gradient(90deg,var(--fill-on-dark) 1px,transparent 1px);background-size:var(--s-12) var(--s-12);background-position:center bottom}
+.hero.short.np{min-height:min(56vh,520px)}
+.hero.np .wrap{padding-top:calc(84px + var(--s-12))}
+.hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
+.split>:only-child{grid-column:1/-1;max-width:44em}
+.tile.np{min-height:320px;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np::after{display:none}
+.lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
+@media (max-width:900px){.tile.np{min-height:260px}}
 """
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 
 NAV = [("index.html", "الرئيسية"), ("services-structure.html", "العظم"), ("services-finishing.html", "التشطيبات"),
        ("projects.html", "مشاريعنا"), ("about.html", "عن المؤسسة"), ("join.html", "اعمل معنا")]
+if LIVE:  # no projects page until real projects exist; the store joins the menu, as on price/ and store/
+    NAV = [n for n in NAV if n[0] != "projects.html"] + [("/store/", "مواد")]
 
 JS = r"""
 (function(){var t=document.getElementById('top');if(!t.classList.contains('solid')){var f=function(){t.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',f,{passive:true});f()}
@@ -370,14 +392,33 @@ var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e
 })();
 """
 
+def live(html):
+    """Template links → live URLs; paths made absolute so a page works at any depth (404.html is served anywhere)."""
+    html = re.sub(r'href="([a-z-]+\.html)"', lambda m: f'href="{URL.get(m.group(1), m.group(1))}"', html)
+    return html.replace('"../assets/', '"/assets/').replace('"../cr-logo.png"', '"/cr-logo.png"').replace('"../vat-logo.png"', '"/vat-logo.png"')
+
+def nav_html(current=None):
+    return "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV) + '<a class="cta" href="price.html">اطلب عرض سعر</a>'
+
 def page(fname, title, desc, body, hero=True, current=None, extra=""):
-    navlinks = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
+    navlinks = nav_html(current)
+    url = SITE + URL.get(fname, "/")
+    meta = ('<meta name="robots" content="noindex, nofollow">' if not LIVE or fname == "404.html" else
+            f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_SA">\n'
+            f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{SITE}/assets/logo-navy.png">')
+    if LIVE:  # no photos live yet: mark photo-less heroes and tiles (plain classes, so browsers without :has get them too)
+        body = body.replace('class="hero short"', 'class="hero short np"').replace('class="hero"', 'class="hero np"').replace('class="tile rv"', 'class="tile np rv"')
+        if fname == "index.html":  # Meta's domain verification (was on the old home) and the old privacy anchor
+            meta += '\n<meta name="facebook-domain-verification" content="aycffcljudn747i5xb2561mej8nihe">'
+            extra += "\nif(location.hash==='#privacy')location.replace('/privacy/');"
+    preview = "" if LIVE else '<div class="preview">نسخة تجريبية للمراجعة — الصور والمشاريع تجريبية وتُستبدل بصور ومشاريع حقيقية قبل النشر.</div>\n'
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{meta}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#1d2533">
@@ -386,14 +427,13 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
-<body class="has-preview">
+<body{'' if LIVE else ' class="has-preview"'}>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="preview">نسخة تجريبية للمراجعة — الصور والمشاريع تجريبية وتُستبدل بصور ومشاريع حقيقية قبل النشر.</div>
-<header class="top{'' if hero else ' solid'}" id="top">
+{preview}<header class="top{'' if hero else ' solid'}" id="top">
   <div class="wrap bar">
     <a class="logo" href="index.html" aria-label="مؤسسة طاء الرائدة — الرئيسية"><img class="lw" src="../assets/logo-white.png" alt="" width="73" height="50"><img class="ln" src="../assets/logo-navy.png" alt="مؤسسة طاء الرائدة" width="73" height="50"></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
-    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">{navlinks}<a class="cta" href="price.html">اطلب عرض سعر</a></nav>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">{navlinks}</nav>
   </div>
 </header>
 <main id="main">
@@ -415,7 +455,7 @@ FOOTER = """<footer>
         <div class="reg"><img src="../vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
       <div><h4>الخدمات</h4><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
-      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
+      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
       <div><h4>تواصل معنا</h4><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
         <li><a href="https://wa.me/966534854554">مقاولو الباطن والمشتريات: <span class="ltr">0534854554</span></a></li>
@@ -426,7 +466,11 @@ FOOTER = """<footer>
   </div>
 </footer>"""
 
+if LIVE:
+    FOOTER = FOOTER.replace('<li><a href="projects.html">مشاريعنا</a></li>', '<li><a href="/store/">مواد</a></li>')
+
 def ph(src, alt, cls=""):
+    if LIVE: return ""  # demo pictures never go live; real photos replace this helper's demo set
     return f'<figure class="ph {cls}" data-demo style="margin:0"><img src="img/{src}" alt="{alt}" loading="lazy"></figure>'
 
 PROJECTS = [
@@ -443,6 +487,13 @@ def pcard(p, i):
     return f'<a class="pcard rv" href="project.html" data-kind="{k}">{ph(img, name)}<div class="meta"><span class="chip">{kind}</span><span class="{st}">{status}</span></div><h3>{name} — {city}</h3><p>مشروع تجريبي {i}: يُستبدل بمشروع حقيقي وصوره.</p></a>'
 
 # ---------- home ----------
+HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
+  <div class="wrap">
+    <div class="head c rv"><div><p class="eyebrow">مشاريعنا</p><h2 class="big">من مشاريعنا</h2></div><a class="btn ghost" href="projects.html">كل المشاريع</a></div>
+    <div class="cards">{"".join(pcard(p,i+1) for i,p in enumerate(PROJECTS[:3]))}</div>
+  </div>
+</section>
+"""
 home = f"""
 <section class="hero" style="padding:0" aria-labelledby="h1">
   {ph("hero.svg","فيلا سكنية من تنفيذ المؤسسة")}
@@ -450,7 +501,7 @@ home = f"""
     <p class="crumb">مقاول عام · المنطقة الشرقية</p>
     <h1 id="h1">نبني بيتك كما رُسم، مرحلةً مرحلة.</h1>
     <p class="lede">أعمال العظم والتشطيبات للفلل والمباني السكنية، وفق المخططات المعتمدة وتحت رقابة الاستشاري.</p>
-    <div class="btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn line" href="projects.html">شاهد مشاريعنا</a></div>
+    <div class="btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a>{'<a class="btn line" href="https://wa.me/966573763445">واتساب المبيعات</a>' if LIVE else '<a class="btn line" href="projects.html">شاهد مشاريعنا</a>'}</div>
   </div>
 </section>
 <div class="paths" aria-label="من أين تبدأ؟">
@@ -497,13 +548,7 @@ home = f"""
   </div>
 </section>
 
-<section class="grey">
-  <div class="wrap">
-    <div class="head c rv"><div><p class="eyebrow">مشاريعنا</p><h2 class="big">من مشاريعنا</h2></div><a class="btn ghost" href="projects.html">كل المشاريع</a></div>
-    <div class="cards">{"".join(pcard(p,i+1) for i,p in enumerate(PROJECTS[:3]))}</div>
-  </div>
-</section>
-
+{HOME_PROJECTS}
 <section class="dark">
   <div class="wrap">
     <div class="head rv"><div><p class="eyebrow" style="color:var(--on-dark)">التزاماتنا</p><h2 class="big">قواعد لا نتنازل عنها.</h2></div><p>ثابتة في كل مشروع، مهما كانت الباقة أو السعر.</p></div>
@@ -674,7 +719,7 @@ about = f"""
 </section>
 <section>
   <div class="wrap">
-    <div class="split rv"><div class="prose"><p class="eyebrow">قصتنا</p><h3 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">تأسست المؤسسة عام 2022.</h3><p>هنا فقرة قصيرة عن بداية المؤسسة وما تريد أن تكون عليه، يكتبها المالك أو نكتبها معه. تبقى قصيرة وحقيقية، بلا شعارات عامة.</p><p>نعمل بفرقنا وبمقاولي باطن نختارهم، ويتابع كل مشروع مهندس موقع ومهندس مشرف.</p></div>{ph("structure.svg","مشروع أثناء التنفيذ")}</div>
+    <div class="split rv"><div class="prose"><p class="eyebrow">قصتنا</p><h3 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">تأسست المؤسسة عام 2022.</h3>{"" if LIVE else "<p>هنا فقرة قصيرة عن بداية المؤسسة وما تريد أن تكون عليه، يكتبها المالك أو نكتبها معه. تبقى قصيرة وحقيقية، بلا شعارات عامة.</p>"}<p>نعمل بفرقنا وبمقاولي باطن نختارهم، ويتابع كل مشروع مهندس موقع ومهندس مشرف.</p></div>{ph("structure.svg","مشروع أثناء التنفيذ")}</div>
   </div>
 </section>
 <section class="dark">
@@ -717,6 +762,17 @@ join = f"""
 </section>
 """
 
+# ---------- privacy (the old home's notice, word for word; Meta's WhatsApp policy link may point here) ----------
+privacy = f"""
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / الخصوصية</p><h1>الخصوصية والتواصل عبر واتساب</h1><p>المبيعات <a href="tel:+966573763445" class="ltr">0573763445</a> · <a href="mailto:info@taaa.sa" class="ltr">info@taaa.sa</a></p></div></div>
+<section>
+  <div class="wrap prose" style="max-width:48em">
+    <p>تستخدم المؤسسة واتساب للتواصل مع عملائها وفريق العمل بخصوص مشاريعهم: تحديثات الأعمال، والاستلام، والدفعات، والملاحظات. تُستخدم البيانات المرسلة (الاسم، رقم الجوال، صور الأعمال) لتنفيذ المشروع ومتابعته فقط، ولا تُباع ولا تُشارك لأغراض تسويقية. يمكن لأي شخص طلب إيقاف الرسائل في أي وقت بالرد على الرسالة أو التواصل مع الرقم أعلاه.</p>
+    <p lang="en" dir="ltr" style="text-align:left">We use WhatsApp to communicate with our clients and team about their projects (work updates, handovers, payments and notes). Data shared with us (name, mobile number, site photos) is used only to deliver and follow up the project and is never sold or shared for marketing. Anyone can ask to stop messages at any time by replying or contacting the number above.</p>
+  </div>
+</section>
+"""
+
 # ---------- contact ----------
 contact = f"""
 <div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / تواصل معنا</p><h1>تواصل معنا</h1><p>للاستفسارات العامة. لطلب عرض سعر استخدم <a href="price.html">صفحة طلب التسعير</a>.</p></div></div>
@@ -738,7 +794,7 @@ contact = f"""
         <a href="https://wa.me/966573763445"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg></span><span><small>واتساب المبيعات</small><b class="ltr">wa.me/966573763445</b></span></a>
         <a href="mailto:info@taaa.sa"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></span><span><small>البريد الإلكتروني</small><b class="ltr">info@taaa.sa</b></span></a>
         <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>العنوان الوطني</small><b>3371 شارع إبراهيم الشاطبي، حي المنتزه، سيهات 32452</b></span></div>
-        <div class="map ph" data-demo style="display:block;padding:0;grid-template-columns:none"><img src="img/tiles.svg" alt="مكان الخريطة"></div>
+        {"" if LIVE else '<div class="map ph" data-demo style="display:block;padding:0;grid-template-columns:none"><img src="img/tiles.svg" alt="مكان الخريطة"></div>'}
       </div>
     </div>
   </div>
@@ -1065,8 +1121,45 @@ PAGES = [
     ("join.html", "اعمل معنا | مؤسسة طاء الرائدة", join, False),
     ("contact.html", "تواصل معنا | مؤسسة طاء الرائدة", contact, False),
     ("price.html", "اطلب عرض سعر | مؤسسة طاء الرائدة", price, False),
+    ("privacy.html", "الخصوصية | مؤسسة طاء الرائدة", privacy, False),
 ]
-for f, t, b, hero in PAGES:
-    cur = f if f in dict(NAV) else ("projects.html" if f == "project.html" else None)
-    open(os.path.join(OUT, f), "w").write(page(f, t, "مؤسسة طاء الرائدة للمقاولات العامة — أعمال العظم والتشطيبات.", b, hero, cur, PRICE_JS if f == "price.html" else ""))
-print("built", len(PAGES))
+DESC = "مؤسسة طاء الرائدة للمقاولات العامة — أعمال العظم والتشطيبات للفلل والمباني السكنية في المنطقة الشرقية."
+
+def write(rel, text):
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path) or OUT, exist_ok=True)
+    open(path, "w", encoding="utf-8", newline="\n").write(text)
+
+if not LIVE:
+    for f, t, b, hero in PAGES:
+        cur = f if f in dict(NAV) else ("projects.html" if f == "project.html" else None)
+        write(f, page(f, t, DESC, b, hero, cur, PRICE_JS if f == "price.html" else ""))
+    print("built", len(PAGES))
+else:
+    # the quote tool stays the hand-kept price/index.html; projects wait for real projects
+    built = []
+    for f, t, b, hero in PAGES:
+        if f in ("projects.html", "project.html", "price.html"): continue
+        rel = URL[f].strip("/")
+        write(os.path.join(rel, "index.html") if rel else "index.html", live(page(f, t, DESC, b, hero, f if f in dict(NAV) else None)))
+        built.append(URL[f])
+    lost = f"""<section class="lost"><div class="wrap"><p class="eyebrow">404</p><h1>هذه الصفحة غير موجودة.</h1>
+<p>ربما تغيّر عنوانها أو كُتب الرابط خطأً.</p><div class="btns"><a class="btn red" href="index.html">الصفحة الرئيسية</a><a class="btn ghost" href="price.html">اطلب عرض سعر</a></div></div></section>"""
+    write("404.html", live(page("404.html", "الصفحة غير موجودة | مؤسسة طاء الرائدة", DESC, lost, False)))
+    urls = built + ["/price/", "/store/"]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write("robots.txt", "User-agent: *\nDisallow: /d/\nDisallow: /f/\nDisallow: /q/\nDisallow: /t/\n\nSitemap: "
+          + SITE + "/sitemap.xml\n")
+    # one menu and footer everywhere: stamp them into the hand-kept quote tool and store
+    for rel, cur in (("price/index.html", None), ("store/index.html", "/store/")):
+        path = os.path.join(OUT, rel)
+        s = open(path, encoding="utf-8").read()
+        s2 = re.sub(r'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">.*?</nav>',
+                    lambda m: live(f'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">{nav_html(cur)}</nav>'), s, count=1, flags=re.S)
+        s2 = re.sub(r"<footer>.*?</footer>", lambda m: live(FOOTER), s2, count=1, flags=re.S)
+        canon = f'<link rel="canonical" href="{SITE}/{rel[:-len("index.html")]}">'
+        if canon not in s2: s2 = s2.replace("<title>", canon + "\n<title>", 1)
+        assert s2.count("<footer>") == 1 and "/#partners" not in s2, rel
+        write(rel, s2)
+    print("built live", len(built), "pages + 404, sitemap, robots; menu and footer stamped into price/ and store/")
