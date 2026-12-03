@@ -156,7 +156,7 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 /* packages */
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .pkg{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:var(--s-4);background:var(--surface);position:relative}
-.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;inset:-1px;border-radius:var(--r-lg);background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%) top/100% 4px no-repeat;pointer-events:none}
 .pkg small{color:var(--primary);font-weight:600;font-size:var(--fs-body)}.pkg h3{font-size:var(--fs-title);margin:0;line-height:1.4}
 .pkg p{margin:0;color:var(--muted);font-size:var(--fs-body)}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
@@ -164,6 +164,8 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 .ticks li::before{content:"";width:9px;height:9px;margin-top:var(--s-2);border-radius:var(--r-xs);background:var(--primary)}
 .dark .ticks li{color:var(--on-dark-2)}
 @media (max-width:1040px){.pkgs{grid-template-columns:1fr}}
+.pkgs.five{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-4)}
+.pkg .ex{font-size:var(--fs-sm)}
 .trades{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-6)}
 .trade{border-top:3px solid var(--navy);padding-top:var(--s-4)}.trade h3{font-size:var(--fs-title);margin:0 0 var(--s-2)}.trade p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.7}
 .trade .unit{display:inline-block;margin-top:var(--s-2);font-size:var(--fs-sm);font-weight:600;color:var(--primary)}
@@ -322,9 +324,6 @@ body.has-cfg{padding-bottom:64px}body.has-cfg.has-tk{padding-bottom:104px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .next{list-style:none;margin:0;padding:var(--s-4) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--s-2);counter-reset:n}
 .next li{counter-increment:n;display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm);color:var(--text)}.next li::before{content:counter(n);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--on-dark);font-size:var(--fs-sm);display:grid;place-items:center;flex:none}
-.rec{border:1px solid var(--navy);border-radius:var(--r-lg);padding:var(--s-6);position:relative;margin-bottom:var(--s-6)}
-.rec::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%);border-radius:var(--r-lg) var(--r-lg) 0 0}
-.rec small{color:var(--primary);font-weight:600}.rec h3{font-size:var(--fs-title);margin:var(--s-1) 0 var(--s-2)}
 .err{color:var(--primary);font-weight:600;margin:0;min-height:1.6em}
 .q [tabindex="-1"]:focus{outline:none}
 .drop{display:block;border:2px dashed var(--line-2);border-radius:var(--r-lg);padding:var(--s-8) var(--s-6);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
@@ -566,7 +565,7 @@ home = f"""
   <div class="wrap">
     <h2>من أين تبدأ؟</h2>
     <a class="path" href="services-structure.html"><b>أرض أريد بناءها {ARROW}</b><span>أعمال العظم كاملة، من تجهيز الأرض إلى سترة السطح والسور.</span></a>
-    <a class="path" href="services-finishing.html"><b>مبنى عظم أريد تشطيبه {ARROW}</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل، حسب حاجتك.</span></a>
+    <a class="path" href="services-finishing.html"><b>مبنى عظم أريد تشطيبه {ARROW}</b><span>خمس باقات تشمل المواد، أو المصنعية فقط، أو بنود محددة.</span></a>
     <a class="path" href="join.html"><b>أنا مقاول باطن أو مورد {ARROW}</b><span>نعمل مع فرق وموردين ملتزمين بالمواعيد والجودة.</span></a>
   </div>
 </div>
@@ -599,7 +598,7 @@ home = f"""
     <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
     <div class="tiles">
       <a class="tile rv" href="services-structure.html">{ph("rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
-      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>التشطيبات</h3><p>تختار البنود التي تحتاجها، ولكل بند وحدة سعر واضحة.</p><span class="more">بنود التشطيب {ARROW}</span></div></a>
+      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>التشطيبات</h3><p>خمس باقات تشمل المواد والتنفيذ والإدارة، أو المصنعية فقط، أو بنود محددة تختارها.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
     </div>
   </div>
 </section>
@@ -690,31 +689,45 @@ finishing = f"""
   <div class="wrap">
     <p class="crumb"><a href="index.html">الرئيسية</a> / خدماتنا</p>
     <h1>التشطيبات</h1>
-    <p class="lede">تختار البنود التي تحتاجها، ولكل بند وحدة سعر واضحة.</p>
+    <p class="lede">خمس باقات تشمل المواد والتنفيذ والإدارة، أو التشطيب الكامل بالمصنعية فقط، أو بنود محددة تختارها.</p>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="head rv"><div><p class="eyebrow">البنود</p><h2 class="big">ثمانية بنود، وتختار منها.</h2></div><p>المصنعية بالمتر المربع أو بالنقطة. طريقة عدّ النقاط مشروحة في عرض السعر، فتعرف بالضبط ما تدفع مقابله.</p></div>
+    <div class="head rv"><div><p class="eyebrow">الباقات</p><h2 class="big">خمس باقات، كل واحدة تزيد على التي قبلها.</h2></div><p>الباقات الخمس تشمل المواد والتنفيذ والإدارة. كل باقة تشمل ما في التي قبلها وتضيف عليها.</p></div>
+    <div class="pkgs five">
+      <article class="pkg rv"><h3>الباقة الأساسية</h3><ul class="ticks"><li>الكهرباء والسباكة بالمواد</li><li>اللياسة والدهان والجبس بالمواد</li><li>العزل بالمواد</li><li>تركيب البلاط مع مواد التسوية</li></ul><p class="ex">غير مشمول: البلاط واللاصق والترويب (يوفرها المالك).</p></article>
+      <article class="pkg rv"><h3>الباقة المتقدمة</h3><p>كل ما في الأساسية، وتضيف:</p><ul class="ticks"><li>مواد البلاط الداخلي والدرج</li><li>الأبواب الداخلية</li><li>النوافذ</li><li>ماء الموقع وكهرباؤه</li></ul></article>
+      <article class="pkg rv"><h3>الباقة المتميزة</h3><p>كل ما في المتقدمة، وتضيف:</p><ul class="ticks"><li>مواد البلاط الخارجي</li><li>الأبواب الخارجية والبوابات</li></ul></article>
+      <article class="pkg rv"><h3>الباقة الفاخرة</h3><p>كل ما في المتميزة، وتضيف:</p><ul class="ticks"><li>المطابخ</li><li>أنظمة التيار الخفيف</li><li>التجهيزات الداخلية</li><li>الأعمال الخارجية</li></ul></article>
+      <article class="pkg rv"><h3>الباقة الشاملة</h3><p>كل ما في الفاخرة، وتضيف:</p><ul class="ticks"><li>المصعد</li><li>أعمال الديكور</li><li>المسبح إن وُجد في المخططات</li></ul></article>
+    </div>
+    <p class="rv" style="margin:var(--s-8) 0 0;color:var(--muted)">التكييف غير مشمول في الباقات، ويُضاف عند الطلب. ستصلك تفاصيل الباقة ومواصفات موادها مع عرض السعر.</p>
+  </div>
+</section>
+<section class="grey">
+  <div class="wrap">
+    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">بدون مواد</p><h2>التشطيب الكامل بالمصنعية فقط.</h2><p>إن أردت توريد المواد بنفسك: ننفّذ وندير الموقع، والمواد من المالك. المصنعية بالمتر المربع أو بالنقطة.</p><a class="more" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head rv"><div><p class="eyebrow">بنود محددة</p><h2 class="big">أو تختار البنود التي تحتاجها.</h2></div><p>بند واحد أو أكثر، مع المواد أو بدونها. طريقة عدّ النقاط مشروحة في عرض السعر، فتعرف بالضبط ما تدفع مقابله.</p></div>
     <div class="trades">{"".join(f'<div class="trade rv"><h3>{a}</h3><p>{b}</p><span class="unit">{c}</span></div>' for a,b,c in trades)}</div>
   </div>
 </section>
 <section class="grey">
   <div class="wrap">
-    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">المواد</p><h2>المواد من المالك أو من المقاول.</h2><p>في أغلب مشاريع التشطيب يورّد المالك المواد وننفّذ نحن. وإن رغبت يورّدها المقاول ضمن سقوف أسعار تختار منها مستوى التشطيب.</p><a class="more" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
     <div class="head c rv"><div><p class="eyebrow">أسئلة متكررة</p><h2 class="big">قبل أن تسأل</h2></div></div>
     <div class="faq rv">
-      <details><summary>هل يلزم أن آخذ كل البنود؟</summary><p>لا. تختار البنود التي تحتاجها، ويُسعَّر كل بند وحده.</p></details>
+      <details><summary>هل يلزم أن آخذ باقة كاملة؟</summary><p>لا. تختار باقة، أو التشطيب الكامل بالمصنعية فقط، أو بنوداً محددة يُسعَّر كل بند منها وحده.</p></details>
+      <details><summary>هل التكييف مشمول؟</summary><p>التكييف غير مشمول في الباقات، ويُضاف عند الطلب.</p></details>
       <details><summary>كيف تُعدّ نقاط الكهرباء والسباكة؟</summary><p>نقطة السباكة هي كل مخرج تغذية أو صرف، ونقاط الكهرباء حسب المخطط. التفاصيل مكتوبة في عرض السعر.</p></details>
       <details><summary>ماذا عن الأعمال الإضافية؟</summary><p>أي عمل خارج العقد يُسعَّر ويعتمده المالك كتابياً قبل تنفيذه.</p></details>
     </div>
   </div>
 </section>
-<div class="band"><div class="wrap"><h2>حدّد البنود التي تحتاجها ونرسل لك السعر.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
+<div class="band"><div class="wrap"><h2>اختر باقتك أو بنودك، ونرسل لك السعر.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- projects ----------
