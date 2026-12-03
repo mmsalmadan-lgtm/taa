@@ -170,6 +170,7 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 @media (max-width:1040px){.trades{grid-template-columns:1fr 1fr}}@media (max-width:520px){.trades{grid-template-columns:1fr}}
 /* faq */
 .faq{border-top:1px solid var(--line)}
+.assure{margin:var(--s-4) 0 0;font-size:var(--fs-sm);opacity:.85;line-height:1.7}.band .assure{opacity:1}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-6) 0;font-size:var(--fs-title);font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
@@ -541,6 +542,7 @@ SHEET = """<figure class="sheet rv" aria-label="نموذج توضيحي للتق
         <figcaption>مثال يوضّح شكل التقرير، وليس من مشروع حقيقي.</figcaption>
       </figure>"""
 # Project count from the bot's project register (owner approved, 3 Dec 2026). Update the figures and the date together.
+ASSURE = '<p class="assure">السعر خلال 24 ساعة · الطلب مجاني وبلا التزام · يراجعه مهندس قبل أن يصلك</p>'
 WORK = "37 مشروعاً منذ 2024، منها 18 أعمال عظم و19 تشطيبات (حتى ديسمبر 2026)."
 HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
   <div class="wrap">
@@ -557,6 +559,7 @@ home = f"""
     <h1 id="h1">نبني بيتك كما رُسم، مرحلةً مرحلة.</h1>
     <p class="lede">أعمال العظم والتشطيبات للفلل والمباني السكنية، وفق المخططات المعتمدة وتحت رقابة الاستشاري.</p>
     <div class="btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a>{'<a class="btn line" href="https://wa.me/966573763445">واتساب المبيعات</a>' if LIVE else '<a class="btn line" href="projects.html">شاهد مشاريعنا</a>'}</div>
+    {ASSURE}
   </div>
 </section>
 <div class="paths" aria-label="من أين تبدأ؟">
@@ -614,7 +617,19 @@ home = f"""
   </div>
 </section>
 
-<div class="band"><div class="wrap"><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
+<section>
+  <div class="wrap">
+    <div class="head c rv"><div><h2 class="big">قبل أن تطلب</h2></div></div>
+    <div class="faq rv">
+      <details><summary>أبدأ بلا مخططات؟</summary><p>ابدأ طلبك الآن، وما ليس عندك من المخططات أرسله لاحقاً على واتساب، ونكمل التسعير. السعر النهائي مبني على المخططات المعتمدة.</p></details>
+      <details><summary>على أي أساس يُحسب السعر؟</summary><p>على المخططات الإنشائية والمعمارية المعتمدة لمشروعك. السعر إجمالي، ويحدد عرض السعر ما يشمله وما لا يشمله.</p></details>
+      <details><summary>متى تُستحق الدفعات؟</summary><p>كل دفعة مرتبطة بمرحلة منجزة ومحددة في العقد.</p></details>
+      <details><summary>ماذا عن الأعمال الإضافية؟</summary><p>أي عمل خارج العقد يُسعَّر ويعتمده المالك كتابياً قبل تنفيذه.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="band"><div class="wrap"><div><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2>{ASSURE}</div><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
 """
 
 # ---------- structure ----------
