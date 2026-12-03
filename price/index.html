@@ -232,7 +232,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .sdet .sgrp{padding:var(--s-2) var(--s-4) var(--s-4)}
 .trust{list-style:none;margin:var(--s-6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .trust li{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-4);border-radius:var(--r-pill);background:var(--success-soft);color:var(--text);font-size:var(--fs-sm);font-weight:600}
-.trust li::before{content:"✓";color:var(--success)}
+.trust li::before{content:"✓";color:var(--success)}.trust li[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.ssum .sp::after{transition:none}}.sups[hidden]{display:none}
 .sups-h{margin:0;display:grid;gap:var(--s-1)}.sups-h b{font-size:var(--fs-body)}.sups-h span{font-size:var(--fs-sm);color:var(--muted)}
 .chipq label[hidden],fieldset.chipq[hidden]{display:none}
@@ -372,7 +372,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 </header>
 <main id="main">
 
-<div class="phead"><div class="wrap"><p class="crumb"><a href="/">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال 24 ساعة</li><li>ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="/">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال 24 ساعة</li><li id="tw">ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
 <section style="padding-top:var(--s-14)">
   <div class="wrap tool">
     <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
@@ -588,7 +588,7 @@ var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي
 var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push){document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
+function show(id,push){var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value)}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;show('s-have')})});
