@@ -365,10 +365,23 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 .hero.np .wrap{padding-top:calc(84px + var(--s-12))}
 .hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
 .split>:only-child{grid-column:1/-1;max-width:44em}
-.tile.np{min-height:320px;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np{min-height:0;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np .in{position:static;padding:var(--s-8)}.tile.np h3{font-size:var(--fs-title)}
 .tile.np::after{display:none}
 .lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
-@media (max-width:900px){.tile.np{min-height:260px}}
+@media (max-width:900px){.tile.np .in{padding:var(--s-6)}}
+.head p .work{display:block;color:var(--text);font-weight:600;margin-bottom:var(--s-2)}
+.stages-more{margin-top:var(--s-10)}
+.sheet{margin:0;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:var(--sh-1);padding:var(--s-8)}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding-bottom:var(--s-4);margin-bottom:var(--s-6);border-bottom:2px solid var(--navy)}
+.sheet .sh b{font-size:var(--fs-title)}
+.sheet .stamp{flex:none;font-size:var(--fs-sm);font-weight:700;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--r-xs);padding:var(--s-1) var(--s-2);transform:rotate(-4deg)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s-4) var(--s-6);margin:0}
+.sheet dt{color:var(--muted);font-size:var(--fs-sm);padding-top:2px}
+.sheet dd{margin:0;font-weight:600;line-height:1.6}
+.sheet dd.nx{color:var(--primary)}
+.sheet figcaption{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm)}
+@media (max-width:620px){.sheet{padding:var(--s-6)}.sheet dl{grid-template-columns:1fr;gap:var(--s-1)}.sheet dd{margin-bottom:var(--s-2)}}
 </style>
 </head>
 <body>
