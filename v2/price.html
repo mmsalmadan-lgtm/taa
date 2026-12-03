@@ -219,7 +219,20 @@ fieldset.field{border:0;margin:0;padding:0}
 .sopt:has(input:checked){border:2px solid var(--navy);padding:calc(var(--s-2) - 1px) calc(var(--s-4) - 1px)}.sopt:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
 .sopt .sn{font-size:var(--fs-body);font-weight:600}.sopt .sd{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}.sopt:has(input:checked) .sd{color:var(--text)}
 .sopt .sar{font-family:"SAR"}
-.sups{display:grid;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-md);background:var(--surface-2)}.sups[hidden]{display:none}
+.sups{display:grid;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-md);background:var(--surface-2)}
+.sups{gap:var(--s-2)}.sups-h{margin-bottom:var(--s-2)}
+.sdet{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface)}
+.ssum{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);min-height:64px;padding:var(--s-2) var(--s-4);cursor:pointer;border-radius:var(--r-sm)}
+.ssum::-webkit-details-marker{display:none}.ssum:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ssum .sl{display:grid;line-height:1.4}.ssum small{font-size:var(--fs-sm);color:var(--muted)}.ssum b{font-size:var(--fs-body)}
+.ssum .sp{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+.ssum .sp::after{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.sdet[open] .ssum .sp::after{transform:rotate(-45deg)}.sdet[open] .ssum{border-bottom:1px solid var(--line);border-radius:var(--r-sm) var(--r-sm) 0 0}
+.sdet .sgrp{padding:var(--s-2) var(--s-4) var(--s-4)}
+.trust{list-style:none;margin:var(--s-6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.trust li{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-4);border-radius:var(--r-pill);background:var(--success-soft);color:var(--text);font-size:var(--fs-sm);font-weight:600}
+.trust li::before{content:"✓";color:var(--success)}
+@media (prefers-reduced-motion:reduce){.ssum .sp::after{transition:none}}.sups[hidden]{display:none}
 .sups-h{margin:0;display:grid;gap:var(--s-1)}.sups-h b{font-size:var(--fs-body)}.sups-h span{font-size:var(--fs-sm);color:var(--muted)}
 .chipq label[hidden],fieldset.chipq[hidden]{display:none}
 .fit{display:grid;gap:var(--s-6);margin:0 0 var(--s-8)}#s-spk .rec-why{margin-bottom:var(--s-6)}
@@ -353,7 +366,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 </header>
 <main id="main">
 
-<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال 24 ساعة</li><li>ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
 <section style="padding-top:var(--s-14)">
   <div class="wrap tool">
     <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
@@ -381,11 +394,11 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
           <label><input type="radio" name="mt" value="with" checked><span>شامل المواد</span></label><label><input type="radio" name="mt" value="without"><span>غير شامل المواد</span></label>
         </fieldset>
         <div class="sups" id="sups">
-          <p class="sups-h"><b>الموردون الذين تفضّلهم</b><span>اختر موردك لكل مادة. السعر بجانب كل خيار من أسعار السوق اليومية.</span></p>
-          <fieldset class="sgrp"><legend>الحديد</legend><label class="sopt"><input type="radio" name="sp-steel" value="sabic" checked><span class="sn">سابك</span><span class="sd" data-pk="st_sabic"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="watani"><span class="sn">الوطني</span><span class="sd" data-pk="st_watani"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="ittifaq"><span class="sn">الاتفاق</span><span class="sd" data-pk="st_ittifaq"></span></label></fieldset>
-          <fieldset class="sgrp"><legend>الخرسانة</legend><label class="sopt"><input type="radio" name="sp-concrete" value="gulf" checked><span class="sn">الخليج</span><span class="sd" data-pk="c_gulf"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="qanbar"><span class="sn">قنبر</span><span class="sd" data-pk="c_qanbar"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="shalawi"><span class="sn">الشلوي</span><span class="sd" data-pk="c_shalawi"></span></label><label class="sopt haddad" hidden><input type="radio" name="sp-concrete" value="haddad"><span class="sn">الحداد</span><span class="sd" data-pk="c_haddad"></span></label></fieldset>
-          <fieldset class="sgrp"><legend>الطابوق</legend><label class="sopt"><input type="radio" name="sp-block" value="manaratain" checked><span class="sn">المنارتين</span><span class="sd" data-pk="b_manaratain"></span></label><label class="sopt"><input type="radio" name="sp-block" value="gulf"><span class="sn">الخليج</span><span class="sd" data-pk="b_gulf"></span></label></fieldset>
-          <fieldset class="sgrp"><legend>المواسير</legend><label class="sopt"><input type="radio" name="sp-pipe" value="nibro" checked><span class="sn">نيبرو</span><span class="sd" data-pk="p_nibro"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="bahrain"><span class="sn">البحرين بايب</span><span class="sd" data-pk="p_bahrain"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="agm"><span class="sn">AGM</span><span class="sd" data-pk="p_agm"></span></label></fieldset>
+          <p class="sups-h"><b>الموردون الذين تفضّلهم</b><span>اخترنا لك الأشهر لكل مادة. اضغط لتغيّره وترى فرق السعر من أسعار السوق اليومية.</span></p>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الحديد</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الحديد</legend><label class="sopt"><input type="radio" name="sp-steel" value="sabic" checked><span class="sn">سابك</span><span class="sd" data-pk="st_sabic"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="watani"><span class="sn">الوطني</span><span class="sd" data-pk="st_watani"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="ittifaq"><span class="sn">الاتفاق</span><span class="sd" data-pk="st_ittifaq"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الخرسانة</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الخرسانة</legend><label class="sopt"><input type="radio" name="sp-concrete" value="gulf" checked><span class="sn">الخليج</span><span class="sd" data-pk="c_gulf"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="qanbar"><span class="sn">قنبر</span><span class="sd" data-pk="c_qanbar"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="shalawi"><span class="sn">الشلوي</span><span class="sd" data-pk="c_shalawi"></span></label><label class="sopt haddad" hidden><input type="radio" name="sp-concrete" value="haddad"><span class="sn">الحداد</span><span class="sd" data-pk="c_haddad"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الطابوق</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الطابوق</legend><label class="sopt"><input type="radio" name="sp-block" value="manaratain" checked><span class="sn">المنارتين</span><span class="sd" data-pk="b_manaratain"></span></label><label class="sopt"><input type="radio" name="sp-block" value="gulf"><span class="sn">الخليج</span><span class="sd" data-pk="b_gulf"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>المواسير</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">المواسير</legend><label class="sopt"><input type="radio" name="sp-pipe" value="nibro" checked><span class="sn">نيبرو</span><span class="sd" data-pk="p_nibro"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="bahrain"><span class="sn">البحرين بايب</span><span class="sd" data-pk="p_bahrain"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="agm"><span class="sn">AGM</span><span class="sd" data-pk="p_agm"></span></label></fieldset></details>
         </div>
         <fieldset class="chipq"><legend>عدد الأدوار</legend>
           <label><input type="radio" name="fl" value="g1a"><span>دور وملحق</span></label><label><input type="radio" name="fl" value="g2"><span>دوران</span></label><label><input type="radio" name="fl" value="g2a" checked><span>دوران وملحق</span></label><label><input type="radio" name="fl" value="g3"><span>ثلاثة أدوار</span></label>
@@ -583,6 +596,7 @@ function supOf(){var o={};['steel','concrete','block','pipe'].forEach(function(k
 var PRICES={};fetch('https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/prices').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items)d.items.forEach(function(x){PRICES[x.k]=x});supDeltas()}).catch(function(){});
 function nf(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
 function supDeltas(){[].slice.call(document.querySelectorAll('.sgrp')).forEach(function(g){var sel=g.querySelector('input:checked');var base=sel&&PRICES[sel.parentNode.querySelector('.sd').dataset.pk];
+ var dt=g.closest('.sdet');if(dt&&sel){dt.querySelector('.sv').textContent=sel.parentNode.querySelector('.sn').textContent;dt.querySelector('.sp').innerHTML=base?nf(base.p)+' <span class="sar">⃁</span> / '+base.u:''}
  [].slice.call(g.querySelectorAll('.sopt')).forEach(function(l){var sd=l.querySelector('.sd'),p=PRICES[sd.dataset.pk];if(!p){sd.textContent='';return}
   if(l.querySelector('input').checked)sd.innerHTML=nf(p.p)+' <span class="sar">⃁</span> / '+p.u;
   else if(base){var df=Math.round((p.p-base.p)*100)/100;sd.innerHTML=df===0?'نفس السعر':'<bdi dir="ltr">'+(df>0?'+':'−')+nf(Math.abs(df))+'</bdi> <span class="sar">⃁</span>'}
