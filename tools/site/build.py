@@ -370,10 +370,23 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 .hero.np .wrap{padding-top:calc(84px + var(--s-12))}
 .hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
 .split>:only-child{grid-column:1/-1;max-width:44em}
-.tile.np{min-height:320px;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np{min-height:0;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
+.tile.np .in{position:static;padding:var(--s-8)}.tile.np h3{font-size:var(--fs-title)}
 .tile.np::after{display:none}
 .lost{padding:calc(84px + var(--s-20)) 0 var(--s-20)}.lost h1{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4)}.lost p{color:var(--muted);margin:0 0 var(--s-8)}
-@media (max-width:900px){.tile.np{min-height:260px}}
+@media (max-width:900px){.tile.np .in{padding:var(--s-6)}}
+.head p .work{display:block;color:var(--text);font-weight:600;margin-bottom:var(--s-2)}
+.stages-more{margin-top:var(--s-10)}
+.sheet{margin:0;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:var(--sh-1);padding:var(--s-8)}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding-bottom:var(--s-4);margin-bottom:var(--s-6);border-bottom:2px solid var(--navy)}
+.sheet .sh b{font-size:var(--fs-title)}
+.sheet .stamp{flex:none;font-size:var(--fs-sm);font-weight:700;color:var(--primary);border:1.5px solid var(--primary);border-radius:var(--r-xs);padding:var(--s-1) var(--s-2);transform:rotate(-4deg)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s-4) var(--s-6);margin:0}
+.sheet dt{color:var(--muted);font-size:var(--fs-sm);padding-top:2px}
+.sheet dd{margin:0;font-weight:600;line-height:1.6}
+.sheet dd.nx{color:var(--primary)}
+.sheet figcaption{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm)}
+@media (max-width:620px){.sheet{padding:var(--s-6)}.sheet dl{grid-template-columns:1fr;gap:var(--s-1)}.sheet dd{margin-bottom:var(--s-2)}}
 """
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
@@ -487,6 +500,28 @@ def pcard(p, i):
     return f'<a class="pcard rv" href="project.html" data-kind="{k}">{ph(img, name)}<div class="meta"><span class="chip">{kind}</span><span class="{st}">{status}</span></div><h3>{name} — {city}</h3><p>مشروع تجريبي {i}: يُستبدل بمشروع حقيقي وصوره.</p></a>'
 
 # ---------- home ----------
+RAIL = """<ol class="rail rv">
+      <li><span class="dot">1</span><div><b>تجهيز الأرض</b><span>الحفر والإحلال، وإسناد جوانب الحفر عند الحاجة.</span></div></li>
+      <li class="gate"><span class="dot">2</span><div><b>القواعد والرقاب</b><span>اعتماد الحديد والشدة قبل الصب.</span><em>نقطة توقف</em></div></li>
+      <li class="gate"><span class="dot">3</span><div><b>الميدات والدفان</b><span>صب الميدات، ثم الدفان حول الأساسات.</span><em>نقطة توقف</em></div></li>
+      <li class="gate"><span class="dot">4</span><div><b>الأعمدة والأسقف</b><span>دوراً بعد دور، مع سباكة وكهرباء العظم.</span><em>نقطة توقف</em></div></li>
+      <li><span class="dot">5</span><div><b>الطابوق</b><span>طابوق معزول للجدران الخارجية حسب الكود.</span></div></li>
+      <li><span class="dot">6</span><div><b>السترة والسور والتسليم</b><span>سترة السطح والوارش والسور، ثم محضر التسليم.</span></div></li>
+    </ol>"""
+# What reaches the owner from the site each day, drawn as an example (not a real project's report).
+SHEET = """<figure class="sheet rv" aria-label="نموذج توضيحي للتقرير اليومي">
+        <div class="sh"><b>التقرير اليومي</b><span class="stamp">نموذج توضيحي</span></div>
+        <dl>
+          <dt>المرحلة</dt><dd>الأعمدة والأسقف · الدور الأول</dd>
+          <dt>في الموقع</dt><dd>فريق النجارة وفريق الحديد</dd>
+          <dt>أُنجز اليوم</dt><dd>تركيب شدة سقف الدور الأول</dd>
+          <dt>المرفقات</dt><dd>صور الموقع ومقطع نهاية اليوم</dd>
+          <dt>التالي</dt><dd class="nx">طلب اعتماد الاستشاري ومفتش التأمين للحديد والشدة، قبل الصب</dd>
+        </dl>
+        <figcaption>مثال يوضّح شكل التقرير، وليس من مشروع حقيقي.</figcaption>
+      </figure>"""
+# Project count from the bot's project register (owner approved, 3 Dec 2026). Update the figures and the date together.
+WORK = "37 مشروعاً منذ 2024، منها 18 أعمال عظم و19 تشطيبات (حتى ديسمبر 2026)."
 HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
   <div class="wrap">
     <div class="head c rv"><div><p class="eyebrow">مشاريعنا</p><h2 class="big">من مشاريعنا</h2></div><a class="btn ghost" href="projects.html">كل المشاريع</a></div>
@@ -520,21 +555,19 @@ home = f"""
       <div>
         <p class="eyebrow">عن المؤسسة</p>
         <h3>نُسعِّر من المخططات المعتمدة، وننفّذ ما فيها كما هو.</h3>
-        <p>لا ننتقل من مرحلة إلى أخرى قبل أن يستلمها الاستشاري، ولا تُصب خرسانة قبل اعتماد الاستشاري ومفتش التأمين للحديد والشدة.</p>
+        <p>ويصلك من الموقع كل يوم تقرير: من حضر، وما أُنجز، وصور نهاية اليوم، وما ينتظر الاعتماد قبل الخطوة التالية.</p>
         <a class="more" href="about.html">تعرّف علينا {ARROW}</a>
       </div>
+      {SHEET if LIVE else ""}
     </div>
   </div>
 </section>
 
-<section class="dark">
+<section class="grey">
   <div class="wrap">
-    <div class="facts rv">
-      <div class="fact"><b>10 <small>سنوات</small></b><span>ضمان الهيكل الإنشائي حسب كود البناء السعودي</span></div>
-      <div class="fact"><b>3 <small>باقات</small></b><span>لأعمال العظم، تختار منها ما يناسب مشروعك</span></div>
-      <div class="fact"><b>7 <small>أيام</small></b><span>مهلة معالجة ملاحظة الضمان بعد بلاغ العميل</span></div>
-      <div class="fact"><b>2022</b><span>سنة التأسيس</span></div>
-    </div>
+    <div class="head rv"><div><h2 class="big">مرحلةً مرحلة، ولا خرسانة قبل الاعتماد.</h2></div><p><b class="work">{WORK}</b> النقاط الحمراء نقاط توقف: لا ننتقل إلى المرحلة التالية قبل اعتمادها.</p></div>
+    {RAIL}
+    <a class="more stages-more" href="services-structure.html">تفاصيل كل مرحلة {ARROW}</a>
   </div>
 </section>
 
@@ -588,14 +621,7 @@ structure = f"""
 <section class="grey">
   <div class="wrap">
     <div class="head rv"><div><p class="eyebrow">مراحل العظم</p><h2 class="big">من الأرض إلى السطح.</h2></div><p>النقاط الحمراء نقاط توقف: لا ننتقل إلى المرحلة التالية قبل اعتمادها.</p></div>
-    <ol class="rail rv">
-      <li><span class="dot">1</span><div><b>تجهيز الأرض</b><span>الحفر والإحلال، وإسناد جوانب الحفر عند الحاجة.</span></div></li>
-      <li class="gate"><span class="dot">2</span><div><b>القواعد والرقاب</b><span>اعتماد الحديد والشدة قبل الصب.</span><em>نقطة توقف</em></div></li>
-      <li class="gate"><span class="dot">3</span><div><b>الميدات والدفان</b><span>صب الميدات، ثم الدفان حول الأساسات.</span><em>نقطة توقف</em></div></li>
-      <li class="gate"><span class="dot">4</span><div><b>الأعمدة والأسقف</b><span>دوراً بعد دور، مع سباكة وكهرباء العظم.</span><em>نقطة توقف</em></div></li>
-      <li><span class="dot">5</span><div><b>الطابوق</b><span>طابوق معزول للجدران الخارجية حسب الكود.</span></div></li>
-      <li><span class="dot">6</span><div><b>السترة والسور والتسليم</b><span>سترة السطح والوارش والسور، ثم محضر التسليم.</span></div></li>
-    </ol>
+    {RAIL}
   </div>
 </section>
 <section>
