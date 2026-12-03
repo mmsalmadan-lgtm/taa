@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 
 CSS = r"""@font-face{font-family:"SAR";src:url(data:font/woff2;base64,d09GMgABAAAAAAT0AA0AAAAAC2QAAASeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhgGYACCZhEICocEhXcLGgABNgIkAzAEIAWHLgeBBRvVCSCOwnEvSojJ5ORhKiWep9/bPPc32mdnUaW+wXeJKlVIJCg8CIfcQWViVHSETJeZqNqErgZPp/28VaAy13pTkXvNQZv4IHCbHD9In+dyevP5Cfy7K+slmC3ybGwuLx2T18L1PKA2pnPbFCvQCdbLLSJq0N0AB31thACv29f9APD1k6ZUJ0tAD4aoQDO8bhmyFC1UI+oCuAO15AO2Q8G5MwSqDefwClCi9Be6wX9nQPsMEKAeA1AQUIMaLCGACzQCljAqQE+OwoCjcu0D6kv8/x/sl6sfkIpP/3/9/WpgdgoEQAeYoIR0QACkAlSghuJ31w3LAXyr/P+vAvSAOTCAzAK5B6CBQzRNhcGgGoYLL+dYrlnFKgu9iOcEj646uXaI2W3sJ9lTI4EetCRQAgulmH6SYMZBziQb1xBipCaQaS6l0vWRWr1q1aFDnTA52r1fr8fUTpXKWvLQ4KnSwb0+PppFHxtVC1at2uXrO9JOSIUWTzV+QWdXLT0K2uhG0jpJEiZs6WjSR9KuG9Zv1u+P2q1UujpcsT1L3dNzqhQszNevVtPHSYnHKlXoGEWtDpi6yX/duUgVJGGvzwIypcpt/Ni4Jly1atcq32n6zc+V4+ld7k6gz53h7vgOHLKN10L3KkUS7kouYUcPhGVony1zOi//ctkTdm/3kAqubk+P0MptoSFlXH1d5ZyIwuAyWX7+z+picypWzAjs1xCbVaGJLgqt5qqbqg/Y6ntEjm76aneF9Yjvano5HXrdrjSkllfHmVOk+o/IY8O89mBNc9Lbwcoe28z7DRmFzSmN4wbrT5X+B/E2SdMQn2S1PFaUu1OkJfIXKxVt+w1pFa2xjdll47yrvsvczl7/4ETotcmj56Zkzxs3b+7w0ZMNx9wX7srQ8rIsghhH+yj839cG7rwS/FVUQnWXgYUdjUP+HL5C8fybvBJ6ZQRWMKOhfsi7ZqHZEz4e3TZxMtEqXR8kGN0n/5/a9jk9IKKiFlmPtlWvYKy8rF34efCtxR9snP0uNWnu7Jj8kj9HHV1INdJDNT2jhozoFXwqYPLE+VjfWDBpsq7FUrJmU3brXPVwppI6gm8PCAjcX9RU3FdX8KtcJcczkIBc+4K9C8ZdxNPL/LtD9KcF19fLgOpBtODVPMNO+5d0/C2p2BEBPefddskgYA8Aa9mMABgKQwChUg9RkbGjprcJDW9v0SJ+QccrQRhDkk6Os7mYoEtPTCIZQk6xo9ALyCFMI3lIDtjnGFLlm9EzZJUcNNIoAAUACL10ULSMoCUYAkaUk2BRfgAnwm+QoZJMytlMKIQkH0pUBpAqdhjUMjIGGlTuklr2MTzoI92UJ23+wONVGmQ40WC8UgM5iCwsRBYopXLQcHEwXzrQIVosogW4IRrFwqmv4ZzGEQ2Em8tRFmff4c5x4kDgmpXdKAOJhsMnRWOAIg8/SVZ+YGXZ5ee18vMkZYbYopod2PHxMh22lbggxy4aiTp8UzunkRxGMUliNsQgyayTKk8k+l05RzpGmT7YjNb5FSWKKTxHRVTCPj0ISoRIUaJDEZowhCWctufXnHPwkJG/e0pZDQA=) format("woff2");font-weight:100 500;unicode-range:U+20C1}
 
-:root{--success:#1e6b34;--success-soft:#e6f4ea;--success-line:#9fd1ad;--success-bg:#f3faf5;--warn:#6b4e00;--warn-soft:#fff4d6;--on-dark:#fff;--on-dark-2:rgb(255 255 255/.8);--on-dark-3:rgb(255 255 255/.5);--line-on-dark:rgb(255 255 255/.15);--fill-on-dark:rgb(255 255 255/.08);--scrim-1:rgb(18 23 33/.9);--scrim-2:rgb(18 23 33/.55);--scrim-3:rgb(18 23 33/.35);--scrim-4:rgb(18 23 33/.1);--bg:#fff;--surface:#fff;--text:#1d2533;--muted:#5a6270;--primary:#c62026;--primary-dk:#a51b20;--primary-soft:#fbeaea;--surface-2:#f1f2f4;--fs-sm:15px;--fs-body:17px;--fs-title:24px;--fs-display:clamp(32px,4.4vw,56px);--s-1:4px;--s-2:8px;--s-4:16px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-14:56px;--s-16:64px;--s-18:72px;--s-20:80px;--s-21:84px;--s-28:112px;--s-42:168px;--s-50:200px;--r-xs:4px;--r-sm:8px;--r-md:calc(var(--r-sm) + var(--s-4));--r-lg:calc(var(--r-sm) + var(--s-6));--r-pill:999px;--sh-1:0 1px 2px rgb(29 37 51/.08),0 8px 24px rgb(29 37 51/.08);--sh-2:0 1px 2px rgb(29 37 51/.08),0 12px 32px rgb(29 37 51/.12);--sh-3:0 2px 4px rgb(29 37 51/.08),0 24px 48px rgb(29 37 51/.16);--navy:#1d2533;--navy-2:#252f41;
+:root{--success:#1e6b34;--success-soft:#e6f4ea;--success-line:#9fd1ad;--success-bg:#f3faf5;--warn:#6b4e00;--warn-soft:#fff4d6;--on-dark:#fff;--on-dark-2:rgb(255 255 255/.8);--on-dark-3:rgb(255 255 255/.5);--line-on-dark:rgb(255 255 255/.15);--fill-on-dark:rgb(255 255 255/.08);--scrim-1:rgb(18 23 33/.9);--scrim-2:rgb(18 23 33/.55);--scrim-3:rgb(18 23 33/.35);--scrim-4:rgb(18 23 33/.1);--bg:#fff;--surface:#fff;--text:#1d2533;--muted:#5a6270;--primary:#c62026;--primary-dk:#a51b20;--primary-soft:#fbeaea;--surface-2:#f1f2f4;--fs-sm:15px;--fs-body:17px;--fs-title:24px;--fs-display:clamp(32px,4.4vw,56px);--fs-head:clamp(28px,3vw,40px);--s-1:4px;--s-2:8px;--s-4:16px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-14:56px;--s-16:64px;--s-18:72px;--s-20:80px;--s-21:84px;--s-28:112px;--s-42:168px;--s-50:200px;--r-xs:4px;--r-sm:8px;--r-md:calc(var(--r-sm) + var(--s-4));--r-lg:calc(var(--r-sm) + var(--s-6));--r-pill:999px;--sh-1:0 1px 2px rgb(29 37 51/.08),0 8px 24px rgb(29 37 51/.08);--sh-2:0 1px 2px rgb(29 37 51/.08),0 12px 32px rgb(29 37 51/.12);--sh-3:0 2px 4px rgb(29 37 51/.08),0 24px 48px rgb(29 37 51/.16);--navy:#1d2533;--navy-2:#252f41;
 --line:#e3e5e9;--line-2:#d0d3d9;--wrap:1240px;--ease:cubic-bezier(.2,.8,.2,1);--f:-apple-system,BlinkMacSystemFont,"IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--f);color:var(--text);background:var(--bg);font-size:var(--fs-body);line-height:1.7;overflow-x:hidden}
@@ -78,7 +78,7 @@ img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:var(--wrap);mar
 section{padding:var(--s-28) 0;scroll-margin-top:var(--s-21)}
 .eyebrow{display:flex;align-items:center;gap:var(--s-2);color:var(--primary);font-weight:600;font-size:var(--fs-body);margin:0 0 var(--s-4)}
 .eyebrow::before{content:"";width:22px;height:3px;background:var(--primary);border-radius:var(--r-xs)}
-h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;letter-spacing:-.3px}
+h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter-spacing:-.3px}
 .head{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s-12);align-items:end;margin-bottom:var(--s-14)}
 .head p{margin:0;color:var(--muted);font-size:var(--fs-body);max-width:38em}
 .head.c{grid-template-columns:1fr auto}
@@ -98,7 +98,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16);align-items:center}
 .split .ph{aspect-ratio:4/3;border-radius:var(--r-sm)}
 .split.rev .ph{order:2}
-.split h3{font-size:var(--fs-display);line-height:1.25;margin:0 0 var(--s-4);font-weight:700}
+.split h2,.split h3{font-size:var(--fs-head);line-height:1.25;margin:0 0 var(--s-4);font-weight:700}
 .split p{color:var(--muted);margin:0 0 var(--s-6)}
 @media (max-width:1040px){.split{grid-template-columns:1fr;gap:var(--s-8)}.split.rev .ph{order:0}}
 /* facts */
@@ -130,7 +130,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .tile .ph{position:absolute;inset:0}.tile:hover .ph img{transform:scale(1.04)}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--scrim-1),var(--scrim-4) 60%)}
 .tile .in{position:absolute;inset:auto 0 0 0;padding:var(--s-10);z-index:1}
-.tile h3{font-size:var(--fs-display);margin:0 0 var(--s-2);font-weight:700}
+.tile h3{font-size:var(--fs-head);margin:0 0 var(--s-2);font-weight:700}
 .tile p{margin:0 0 var(--s-4);opacity:.85;max-width:30em}
 .tile .more{color:var(--on-dark)}
 @media (max-width:900px){.tiles{grid-template-columns:1fr}.tile{min-height:420px}.tile .in{padding:var(--s-6)}}
@@ -188,7 +188,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 /* CTA band */
 .band{background:var(--primary);color:var(--on-dark);padding:var(--s-18) 0}
 .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s-8);flex-wrap:wrap}
-.band h2{font-size:var(--fs-display);margin:0;line-height:1.25;font-weight:700;max-width:18em}
+.band h2{font-size:var(--fs-head);margin:0;line-height:1.25;font-weight:700;max-width:18em}
 .band .btn{background:var(--surface);color:var(--primary)}.band .btn:hover{background:var(--primary-soft)}
 .band .btn.wa{background:transparent;color:var(--on-dark);border-color:var(--on-dark-3)}.band .btn.wa:hover{border-color:var(--on-dark);background:var(--fill-on-dark)}
 /* forms */
@@ -368,7 +368,7 @@ body.menu-open .actbar{transform:translateY(110%)}}
 footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s-6);font-size:var(--fs-body)}
 .ft{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:var(--s-12)}
 .ft-logo{height:76px;width:auto;margin-bottom:var(--s-6)}
-.ft h4{font-size:var(--fs-body);font-weight:600;margin:0 0 var(--s-4);opacity:.9}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
+.ft h2{font-size:var(--fs-body);font-weight:600;line-height:1.5;margin:0 0 var(--s-4);opacity:.9}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
 .ft a{text-decoration:none;opacity:.78}.ft ul a{display:inline-flex;align-items:center;min-height:44px}.ft ul{gap:0}.ft a:hover{opacity:1}
 .reg{display:flex;align-items:center;gap:var(--s-4);text-decoration:none;margin-top:var(--s-4)}
 .reg img{width:46px;height:auto;border-radius:var(--r-xs)}.reg dl{margin:0;display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-6)}
@@ -487,9 +487,9 @@ FOOTER = """<footer>
         <a class="reg" href="https://qr.saudibusiness.gov.sa/viewcr?nCrNumber=KW+GlTMvFlPN5T3lu9RGoQ==" target="_blank" rel="noopener"><img src="../cr-logo.png" alt="السجل التجاري" width="46" height="47"><dl><div><dt>السجل التجاري</dt><dd class="ltr">2053120305</dd></div><div><dt>الرقم الوطني الموحد</dt><dd class="ltr">7027449532</dd></div></dl></a>
         <div class="reg"><img src="../vat-logo.png" alt="ضريبة القيمة المضافة" width="46" height="59"><dl><div><dt>الرقم الضريبي</dt><dd class="ltr">311156654900003</dd></div></dl></div>
       </div>
-      <div><h4>الخدمات</h4><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
-      <div><h4>المؤسسة</h4><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
-      <div><h4>تواصل معنا</h4><ul>
+      <div><h2>الخدمات</h2><ul><li><a href="services-structure.html">أعمال العظم</a></li><li><a href="services-finishing.html">التشطيبات</a></li><li><a href="projects.html">مشاريعنا</a></li></ul></div>
+      <div><h2>المؤسسة</h2><ul><li><a href="about.html">عن المؤسسة</a></li><li><a href="join.html">اعمل معنا</a></li><li><a href="price.html">اطلب عرض سعر</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="/d/">دخول الموظفين</a></li></ul></div>
+      <div><h2>تواصل معنا</h2><ul>
         <li><a href="tel:+966573763445">المبيعات: <span class="ltr">0573763445</span></a></li>
         <li><a href="https://wa.me/966534854554">مقاولو الباطن والمشتريات: <span class="ltr">0534854554</span></a></li>
         <li><a href="mailto:info@taaa.sa" class="ltr">info@taaa.sa</a></li>
@@ -574,7 +574,7 @@ home = f"""
       {ph("structure.svg","هيكل خرساني أثناء التنفيذ")}
       <div>
         <p class="eyebrow">عن المؤسسة</p>
-        <h3>نُسعِّر من المخططات المعتمدة، وننفّذ ما فيها كما هو.</h3>
+        <h2>نُسعِّر من المخططات المعتمدة، وننفّذ ما فيها كما هو.</h2>
         <p>ويصلك من الموقع كل يوم تقرير: من حضر، وما أُنجز، وصور نهاية اليوم، وما ينتظر الاعتماد قبل الخطوة التالية.</p>
         <a class="more" href="about.html">تعرّف علينا {ARROW}</a>
       </div>
@@ -646,7 +646,7 @@ structure = f"""
 </section>
 <section>
   <div class="wrap">
-    <div class="split rv">{ph("rebar.svg","حديد سقف قبل الصب")}<div><p class="eyebrow">قبل كل صبّة</p><h3>لا خرسانة قبل الاعتماد.</h3><p>يُقص الحديد ويُركَّب حسب المخططات التنفيذية المعتمدة، ثم يعتمد الاستشاري ومفتش التأمين الحديد والشدة. بعدها فقط تُحدَّد الصبّة، وتُعالَج الخرسانة بعدها حسب كود البناء السعودي.</p></div></div>
+    <div class="split rv">{ph("rebar.svg","حديد سقف قبل الصب")}<div><p class="eyebrow">قبل كل صبّة</p><h2>لا خرسانة قبل الاعتماد.</h2><p>يُقص الحديد ويُركَّب حسب المخططات التنفيذية المعتمدة، ثم يعتمد الاستشاري ومفتش التأمين الحديد والشدة. بعدها فقط تُحدَّد الصبّة، وتُعالَج الخرسانة بعدها حسب كود البناء السعودي.</p></div></div>
   </div>
 </section>
 <section class="grey">
@@ -686,7 +686,7 @@ finishing = f"""
 </section>
 <section class="grey">
   <div class="wrap">
-    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">المواد</p><h3>المواد من المالك أو من المقاول.</h3><p>في أغلب مشاريع التشطيب يورّد المالك المواد وننفّذ نحن. وإن رغبت يورّدها المقاول ضمن سقوف أسعار تختار منها مستوى التشطيب.</p><a class="more" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
+    <div class="split rev rv">{ph("tiles.svg","بلاط داخلي")}<div><p class="eyebrow">المواد</p><h2>المواد من المالك أو من المقاول.</h2><p>في أغلب مشاريع التشطيب يورّد المالك المواد وننفّذ نحن. وإن رغبت يورّدها المقاول ضمن سقوف أسعار تختار منها مستوى التشطيب.</p><a class="more" href="price.html">اطلب عرض سعر {ARROW}</a></div></div>
   </div>
 </section>
 <section>
@@ -732,7 +732,7 @@ project = f"""
 </section>
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="split rv"><div class="prose"><p class="eyebrow">عن المشروع</p><h3 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">ما نفّذناه</h3><p>هنا وصف قصير للمشروع: عدد الأدوار، والباقة المنفّذة، وما يميّزه. يُكتب من بيانات المشروع الحقيقية بعد موافقة صاحبه على النشر.</p><ul class="ticks"><li>تجهيز الأرض والحفر والإحلال</li><li>القواعد والميدات والأعمدة والأسقف</li><li>الطابوق المعزول والسور والسترة</li></ul></div>{ph("p2.svg","مرحلة الهيكل")}</div>
+    <div class="split rv"><div class="prose"><p class="eyebrow">عن المشروع</p><h2 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">ما نفّذناه</h2><p>هنا وصف قصير للمشروع: عدد الأدوار، والباقة المنفّذة، وما يميّزه. يُكتب من بيانات المشروع الحقيقية بعد موافقة صاحبه على النشر.</p><ul class="ticks"><li>تجهيز الأرض والحفر والإحلال</li><li>القواعد والميدات والأعمدة والأسقف</li><li>الطابوق المعزول والسور والسترة</li></ul></div>{ph("p2.svg","مرحلة الهيكل")}</div>
   </div>
 </section>
 <section class="grey">
@@ -765,7 +765,7 @@ about = f"""
 </section>
 <section>
   <div class="wrap">
-    <div class="split rv"><div class="prose"><p class="eyebrow">قصتنا</p><h3 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">تأسست المؤسسة عام 2022.</h3>{"" if LIVE else "<p>هنا فقرة قصيرة عن بداية المؤسسة وما تريد أن تكون عليه، يكتبها المالك أو نكتبها معه. تبقى قصيرة وحقيقية، بلا شعارات عامة.</p>"}<p>نعمل بفرقنا وبمقاولي باطن نختارهم، ويتابع كل مشروع مهندس موقع ومهندس مشرف.</p></div>{ph("structure.svg","مشروع أثناء التنفيذ")}</div>
+    <div class="split rv"><div class="prose"><p class="eyebrow">قصتنا</p><h2 style="font-size:var(--fs-title);margin:0 0 var(--s-4)">تأسست المؤسسة عام 2022.</h2>{"" if LIVE else "<p>هنا فقرة قصيرة عن بداية المؤسسة وما تريد أن تكون عليه، يكتبها المالك أو نكتبها معه. تبقى قصيرة وحقيقية، بلا شعارات عامة.</p>"}<p>نعمل بفرقنا وبمقاولي باطن نختارهم، ويتابع كل مشروع مهندس موقع ومهندس مشرف.</p></div>{ph("structure.svg","مشروع أثناء التنفيذ")}</div>
   </div>
 </section>
 <section class="dark">
@@ -793,17 +793,17 @@ join = f"""
 <div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اعمل معنا</p><h1>اعمل معنا</h1><p>مقاولو باطن، وموردون، وموظفون. نعمل مع من يلتزم بالمواعيد والجودة.</p></div></div>
 <section>
   <div class="wrap">
-    <div class="split rv">{ph("rebar.svg","فريق تركيب الحديد")}<div><p class="eyebrow">مقاولو الباطن</p><h3>حدادة ونجارة، طابوق ولياسة، بلاط ودهان، جبس وعزل، سباكة وكهرباء.</h3><p>نصرف مستحقات المقاول على ما أنجزه واعتمده مهندس الموقع والمهندس المشرف. أرسل لنا تخصصك والمنطقة التي تعمل فيها.</p><a class="btn navy" href="https://wa.me/966534854554?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%82%D8%A7%D9%88%D9%84%20%D8%A8%D8%A7%D8%B7%D9%86%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83%D9%85" rel="noopener">تواصل مع المتابعة</a></div></div>
+    <div class="split rv">{ph("rebar.svg","فريق تركيب الحديد")}<div><p class="eyebrow">مقاولو الباطن</p><h2>حدادة ونجارة، طابوق ولياسة، بلاط ودهان، جبس وعزل، سباكة وكهرباء.</h2><p>نصرف مستحقات المقاول على ما أنجزه واعتمده مهندس الموقع والمهندس المشرف. أرسل لنا تخصصك والمنطقة التي تعمل فيها.</p><a class="btn navy" href="https://wa.me/966534854554?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%82%D8%A7%D9%88%D9%84%20%D8%A8%D8%A7%D8%B7%D9%86%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83%D9%85" rel="noopener">تواصل مع المتابعة</a></div></div>
   </div>
 </section>
 <section class="grey">
   <div class="wrap">
-    <div class="split rev rv">{ph("tiles.svg","مواد البناء")}<div><p class="eyebrow">الموردون</p><h3>حديد، خرسانة، طابوق، ومواد سباكة وكهرباء وتشطيب.</h3><p>أرسل لنا قائمة أسعارك والمناطق التي توصل إليها.</p><a class="btn navy" href="https://wa.me/966534854554?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%88%D8%B1%D8%AF%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%20%D9%85%D8%B9%D9%83%D9%85" rel="noopener">تواصل مع المشتريات</a></div></div>
+    <div class="split rev rv">{ph("tiles.svg","مواد البناء")}<div><p class="eyebrow">الموردون</p><h2>حديد، خرسانة، طابوق، ومواد سباكة وكهرباء وتشطيب.</h2><p>أرسل لنا قائمة أسعارك والمناطق التي توصل إليها.</p><a class="btn navy" href="https://wa.me/966534854554?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%88%D8%B1%D8%AF%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%20%D9%85%D8%B9%D9%83%D9%85" rel="noopener">تواصل مع المشتريات</a></div></div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="split rv">{ph("team.svg","فريق المؤسسة")}<div><p class="eyebrow">الوظائف</p><h3>مهندسو مواقع، ومشرفون، وفنيون.</h3><p>أرسل سيرتك الذاتية والتخصص الذي تتقدّم له إلى البريد الإلكتروني.</p><a class="btn navy" href="mailto:info@taaa.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9">أرسل سيرتك الذاتية</a></div></div>
+    <div class="split rv">{ph("team.svg","فريق المؤسسة")}<div><p class="eyebrow">الوظائف</p><h2>مهندسو مواقع، ومشرفون، وفنيون.</h2><p>أرسل سيرتك الذاتية والتخصص الذي تتقدّم له إلى البريد الإلكتروني.</p><a class="btn navy" href="mailto:info@taaa.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9">أرسل سيرتك الذاتية</a></div></div>
   </div>
 </section>
 """
@@ -826,7 +826,7 @@ contact = f"""
   <div class="wrap">
     <div class="contact-grid">
       <form class="ask rv" id="ask" novalidate>
-        <h3 style="font-size:var(--fs-title);margin:0">بيانات المشروع</h3>
+        <h2 style="font-size:var(--fs-title);margin:0">بيانات المشروع</h2>
         <p class="fine" style="font-size:var(--fs-body);margin-top:calc(-1 * var(--s-2))">لا يحفظ الموقع أي بيانات. ترسل الرسالة بنفسك عبر واتساب.</p>
         <div class="field"><label for="q-name">الاسم</label><input id="q-name" name="name" autocomplete="name"></div>
         <fieldset class="field"><legend>نوع العمل</legend><div class="seg"><label><input type="radio" name="kind" value="عظم" checked><span>عظم</span></label><label><input type="radio" name="kind" value="تشطيب"><span>تشطيب</span></label><label><input type="radio" name="kind" value="عظم وتشطيب"><span>عظم وتشطيب</span></label></div></fieldset>
