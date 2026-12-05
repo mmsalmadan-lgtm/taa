@@ -150,6 +150,30 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 @media (min-width:1041px){.commit.c3{grid-template-columns:repeat(3,1fr)}}
 /* two same-colour sections in a row keep a visible break */
 .grey+.grey,section:not([class])+section:not([class]){border-top:1px solid var(--line)}
+/* «خطوط المخطط» (owner 3 Dec 2026): faint vertical guide lines on the content grid, like a drawing sheet; behind the content, light sections only */
+section:not(.hero):not(.band),.paths{background-image:repeating-linear-gradient(90deg,var(--gline) 0 1px,transparent 1px 25%),linear-gradient(90deg,transparent calc(100% - 1px),var(--gline) 0);background-size:calc(min(var(--wrap),100%) - 2*var(--s-8)) 100%;background-position:center top;background-repeat:no-repeat}
+:root{--gline:rgb(29 37 51/.055)}
+@media (max-width:620px){section:not(.hero):not(.band),.paths{background-image:none}}
+/* the quality section: the steps beside a drawn phone with the inspection chat (illustration, not a screenshot of a real project) */
+.qa-wrap{display:grid;grid-template-columns:1fr 340px;gap:var(--s-12);align-items:start}
+.qa-wrap .qa{grid-template-columns:1fr 1fr}
+.phone{margin:0;position:sticky;top:110px}
+.phone .dev{background:var(--navy);border-radius:36px;padding:12px;box-shadow:var(--sh-2)}
+.phone .scr{background:#efeae2;border-radius:26px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.phone .hd{background:var(--navy);color:var(--on-dark);padding:var(--s-2) var(--s-4) var(--s-4);display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm)}
+.phone .hd i{width:32px;height:32px;border-radius:50%;background:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.phone .hd small{display:block;opacity:.7;font-size:12px}
+.phone .chat{padding:var(--s-4) var(--s-2);display:grid;gap:var(--s-2);font-size:14px;line-height:1.6}
+.phone .m{max-width:86%;margin:0;background:var(--surface);border-radius:10px;padding:var(--s-2) var(--s-4);box-shadow:0 1px 1px rgb(0 0 0/.08);justify-self:start}
+.phone .m.me{background:#d9fdd3;justify-self:end}
+.phone .m b{display:block}.phone .m .lim{color:var(--muted)}
+.phone .m .bt{display:block;margin:var(--s-2) calc(-1*var(--s-4)) calc(-1*var(--s-2));border-top:1px solid var(--line);text-align:center;color:#02618c;padding:var(--s-1) 0}
+.phone figcaption{font-size:var(--fs-sm);color:var(--muted);text-align:center;margin-top:var(--s-4)}
+@media (max-width:1040px){.qa-wrap{grid-template-columns:1fr}.phone{position:static;max-width:340px;margin:0 auto;width:100%}}
+@media (max-width:620px){.qa-wrap .qa{grid-template-columns:1fr}}
+/* photo slots: a real photo appears only when its file is in assets/photos/ (see photo() in build.py) */
+.shot{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2)}.shot img{width:100%;height:100%;object-fit:cover}
+.hero>.shot{position:absolute;inset:0;border-radius:0}
 @media (max-width:1040px){.qa{grid-template-columns:1fr 1fr}}@media (max-width:620px){.qa{grid-template-columns:1fr}}
 @media (max-width:1040px){.commit{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}.commit div:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 @media (max-width:620px){.commit{grid-template-columns:1fr}.commit div{border-inline-start:0!important;padding-inline-start:0!important}}
@@ -513,6 +537,13 @@ FOOTER = """<footer>
 if LIVE:
     FOOTER = FOOTER.replace('<li><a href="projects.html">مشاريعنا</a></li>', '<li><a href="/store/">مواد</a></li>')
 
+# Real photos (owner, 3 Dec 2026: «بلا صور الآن»): a slot renders only when assets/photos/<key>.jpg exists. Put a photo there only
+# with the customer's consent; until then the live site shows no picture and the review build keeps its demo one.
+PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "photos")
+def photo(key, demo, alt, cls=""):
+    if os.path.exists(os.path.join(PHOTO_DIR, key + ".jpg")):
+        return f'<figure class="shot {cls}" style="margin:0"><img src="/assets/photos/{key}.jpg" alt="{alt}" loading="{"eager" if key == "hero" else "lazy"}"></figure>'
+    return ph(demo, alt, cls)
 def ph(src, alt, cls=""):
     if LIVE: return ""  # demo pictures never go live; real photos replace this helper's demo set
     return f'<figure class="ph {cls}" data-demo style="margin:0"><img src="img/{src}" alt="{alt}" loading="lazy"></figure>'
@@ -554,6 +585,20 @@ SHEET = """<figure class="sheet rv" aria-label="نموذج توضيحي للتق
 # Project count from the bot's project register (owner approved, 3 Dec 2026). Update the figures and the date together.
 ASSURE = '<p class="assure">السعر خلال 24 ساعة · الطلب مجاني وبلا التزام · يراجعه مهندس قبل أن يصلك</p>'
 WORK = "37 مشروعاً منذ 2024، منها 18 أعمال عظم و19 تشطيبات (حتى ديسمبر 2026)."
+PHONE = """<figure class="phone rv" aria-label="مثال توضيحي لطلب فحص في واتساب">
+      <div class="dev"><div class="scr">
+        <div class="hd"><i aria-hidden="true">ط</i><span>نظام المشروع<small>واتساب</small></span></div>
+        <div class="chat">
+          <p class="m"><b>قراءة 1 من 1: السباكة – التمديدات</b>ميل خطوط الصرف (%)<br><span class="lim">المسموح: لا يقل عن 1 %</span><br>اكتب القراءة المقاسة رقماً:<span class="bt">لم تُقس</span></p>
+          <p class="m me">1.5</p>
+          <p class="m"><b>قائمة تحقق مهندس الموقع</b>هل كل البنود مطابقة؟<span class="bt">مطابق ✅</span></p>
+          <p class="m me">مطابق ✅</p>
+          <p class="m me">📷 4 صور</p>
+          <p class="m">تم ✅ أُرسل طلب الفحص للمراجع الفني، ثم الاستشاري. لا يُغطّى العمل قبل الإفراج.</p>
+        </div>
+      </div></div>
+      <figcaption>مثال توضيحي لطلب فحص من الموقع، وليس من مشروع حقيقي.</figcaption>
+    </figure>"""
 HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
   <div class="wrap">
     <div class="head c rv"><div><p class="eyebrow">مشاريعنا</p><h2 class="big">من مشاريعنا</h2></div><a class="btn ghost" href="projects.html">كل المشاريع</a></div>
@@ -563,7 +608,7 @@ HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
 """
 home = f"""
 <section class="hero" style="padding:0" aria-labelledby="h1">
-  {ph("hero.svg","فيلا سكنية من تنفيذ المؤسسة")}
+  {photo("hero","hero.svg","فيلا سكنية من تنفيذ المؤسسة")}
   <div class="wrap">
     <p class="crumb">مقاول عام · المنطقة الشرقية</p>
     <h1 id="h1">نبني بيتك كما رُسم، مرحلةً مرحلة.</h1>
@@ -584,7 +629,7 @@ home = f"""
 <section>
   <div class="wrap">
     <div class="split rv">
-      {ph("structure.svg","هيكل خرساني أثناء التنفيذ")}
+      {photo("about","structure.svg","هيكل خرساني أثناء التنفيذ")}
       <div>
         <p class="eyebrow">عن المؤسسة</p>
         <h2>نُسعِّر من المخططات المعتمدة، وننفّذ ما فيها كما هو.</h2>
@@ -608,8 +653,8 @@ home = f"""
   <div class="wrap">
     <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
     <div class="tiles">
-      <a class="tile rv" href="services-structure.html">{ph("rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
-      <a class="tile rv" href="services-finishing.html">{ph("finishing.svg","تشطيب داخلي")}<div class="in"><h3>أعمال التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
+      <a class="tile rv" href="services-structure.html">{photo("structure","rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
+      <a class="tile rv" href="services-finishing.html">{photo("finishing","finishing.svg","تشطيب داخلي")}<div class="in"><h3>أعمال التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
     </div>
   </div>
 </section>
@@ -618,12 +663,15 @@ home = f"""
 <section class="grey">
   <div class="wrap">
     <div class="head rv"><div><p class="eyebrow">الجودة</p><h2 class="big">كيف نتحقق من الجودة.</h2></div><p>خطوات مسجّلة في نظام المشروع لكل مرحلة، بالصور، وبمن اعتمدها ومتى.</p></div>
+    <div class="qa-wrap">
     <ol class="qa rv">
       <li><small>قبل البدء</small><h3>إذن بدء العمل</h3><p>لا يبدأ أي بند قبل التأكد من المخطط المعتمد وآخر نسخة منه، وتوفّر المواد، وجاهزية الموقع والسلامة.</p></li>
       <li><small>قبل التغطية</small><h3>الفحص والاعتماد</h3><p>يفحص مهندس الموقع العمل ويصوّره قبل أن يُغطّى، ثم تعتمده الجهات المطلوبة في خطة الفحص، كالاستشاري ومفتش التأمين.</p></li>
       <li><small>عند الملاحظة</small><h3>لكل ملاحظة مسؤول وموعد</h3><p>تُسجَّل كل ملاحظة باسم المسؤول عنها وموعد إصلاحها، ولا تُغلق إلا بصور الإصلاح بعد مراجعتها.</p></li>
       <li><small>عند التسليم</small><h3>الاستلام بالاختبار</h3><p>اختبارات قبل الاستلام، مثل مقاومة العزل في الكهرباء، وضغط خطوط التغذية في السباكة، والغمر بالماء 48 ساعة للعزل.</p></li>
     </ol>
+    {PHONE}
+    </div>
   </div>
 </section>
 
@@ -656,7 +704,7 @@ home = f"""
 # ---------- structure ----------
 structure = f"""
 <section class="hero short" style="padding:0">
-  {ph("structure.svg","هيكل خرساني أثناء التنفيذ")}
+  {photo("about","structure.svg","هيكل خرساني أثناء التنفيذ")}
   <div class="wrap">
     <p class="crumb"><a href="index.html">الرئيسية</a> / خدماتنا</p>
     <h1>أعمال العظم</h1>
@@ -682,7 +730,7 @@ structure = f"""
 </section>
 <section>
   <div class="wrap">
-    <div class="split rv">{ph("rebar.svg","حديد سقف قبل الصب")}<div><p class="eyebrow">قبل كل صبّة</p><h2>لا خرسانة قبل الاعتماد.</h2><p>يُقص الحديد ويُركَّب حسب المخططات التنفيذية المعتمدة، ثم يعتمد الاستشاري ومفتش التأمين الحديد والشدة. بعدها فقط تُحدَّد الصبّة، وتُعالَج الخرسانة بعدها حسب كود البناء السعودي.</p></div></div>
+    <div class="split rv">{photo("structure","rebar.svg","حديد سقف قبل الصب")}<div><p class="eyebrow">قبل كل صبّة</p><h2>لا خرسانة قبل الاعتماد.</h2><p>يُقص الحديد ويُركَّب حسب المخططات التنفيذية المعتمدة، ثم يعتمد الاستشاري ومفتش التأمين الحديد والشدة. بعدها فقط تُحدَّد الصبّة، وتُعالَج الخرسانة بعدها حسب كود البناء السعودي.</p></div></div>
   </div>
 </section>
 <section class="grey">
@@ -707,7 +755,7 @@ trades = [("الكهرباء","التأسيس والتشطيب، والنقاط 
           ("أسقف الجبس","أسقف معلّقة وتصاميم حسب المخطط.","بالمتر المربع"),("العزل","حسب البنود المحددة في عرض السعر.","بالمتر المربع")]
 finishing = f"""
 <section class="hero short" style="padding:0">
-  {ph("finishing.svg","تشطيب داخلي")}
+  {photo("finishing","finishing.svg","تشطيب داخلي")}
   <div class="wrap">
     <p class="crumb"><a href="index.html">الرئيسية</a> / خدماتنا</p>
     <h1>أعمال التشطيبات</h1>
@@ -1245,7 +1293,7 @@ else:
     urls = built + ["/price/", "/store/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    write("robots.txt", "User-agent: *\nDisallow: /d/\nDisallow: /f/\nDisallow: /q/\nDisallow: /t/\n\nSitemap: "
+    write("robots.txt", "User-agent: *\nDisallow: /d/\nDisallow: /f/\nDisallow: /q/\nDisallow: /t/\nDisallow: /a/\n\nSitemap: "
           + SITE + "/sitemap.xml\n")
     # one menu and footer everywhere: stamp them into the hand-kept quote tool and store
     for rel, cur in (("price/index.html", None), ("store/index.html", "/store/")):
