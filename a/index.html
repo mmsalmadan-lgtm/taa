@@ -53,6 +53,7 @@ var tok=location.hash.slice(1),app=document.getElementById('app'),D=null,F='';
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var day=function(s){if(!s)return'';var d=new Date(s+'T12:00:00Z');return isNaN(d)?s:d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
 function msg(t){app.innerHTML='<p class="msg">'+esc(t)+'</p>'}
+try{if(tok)sessionStorage.setItem('taa.a',tok);else tok=sessionStorage.getItem('taa.a')||''}catch(e){} // a reload in the same tab keeps working
 if(!tok){msg('الرابط ناقص — افتح الرابط كما وصلك في واتساب');return}
 history.replaceState(null,'',location.pathname+location.search); // keep the token out of the address bar once read
 function load(){fetch(API,{method:'POST',headers:{'content-type':'application/json','x-form-token':tok},body:'{}'}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){if(j._s!==200){msg(j.error||'تعذّر فتح الاعتمادات');return}D=j;draw()}).catch(function(){msg('تعذّر الاتصال — حاول مرة أخرى')})}
