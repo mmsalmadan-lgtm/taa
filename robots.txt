@@ -3,5 +3,6 @@ Disallow: /d/
 Disallow: /f/
 Disallow: /q/
 Disallow: /t/
+Disallow: /a/
 
 Sitemap: https://taaa.sa/sitemap.xml

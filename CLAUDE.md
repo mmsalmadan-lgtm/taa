@@ -11,6 +11,13 @@ The bot (repo mmsalmadan-lgtm/taa-bot) is the back end; read its CLAUDE.md for t
   `price/` and `store/`). No demo pictures and no projects pages go live: the projects templates and demo images come back
   only with real projects, photos and each customer's consent. `python3 tools/site/build.py <dir>` (no `--live`) writes the
   review templates with demo pictures into `<dir>` for trying a section first — never commit that output.
+- `a/index.html` — the CLIENT's quality approvals page (3 Dec 2026): token from the hash (then removed from the address bar),
+  `POST …/bird-webhook/quality`; released areas only, each party's acceptance date and signed form (15-minute link), filter
+  chips by trade. No findings, notes or names. noindex and in robots.txt.
+- Home look (3 Dec 2026, Siteaware study, «بلا صور الآن»): faint vertical guide lines on light sections (`--gline`, off ≤620 px);
+  the quality section is `.qa-wrap` = the four steps beside `PHONE`, a drawn WhatsApp chat of an inspection request labelled
+  «مثال توضيحي». Photo slots: `photo(key, demo, alt)` renders `assets/photos/<key>.jpg` (hero, about, structure, finishing)
+  only when the file exists — consented real photos only; nothing shows until then.
 - `f/index.html` — the bot's web forms page (`FORM_PAGE` = https://taaa.sa/f/), opened from signed WhatsApp links.
 - `d/index.html` — «لوحة متابعة طاء», the office dashboard (the main work here).
 - `d/audit.html` — the old «تدقيق طاء» audit app's code with a data shim. It is NOT shown to users: the dashboard runs it in a

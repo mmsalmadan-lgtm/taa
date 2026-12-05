@@ -151,6 +151,30 @@ h2.big{font-size:var(--fs-head);line-height:1.25;font-weight:700;margin:0;letter
 @media (min-width:1041px){.commit.c3{grid-template-columns:repeat(3,1fr)}}
 /* two same-colour sections in a row keep a visible break */
 .grey+.grey,section:not([class])+section:not([class]){border-top:1px solid var(--line)}
+/* «خطوط المخطط» (owner 3 Dec 2026): faint vertical guide lines on the content grid, like a drawing sheet; behind the content, light sections only */
+section:not(.hero):not(.band),.paths{background-image:repeating-linear-gradient(90deg,var(--gline) 0 1px,transparent 1px 25%),linear-gradient(90deg,transparent calc(100% - 1px),var(--gline) 0);background-size:calc(min(var(--wrap),100%) - 2*var(--s-8)) 100%;background-position:center top;background-repeat:no-repeat}
+:root{--gline:rgb(29 37 51/.055)}
+@media (max-width:620px){section:not(.hero):not(.band),.paths{background-image:none}}
+/* the quality section: the steps beside a drawn phone with the inspection chat (illustration, not a screenshot of a real project) */
+.qa-wrap{display:grid;grid-template-columns:1fr 340px;gap:var(--s-12);align-items:start}
+.qa-wrap .qa{grid-template-columns:1fr 1fr}
+.phone{margin:0;position:sticky;top:110px}
+.phone .dev{background:var(--navy);border-radius:36px;padding:12px;box-shadow:var(--sh-2)}
+.phone .scr{background:#efeae2;border-radius:26px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.phone .hd{background:var(--navy);color:var(--on-dark);padding:var(--s-2) var(--s-4) var(--s-4);display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm)}
+.phone .hd i{width:32px;height:32px;border-radius:50%;background:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.phone .hd small{display:block;opacity:.7;font-size:12px}
+.phone .chat{padding:var(--s-4) var(--s-2);display:grid;gap:var(--s-2);font-size:14px;line-height:1.6}
+.phone .m{max-width:86%;margin:0;background:var(--surface);border-radius:10px;padding:var(--s-2) var(--s-4);box-shadow:0 1px 1px rgb(0 0 0/.08);justify-self:start}
+.phone .m.me{background:#d9fdd3;justify-self:end}
+.phone .m b{display:block}.phone .m .lim{color:var(--muted)}
+.phone .m .bt{display:block;margin:var(--s-2) calc(-1*var(--s-4)) calc(-1*var(--s-2));border-top:1px solid var(--line);text-align:center;color:#02618c;padding:var(--s-1) 0}
+.phone figcaption{font-size:var(--fs-sm);color:var(--muted);text-align:center;margin-top:var(--s-4)}
+@media (max-width:1040px){.qa-wrap{grid-template-columns:1fr}.phone{position:static;max-width:340px;margin:0 auto;width:100%}}
+@media (max-width:620px){.qa-wrap .qa{grid-template-columns:1fr}}
+/* photo slots: a real photo appears only when its file is in assets/photos/ (see photo() in build.py) */
+.shot{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2)}.shot img{width:100%;height:100%;object-fit:cover}
+.hero>.shot{position:absolute;inset:0;border-radius:0}
 @media (max-width:1040px){.qa{grid-template-columns:1fr 1fr}}@media (max-width:620px){.qa{grid-template-columns:1fr}}
 @media (max-width:1040px){.commit{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}.commit div:nth-child(3){border-inline-start:0;padding-inline-start:0}}
 @media (max-width:620px){.commit{grid-template-columns:1fr}.commit div{border-inline-start:0!important;padding-inline-start:0!important}}
