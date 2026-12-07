@@ -31,7 +31,20 @@ header span{font-size:var(--fs-sm);color:var(--muted)}
 .chips+.lbl{margin-top:var(--s-6)}
 .chips.no li{color:var(--muted);text-decoration:none;border-style:dashed}
 .visit .addr{margin:var(--s-2) 0 var(--s-4);line-height:1.7}
-@media print{body>*{display:none!important}body::after{content:"هذه الصفحة للعرض على الشاشة فقط. لتفاصيل التسعير اطلب الدراسة الهندسية من صفحة طلبك.";display:block;padding:40px;font:16px sans-serif}}
+#docd{width:min(900px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#eef0f2}
+#docd::backdrop{background:rgba(0,0,0,.6)}
+.dh{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);z-index:1}.dh b{flex:1;min-width:0;font-size:16px}.dh .btn{padding:8px 14px;min-height:40px;width:auto}
+#dp{padding:12px;display:grid;justify-items:center}
+.dopen{border:0;background:var(--navy,#1d2533);color:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}
+.docv{background:#fff;color:#1d2533;width:min(860px,100%);border-radius:8px;padding:clamp(16px,4vw,32px);text-align:start}
+.docv h2{font-size:22px;margin:0 0 4px}.docv .sub{color:#5b6472;margin:0 0 18px;font-size:14px}.docv h3{font-size:17px;margin:22px 0 8px}
+.docv .tw{overflow-x:auto}.docv table{width:100%;border-collapse:collapse;font-size:14.5px}.docv th,.docv td{padding:8px 6px;border-bottom:1px solid #e3e6ea;text-align:start;vertical-align:top}
+.docv th{font-weight:600;color:#5b6472;font-size:13px}.docv td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.docv tr.sec td{background:#f4f5f7;font-weight:600}
+.docv tfoot td{font-weight:700;border-top:2px solid #1d2533;border-bottom:0}.docv ul{margin:0;padding-inline-start:20px}.docv li{margin:6px 0}
+.docv .wk{display:inline-block;min-width:80px;font-weight:600}.docv .rf{display:inline-block;min-width:64px;color:#c62026;font-weight:600}
+.docv .ft{margin-top:22px;color:#5b6472;font-size:12.5px;border-top:1px solid #e3e6ea;padding-top:10px}
+@media print{html,body.pr{background:#fff!important}body.pr *{visibility:hidden!important}body.pr #dp,body.pr #dp *{visibility:visible!important}body.pr #docd{position:static;width:auto;height:auto;max-height:none;background:#fff}body.pr #dp{position:absolute;inset:0 0 auto 0;padding:0}body.pr .docv{width:100%;padding:0;border-radius:0}}
+@media print{body:not(.pr)>*{display:none!important}body:not(.pr)::after{content:"هذه الصفحة للعرض على الشاشة فقط. لتفاصيل التسعير اطلب الدراسة الهندسية من صفحة طلبك.";display:block;padding:40px;font:16px sans-serif}}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}.chips li{border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-size:var(--fs-body)}
 .lbl{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--s-1)}
 .big{font-size:var(--fs-display);font-weight:700;line-height:1.25;margin:0}
@@ -92,8 +105,22 @@ function price(){var p=D.price;
 function visit(){var o=D.office||{},ph=(o.phone||'0573763445').replace(/^0/,'966'),m=encodeURIComponent('السلام عليكم، أرغب بموعد في المكتب لمناقشة عرض طلبي '+D.no);
  return '<div class="card visit"><h2>ناقش عرضك معنا</h2><p class="lbl">نتشرف بزيارتك في مكتبنا: نشرح لك السعر ونجاوب على أسئلتك.</p>'+(o.address?'<p class="addr">📍 '+esc(o.address)+'</p>':'')
  +'<a class="btn line" href="https://wa.me/'+ph+'?text='+m+'" target="_blank" rel="noopener">احجز موعداً على واتساب</a></div>'}
+function cell(v,c){return '<td'+(c?' class="'+c+'"':'')+'>'+esc(v)+'</td>'}
+function docHtml(k,d,t){var h='<article class="docv"><h2>'+esc(t)+'</h2><p class="sub">طلب '+esc(D.no)+' · '+esc(D.pkg||D.kind)+' · حسب التصميم المعتمد والعرض المعتمد</p>';
+ if(k==='boq'){var last=null;h+='<div class="tw"><table><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية</th></tr></thead><tbody>'+d.rows.map(function(r){var s='';if(r.sec&&r.sec!==last){last=r.sec;s='<tr class="sec"><td colspan="3">'+esc(r.sec)+'</td></tr>'}return s+'<tr>'+cell(r.desc)+cell(r.unit,'n')+cell(Number(r.qty).toLocaleString('en-US',{maximumFractionDigits:2}),'n')+'</tr>'}).join('')+'</tbody></table></div>'}
+ else if(k==='sections'){h+='<div class="tw"><table><thead><tr><th>القسم</th><th>المبلغ شامل الضريبة</th></tr></thead><tbody>'+d.rows.map(function(r){return '<tr>'+cell(r.name)+'<td class="n">'+fmt(r.total)+' '+SAR+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td>الإجمالي</td><td class="n">'+fmt(d.total)+' '+SAR+'</td></tr></tfoot></table></div>'}
+ else if(k==='schedule'){h+=(d.days?'<p class="sub">مدة المشروع '+Math.ceil(d.days/7)+' أسبوعاً تقريباً</p>':'')+'<ul style="list-style:none;padding:0">'+d.rows.map(function(r){return '<li><span class="wk">'+(r.week?'الأسبوع '+r.week:'—')+'</span>'+esc(r.name)+'</li>'}).join('')+'</ul>'}
+ else if(k==='specs'){h+=d.groups.map(function(g){return '<h3>'+esc(g.t)+'</h3><ul>'+g.lines.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}).join('')}
+ else if(k==='review'){h+='<ul style="list-style:none;padding:0">'+d.items.map(function(r){return '<li><span class="rf">'+esc(r.ref||'—')+'</span>'+esc(r.note)+'</li>'}).join('')+'</ul>'}
+ return h+'<p class="ft">مؤسسة طاء الرائدة للمقاولات العامة · للمالك فقط · تُخصم رسوم هذه الدراسة من قيمة العقد عند توقيعه.</p></article>'}
+function showDoc(k){var x=(D.offer.items||[]).filter(function(i){return i.k===k})[0];if(!x||!x.doc)return;var dl=document.getElementById('docd');document.getElementById('dt').textContent=x.t;
+ document.getElementById('dp').innerHTML=docHtml(k,x.doc,x.t);if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
+document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.dopen');if(v){e.preventDefault();showDoc(v.dataset.k);return}
+ if(e.target.closest&&e.target.closest('#dpr')){document.body.classList.add('pr');setTimeout(function(){window.print()},50);return}
+ if(e.target.closest&&e.target.closest('#dx')){var dl=document.getElementById('docd');if(dl.close)dl.close();else dl.removeAttribute('open')}});
+window.addEventListener('afterprint',function(){document.body.classList.remove('pr')});
 function files(){var o=D.offer;if(!o)return'';
- var it=o.items.map(function(x){var r=x.paid?(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح الملف</a>':'<span class="ok">مدفوع — قيد التجهيز</span>'):'<span class="p">'+fmt(x.p)+' '+SAR+'</span>';
+ var it=o.items.map(function(x){var r=x.paid?(x.doc?'<button type="button" class="dopen" data-k="'+x.k+'">اعرض</button>':x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح الملف</a>':'<span class="ok">مدفوع — قيد التجهيز</span>'):'<span class="p">'+fmt(x.p)+' '+SAR+'</span>';
   return '<label>'+(x.paid?'<input type="checkbox" checked disabled>':'<input type="checkbox" data-k="'+x.k+'"'+(pick[x.k]?' checked':'')+'>')+'<span>'+esc(x.t)+'</span>'+r+'</label>'}).join('');
  var unpaid=o.items.filter(function(x){return !x.paid}),allLeft=Math.max(0,o.bundle-o.paidAmount);
  return '<div class="card" id="files"><h2>الدراسة الهندسية لمشروعك</h2><p class="lbl">الملفات التي بنينا عليها السعر. اختر ما تحتاجه، أو احصل عليها كلها بسعر أقل.</p><div class="menu">'+it+'</div>'
@@ -117,6 +144,7 @@ function buy(want,btn){btn.disabled=true;var m=document.getElementById('buy-m');
 load();
 })();
 </script>
+<dialog id="docd" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button type="button" id="dpr" class="btn line">تصدير PDF</button><button type="button" id="dx" class="btn line">إغلاق</button></div><div id="dp"></div></dialog>
 <script src="/assets/ticker.js" defer></script>
 </body>
 </html>
