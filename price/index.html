@@ -145,7 +145,7 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .rail em{display:inline-block;margin-top:var(--s-2);font-style:normal;font-size:var(--fs-sm);font-weight:600;color:var(--primary);background:var(--primary-soft);border-radius:var(--r-xs);padding:var(--s-1) var(--s-2)}
 @media (max-width:1040px){.rail{grid-template-columns:1fr;gap:var(--s-6)}.rail::before{top:0;bottom:0;inset-inline-start:27px;inset-inline-end:auto;width:2px;height:auto}.rail li{display:grid;grid-template-columns:56px 1fr;gap:var(--s-4);padding:0}.rail .dot{margin:0}}
 /* packages */
-.fpks .aj{display:none}.fpks.ajyal .aj{display:list-item}.fpks.ajyal .gn{display:none}
+.fpks .aj{display:none}.gn3{display:none}.ajyal-s .gn3{display:none}#s-spk:not(.ajyal-s) .gn3{display:inline}#s-spk:not(.ajyal-s) .aj3{display:none}.fpks.ajyal .aj{display:list-item}.fpks.ajyal .gn{display:none}
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
 .pkg{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:var(--s-4);background:var(--surface);position:relative}
 .pkg.hl{border-color:var(--navy)}.pkg.hl::before{content:"";position:absolute;inset:-1px;border-radius:var(--r-lg);background:linear-gradient(to left,var(--navy) 0 70%,var(--primary) 70% 100%) top/100% 4px no-repeat;pointer-events:none}
@@ -427,22 +427,22 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
     <div class="q" id="s-spk" hidden>
       <h2>باقات العظم</h2><p>رتّبناها حسب مشروعك وميزانيتك، ويبقى لك الاختيار.</p>
       <div class="rec-why"><p id="rec-why" aria-live="polite"></p><button class="btn ghost" type="button" data-go="p1" id="rec-p1" hidden>التنفيذ والإدارة بدون مواد</button></div>
-      <button class="cmpb" type="button" data-cmp="str">أي باقة تناسبني؟ قارن الباقات الثلاث</button>
+      <button class="cmpb" type="button" data-cmp="str">أي باقة تناسبني؟ قارن <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتين</span></button>
       <div class="fpks">
         <div class="fpk" data-pk="p1"><small>الباقة الأولى<span class="fitb"></span></small><h3>التنفيذ والإدارة</h3><p class="ad">تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع.</p>
           <ul class="ticks"><li>أنت تورّد المواد بنفسك</li><li>حصر كميات كل مرحلة قبل بدئها لتشتري بنفسك</li></ul>
           <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>حصر كميات كل مرحلة قبل بدئها، لتشتري المواد بنفسك</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: الحديد والخرسانة والطابوق (يوردها المالك)، وتجهيز الأرض، وإسناد جوانب الحفر، وماء الموقع وكهرباؤه والحراسة.</p></details>
           <button class="btn red" type="button" data-go="p1">اختر هذه الباقة</button></div>
         <div class="fpk" data-pk="p2"><small>الباقة الثانية<span class="fitb"></span></small><h3>التنفيذ والتوريد والإدارة</h3><p class="ad">يورّد المقاول المواد وينفّذ ويدير الموقع في عقد واحد.</p>
-          <ul class="ticks"><li>المقاول يورّد كل المواد</li><li class="aj">إسناد جوانب الحفر</li><li>ماء الموقع وكهرباؤه والحراسة</li></ul>
-          <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">إسناد جوانب الحفر</li><li>ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: تجهيز الأرض (الحفر والإحلال والدفان)<span class="gn">، وإسناد جوانب الحفر (يُسعّر عند الحاجة)</span>.</p></details>
+          <ul class="ticks"><li>المقاول يورّد كل المواد</li><li class="aj">إسناد جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li class="gn">الهيكل الخرساني كاملاً من القواعد</li><li class="gn">السور المؤقت ولوحة المشروع من أول يوم</li></ul>
+          <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">إسناد جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: تجهيز الأرض (الحفر والإحلال والدفان)<span class="gn">، وإسناد جوانب الحفر، وماء الموقع وكهرباؤه والحراسة</span>.</p></details>
           <button class="btn red" type="button" data-go="p2">اختر هذه الباقة</button></div>
         <div class="fpk" data-pk="p3"><small>الباقة الثالثة<span class="fitb"></span></small><h3>تجهيز الأرض والتنفيذ والتوريد والإدارة</h3><p class="ad">يجهّز المقاول الأرض، ثم يورّد المواد وينفّذ ويدير الموقع.</p>
           <ul class="ticks"><li>كل ما في الباقة الثانية</li><li>الحفر والإحلال والدفان</li><li>دفان الحوش</li></ul>
           <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>الحفر</li><li>الإحلال والدفان داخل المبنى وحول القواعد</li><li>دفان الحوش</li><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">إسناد جوانب الحفر</li><li>ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex gn">غير مشمول: إسناد جوانب الحفر (يُسعّر عند الحاجة).</p></details>
           <button class="btn red" type="button" data-go="p3">اختر هذه الباقة</button></div>
       </div>
-      <p class="fnote">وفي الباقات الثلاث: الهيكل الخرساني كاملاً، والطابوق، والسور الدائم والوارش، وسباكة وكهرباء العظم، وكاميرا للموقع، وضمان 10 سنوات.</p><p class="fnote">ولا يشمل السعر في كل الباقات: عزل الممبرين، والرسوم الحكومية، ورسوم شركتي الماء والكهرباء.</p>
+      <p class="fnote">وفي <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتين</span>: الهيكل الخرساني كاملاً، والطابوق، والسور الدائم والوارش، وسباكة وكهرباء العظم، وكاميرا للموقع، وضمان 10 سنوات.</p><p class="fnote">ولا يشمل السعر في كل الباقات: عزل الممبرين، والرسوم الحكومية، ورسوم شركتي الماء والكهرباء.</p>
       <button class="back" data-back>رجوع</button>
     </div>
 
@@ -576,8 +576,8 @@ var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e
 
 (function(){
 var API='https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/web-lead';
-var AJ=false,SHR='ماء الموقع وكهرباؤه والحراسة';
-function segSet(h){AJ=/[أاإآ]\s*جيال|ajyal/i.test(h||'');var t=AJ?'إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة':'ماء الموقع وكهرباؤه والحراسة';PK.p2.l[1]=t;PK.p3.l[2]=t;document.querySelector('.fpks').classList.toggle('ajyal',AJ)}
+var AJ=false,SHR='إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة';
+function segSet(h){AJ=/[أاإآ]\s*جيال|ajyal/i.test(h||'');PK.p2.l=AJ?['المقاول يورّد المواد وينفّذ',SHR,'يبدأ من القواعد']:['المقاول يورّد المواد وينفّذ','يبدأ من القواعد'];document.querySelector('.fpks').classList.toggle('ajyal',AJ);$('s-spk').classList.toggle('ajyal-s',AJ);document.querySelector('.fpk[data-pk=p3]').style.display=AJ?'':'none';WHY.p1=AJ?WHY1[0]:WHY1[1]}
 var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بنفسك','المقاول ينفّذ ويدير الموقع','حصر كميات كل مرحلة قبل بدئها'],need:['arch','str']},
  p2:{t:'التنفيذ والتوريد والإدارة',l:['المقاول يورّد المواد وينفّذ',SHR,'يبدأ من القواعد'],need:['arch','str','soil']},
  p3:{t:'تجهيز الأرض والتنفيذ والتوريد والإدارة',l:['الحفر والإحلال والدفان','المقاول يورّد المواد وينفّذ',SHR],need:['arch','str','soil']},
@@ -601,7 +601,7 @@ var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8},LD={l1:250,l2:350,l3:450,l4:600,l5:800};
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
 // rough per comparison m², incl. VAT, from our own package quotes (internal; never shown): package 2 ≈ 1,050; package 3 ≈ +6% (ground preparation and yard backfill)
 var RATE={p1:370,p2:1050,p3:1115},FITV=null,FITSEEN=0;
-var WHY={p1:'تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع، ويسلّمك حصر كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقتان الثانية والثالثة تشملان المواد.',p3:'ميزانيتك تكفي الباقة الأشمل: يجهّز المقاول الأرض ويورّد المواد، وتستلم الهيكل جاهزاً من الأرض إلى السطح.',p2:'ميزانيتك تكفي التوريد والتنفيذ: يورّد المقاول المواد ويتابعها، وترتاح من شرائها وتنسيقها.',none:'ميزانيتك أقل من تقديرنا لمشروع بهذا الحجم مع المواد. يمكنك اختيار التنفيذ والإدارة بدون مواد، أو الباقة الأقرب ويساعدك فريق العناية بالعملاء في الخيارات.'};
+var WHY1=['تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع، ويسلّمك حصر كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقتان الثانية والثالثة تشملان المواد.','تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع، ويسلّمك حصر كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقة الثانية تشمل المواد.'],WHY={p1:WHY1[0],p3:'ميزانيتك تكفي الباقة الأشمل: يجهّز المقاول الأرض ويورّد المواد، وتستلم الهيكل جاهزاً من الأرض إلى السطح.',p2:'ميزانيتك تكفي التوريد والتنفيذ: يورّد المقاول المواد ويتابعها، وترتاح من شرائها وتنسيقها.',none:'ميزانيتك أقل من تقديرنا لمشروع بهذا الحجم مع المواد. يمكنك اختيار التنفيذ والإدارة بدون مواد، أو الباقة الأقرب ويساعدك فريق العناية بالعملاء في الخيارات.'};
 var USE=null,USET={home:'بيت للسكن',commercial:'مشروع تجاري'},QAT=['القطيف','سيهات','صفوى','تاروت'];
 function supOf(){var o={};['steel','concrete','block','pipe'].forEach(function(k){var r=document.querySelector('[name=sp-'+k+']:checked');o[k]=r?r.value:''});return o}
 var PRICES={};fetch('https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/prices').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items)d.items.forEach(function(x){PRICES[x.k]=x});supDeltas()}).catch(function(){});
@@ -614,9 +614,9 @@ function supDeltas(){[].slice.call(document.querySelectorAll('.sgrp')).forEach(f
   else sd.innerHTML=nf(p.p)+' <span class="sar">⃁</span> / '+p.u})})}
 document.querySelectorAll('.sgrp input').forEach(function(i){i.addEventListener('change',supDeltas)});
 function fitCalc(){var mt=(document.querySelector('[name=mt]:checked')||{}).value,fl=(document.querySelector('[name=fl]:checked')||{}).value,ld=(document.querySelector('[name=ld]:checked')||{}).value,bi=+$('bud').value-1,b=BU[bi];
- var land=LD[ld],area=land*FL[fl]+4*Math.sqrt(land)+0.12*land+18,rec=null;
+ var land=LD[ld],area=land*FL[fl]+4*Math.sqrt(land)+0.12*land+18,rec=null;segSet($('w-phood').value);
  $('bud-v').textContent=b[1];$('bud').setAttribute('aria-valuetext',b[1]);
- ['p1','p2','p3'].forEach(function(k){var e=area*RATE[k],st=e<=b[2]?'ok':e<=b[2]*1.15?'near':'over';if(st==='ok'&&k!=='p1'&&mt==='with')rec=k;
+ (AJ?['p1','p2','p3']:['p1','p2']).forEach(function(k){var e=area*RATE[k],st=e<=b[2]?'ok':e<=b[2]*1.15?'near':'over';if(st==='ok'&&k!=='p1'&&mt==='with')rec=k;
   var c=document.querySelector('.fpk[data-pk='+k+']');c.dataset.st=st;var t=c.querySelector('.fitb');t.className='fitb '+st;t.textContent=st==='ok'?'ضمن ميزانيتك':st==='near'?'قريبة من ميزانيتك':'أعلى من ميزانيتك'});
  if(mt==='without')rec='p1';document.querySelectorAll('#s-spk .fpk').forEach(function(c){var r=c.dataset.pk===rec;c.classList.toggle('hl',r);if(r){var t=c.querySelector('.fitb');t.className='fitb rec';t.textContent='نقترحها لك'}});
  $('rec-why').textContent=WHY[rec||'none'];$('rec-p1').hidden=!!rec||mt==='without';var pc=(document.querySelector('[name=pcity]:checked')||{}).value;if(pc!==undefined)$('e-pcity').textContent='';$('sups').hidden=mt!=='with';var hd=document.querySelector('.haddad');var near=QAT.indexOf(pc)>=0;hd.hidden=!near;if(!near&&hd.querySelector('input').checked){document.querySelector('[name=sp-concrete][value=gulf]').checked=true}
@@ -692,18 +692,18 @@ window.cfgSync=function(){var bar=$('cfg'),l=$('cfg-l');if(!bar)return;var late=
  var msg=(pkg&&(CUR==='s-info'||CUR==='s-files')?'السلام عليكم، عندي سؤال عن طلبي من موقع طاء: '+PK[pkg].t+'.':'السلام عليكم، أحتاج مساعدة في اختيار باقتي من موقع طاء.')+(c.length?'\nاختياري حتى الآن: '+c.join('، '):'');
  var h=$('cfg-h');h.href='https://wa.me/966573763445?text='+encodeURIComponent(msg);h.setAttribute('aria-label','تحتاج مساعدة في الاختيار؟ كلّم فريق العناية بالعملاء على واتساب')};
 var CMP={str:{t:'قارن باقات العظم',s:'ما يختلف بين الباقات. والسعر يصلك بعد مراجعة مخططاتك.',cols:[['p1','<span class="lg">الباقة </span>الأولى','التنفيذ والإدارة'],['p2','<span class="lg">الباقة </span>الثانية','التنفيذ والتوريد والإدارة'],['p3','<span class="lg">الباقة </span>الثالثة','تجهيز الأرض والتنفيذ والتوريد والإدارة']],
-  rows:[['حصر كميات كل مرحلة قبل بدئها لتشتري المواد بنفسك','100'],['توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق','011'],['إسناد جوانب الحفر','011','aj'],['ماء الموقع وكهرباؤه والحراسة','011'],['الحفر والإحلال والدفان داخل المبنى وحول القواعد','001'],['دفان الحوش','001']],
+  rows:[['حصر كميات كل مرحلة قبل بدئها لتشتري المواد بنفسك','100'],['توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق','011'],['إسناد جوانب الحفر','011','aj'],['ماء الموقع وكهرباؤه والحراسة','011','aj'],['الحفر والإحلال والدفان داخل المبنى وحول القواعد','001'],['دفان الحوش','001']],
   common:'الهيكل الخرساني كاملاً، والطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية، والسور الدائم والوارش وسترة السطح، وسباكة وكهرباء العظم، والمسامير والشنبر والفواصل وسلك الربط، والسور المؤقت ولوحة المشروع، وكاميرا للموقع، واعتماد الاستشاري والتأمين قبل كل صبة، وضمان 10 سنوات حسب كود البناء السعودي.'},
  fin:{t:'قارن باقات التشطيب',s:'كل باقة تشمل ما في التي قبلها وتضيف عليها.',cols:[['f1','الأساسية'],['f2','المتقدمة'],['f3','المتميزة'],['f4','الفاخرة'],['f5','الشاملة']],
   rows:[['مواد البلاط الداخلي والدرج','01111'],['الأبواب الداخلية','01111'],['النوافذ','01111'],['ماء الموقع وكهرباؤه','01111'],['مواد البلاط الخارجي','00111'],['الأبواب الخارجية والبوابات','00111'],['المطابخ','00011'],['أنظمة التيار الخفيف','00011'],['التجهيزات الداخلية','00011'],['الأعمال الخارجية','00011'],['المصعد','00001'],['أعمال الديكور','00001'],['المسبح إن وُجد في المخططات','00001']],
   common:'الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد، وتركيب البلاط مع مواد التسوية. التكييف غير مشمول ويُضاف عند الطلب.'}};
 var CMPBACK=null;
-function openCmp(k,from){var d=CMP[k],rec=k==='str'&&FITV?FITV.rec:null,tb=$('cmpd-tb');CMPBACK=from;$('cmpd-t').textContent=d.t;$('cmpd-s').textContent=d.s;
+function openCmp(k,from){var d=CMP[k];if(k==='str'&&!AJ)d={t:d.t,s:d.s,cols:d.cols.slice(0,2),rows:d.rows.filter(function(r){return r[2]!=='aj'&&/1/.test(r[1].slice(0,2))}).map(function(r){return [r[0],r[1].slice(0,2)]}),common:d.common};var rec=k==='str'&&FITV?FITV.rec:null,tb=$('cmpd-tb');CMPBACK=from;$('cmpd-t').textContent=d.t;$('cmpd-s').textContent=d.s;
  var hc=function(i){return d.cols[i][0]===rec?' class="hl"':''};
  var h='<thead><tr><th scope="col"><span class="sr">البند</span></th>'+d.cols.map(function(c,i){return '<th scope="col"'+hc(i)+'>'+c[1]+(c[0]===rec?'<small>نقترحها لك</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
  h+=d.rows.filter(function(r){return r[2]!=='aj'||AJ}).map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r[1].split('').map(function(v,i){return '<td'+hc(i)+'>'+(v==='1'?'<span class="y" aria-label="مشمول">✓</span>':'<span class="n" aria-label="غير مشمول">—</span>')+'</td>'}).join('')+'</tr>'}).join('');
  h+='</tbody><tfoot><tr><td></td>'+d.cols.map(function(c,i){return '<td'+hc(i)+'><button type="button" data-cp="'+c[0]+'" aria-label="اختر '+(c[2]||'الباقة '+c[1])+'">اختر</button></td>'}).join('')+'</tr></tfoot>';
- tb.innerHTML=h;$('cmpd-c').innerHTML='<b>'+(k==='str'?'وفي الباقات الثلاث: ':'وفي الباقات الخمس: ')+'</b>'+d.common;
+ tb.innerHTML=h;$('cmpd-c').innerHTML='<b>'+(k==='str'?(AJ?'وفي الباقات الثلاث: ':'وفي الباقتين: '):'وفي الباقات الخمس: ')+'</b>'+d.common;
  [].slice.call(tb.querySelectorAll('[data-cp]')).forEach(function(bt){bt.addEventListener('click',function(){CMPBACK=null;$('cmpd').close();pick(bt.dataset.cp)})});
  var dl=$('cmpd');if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
 document.querySelectorAll('[data-cmp]').forEach(function(b){b.addEventListener('click',function(){openCmp(b.dataset.cmp,b)})});
