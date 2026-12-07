@@ -583,7 +583,7 @@ SHEET = """<figure class="sheet rv" aria-label="نموذج توضيحي للتق
         <figcaption>مثال يوضّح شكل التقرير، وليس من مشروع حقيقي.</figcaption>
       </figure>"""
 # Project count from the bot's project register (owner approved, 3 Dec 2026). Update the figures and the date together.
-ASSURE = '<p class="assure">السعر خلال 24 ساعة · الطلب مجاني وبلا التزام · يراجعه مهندس قبل أن يصلك</p>'
+ASSURE = '<p class="assure">السعر خلال يوم عمل · الطلب مجاني وبلا التزام · يراجعه مهندس قبل أن يصلك</p>'
 WORK = "37 مشروعاً منذ 2024، منها 18 أعمال عظم و19 تشطيبات (حتى ديسمبر 2026)."
 PHONE = """<figure class="phone rv" aria-label="مثال توضيحي لطلب فحص في واتساب">
       <div class="dev"><div class="scr">
@@ -946,7 +946,7 @@ contact = f"""
 """
 
 price = f"""
-<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال 24 ساعة</li><li id="tw">ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="index.html">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال يوم عمل</li><li id="tw">ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
 <section style="padding-top:var(--s-14)">
   <div class="wrap tool">
     <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
@@ -1089,7 +1089,7 @@ price = f"""
         <div class="hp" aria-hidden="true"><label>اتركه فارغاً<input name="hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="info-err" role="alert"></p>
         <button class="btn red" type="submit" style="justify-content:center">التالي: رفع المخططات</button>
-        <ol class="next"><li>ترفع مخططاتك</li><li>يراجعها المهندس ويسعّر مشروعك</li><li>يصلك السعر خلال 24 ساعة</li></ol>
+        <ol class="next"><li>ترفع مخططاتك</li><li>يراجعها المهندس ويسعّر مشروعك</li><li>يصلك السعر خلال يوم عمل</li></ol>
         <p class="fine">نستخدم بياناتك للتواصل بخصوص طلبك فقط. <a href="../index.html#privacy">الخصوصية</a></p>
       </form>
       <button class="back" data-back>رجوع</button>
@@ -1108,7 +1108,7 @@ price = f"""
     <div class="q done" id="s-done" hidden>
       <p class="big">وصل طلبك، شكراً لك.</p>
       <p>رقم طلبك</p><span class="no" id="done-no"></span>
-      <ol class="nextd"><li><b>يراجع المهندس مخططاتك</b><span>يبدأ اليوم في أيام العمل</span></li><li><b>يتواصل معك فريق العناية بالعملاء بالسعر</b><span id="done-when">خلال 24 ساعة</span></li><li><b>تجد السعر في صفحة طلبك</b><span>مع خطوات طلبك أولاً بأول</span></li></ol>
+      <ol class="nextd"><li><b>يراجع المهندس مخططاتك</b><span>يبدأ اليوم في أيام العمل</span></li><li><b>يتواصل معك فريق العناية بالعملاء بالسعر</b><span id="done-when">خلال يوم عمل</span></li><li><b>تجد السعر في صفحة طلبك</b><span>مع خطوات طلبك أولاً بأول</span></li></ol>
       <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto var(--s-6)"></p>
       <a class="btn red" id="done-track" href="#" hidden style="margin:0 var(--s-2) var(--s-2)">تابع طلبك</a><a class="btn ghost" href="index.html">العودة للرئيسية</a>
     </div>
@@ -1217,7 +1217,7 @@ function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i'
   rd.onerror=function(){f.busy=false;st.textContent='تعذّر قراءة الملف';st.className='st bad';need();res()};rd.readAsDataURL(f.file)})}
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
  queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-when').textContent=(j.promise||'خلال 24 ساعة')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+  $('done-no').textContent=j.no;$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 
 var WORK=null,CUR='s-use',CFGX=false,BUDT={b1:'أقل من 300 ألف',b2:'300 إلى 450 ألف',b3:'450 إلى 600 ألف',b4:'600 إلى 800 ألف',b5:'800 ألف إلى مليون',b6:'مليون إلى 1.3 مليون',b7:'أكثر من 1.3 مليون'};
 function supName(k){var r=document.querySelector('[name=sp-'+k+']:checked');return r?r.parentNode.querySelector('.sn').textContent:''}

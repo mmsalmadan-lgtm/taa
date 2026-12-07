@@ -71,7 +71,7 @@ function call(b){return fetch(API,{method:'POST',headers:{'content-type':'applic
 function msg(t){app.innerHTML='<p class="msg">'+esc(t)+'</p>'}
 if(!tok){msg('الرابط ناقص — افتح الرابط كما وصلك');return}
 function load(){call({op:'view'}).then(function(j){if(j._s!==200){msg(j.error||'تعذّر فتح الطلب');return}D=j;draw()}).catch(function(){msg('تعذّر الاتصال — حاول مرة أخرى')})}
-function left(){if(!D.due)return'';var h=Math.round((new Date(D.due)-new Date())/36e5);return h>=11?'يصلك السعر خلال '+h+' ساعة تقريباً':h>=3?'يصلك السعر خلال '+h+' ساعات تقريباً':h===2?'يصلك السعر خلال ساعتين تقريباً':h>0?'يصلك السعر خلال ساعة تقريباً':'نعتذر عن التأخير، نعمل على إنهائه الآن'}
+function left(){if(!D.due)return'';var h=Math.round((new Date(D.due)-new Date())/36e5);if(h>24){var dd=new Date(new Date(D.due).getTime()+3*36e5),wd=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][dd.getUTCDay()];return 'يصلك السعر يوم '+wd+' إن شاء الله'}return h>=11?'يصلك السعر خلال '+h+' ساعة تقريباً':h>=3?'يصلك السعر خلال '+h+' ساعات تقريباً':h===2?'يصلك السعر خلال ساعتين تقريباً':h>0?'يصلك السعر خلال ساعة تقريباً':'نعتذر عن التأخير، نعمل على إنهائه الآن'}
 function steps(){var done=D.steps.filter(function(s){return s.st==='done'}).length;
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>طلبك</h2><small style="color:var(--muted)">'+esc(D.price?'':left())+'</small></div>'
  +'<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+done+'"><i style="width:'+Math.max(8,done*20)+'%"></i></div>'
