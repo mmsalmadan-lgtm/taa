@@ -145,6 +145,8 @@ h2.big{font-size:var(--fs-display);line-height:1.25;font-weight:700;margin:0;let
 .rail em{display:inline-block;margin-top:var(--s-2);font-style:normal;font-size:var(--fs-sm);font-weight:600;color:var(--primary);background:var(--primary-soft);border-radius:var(--r-xs);padding:var(--s-1) var(--s-2)}
 @media (max-width:1040px){.rail{grid-template-columns:1fr;gap:var(--s-6)}.rail::before{top:0;bottom:0;inset-inline-start:27px;inset-inline-end:auto;width:2px;height:auto}.rail li{display:grid;grid-template-columns:56px 1fr;gap:var(--s-4);padding:0}.rail .dot{margin:0}}
 /* packages */
+.field select#w-phsel{width:100%;min-height:52px;padding:0 var(--s-4);border:1px solid var(--line-2,#c9ced6);border-radius:var(--r-sm);background:var(--surface,#fff);font:inherit;color:inherit}
+#w-phood:not([hidden]){margin-top:var(--s-2)}
 .xtra{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-6);margin:var(--s-8) 0 0;display:grid;gap:var(--s-2)}
 .xtra legend{font-weight:700;padding:0 var(--s-2)}.xtra legend span{font-weight:400;color:var(--muted);font-size:var(--fs-sm);margin-inline-start:var(--s-2)}
 .xtra p{margin:0 0 var(--s-2);color:var(--muted);font-size:var(--fs-sm);line-height:1.7}
@@ -403,7 +405,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
       <div class="fit">
         <fieldset class="chipq"><legend>موقع المشروع</legend><label><input type="radio" name="pcity" value="الخبر"><span>الخبر</span></label><label><input type="radio" name="pcity" value="الدمام"><span>الدمام</span></label><label><input type="radio" name="pcity" value="الظهران"><span>الظهران</span></label><label><input type="radio" name="pcity" value="القطيف"><span>القطيف</span></label><label><input type="radio" name="pcity" value="سيهات"><span>سيهات</span></label><label><input type="radio" name="pcity" value="صفوى"><span>صفوى</span></label><label><input type="radio" name="pcity" value="تاروت"><span>تاروت</span></label><label><input type="radio" name="pcity" value=""><span>مدينة أخرى</span></label></fieldset>
         <p class="ferr" id="e-pcity"></p>
-        <div class="field"><label for="w-phood">الحي</label><input id="w-phood" name="phood" autocomplete="address-level3" placeholder="مثال: الشراع" aria-describedby="e-phood"><p class="ferr" id="e-phood"></p></div>
+        <div class="field"><label for="w-phsel" id="l-phood">الحي</label><select id="w-phsel" aria-describedby="e-phood"><option value="">اختر المدينة أولاً</option></select><input id="w-phood" name="phood" autocomplete="address-level3" placeholder="اكتب اسم الحي" aria-label="اسم الحي" aria-describedby="e-phood" hidden><p class="ferr" id="e-phood"></p></div>
         <fieldset class="chipq"><legend>مواد البناء</legend>
           <label><input type="radio" name="mt" value="with" checked><span>شامل المواد</span></label><label><input type="radio" name="mt" value="without"><span>غير شامل المواد</span></label>
         </fieldset>
@@ -584,6 +586,20 @@ var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e
 
 (function(){
 var API='https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/web-lead';
+var HOODS={'الخبر':['الأمواج','الأندلس','البندرية','التحلية','الثقبة','الجسر','الجوهرة','الحزام الأخضر','الحزام الذهبي','الحمراء','الخبر الجنوبية','الخبر الشمالية','الخزامى','الراكة الجنوبية','الراكة الشمالية','الروابي','الشاطئ','الشراع','الصدفة','العزيزية','العقربية','العليا','الكورنيش','اللؤلؤ','الهدا','اليرموك','قرطبة','مدينة العمال'],
+'الدمام':['أحد','الإسكان','الأمانة','الأنوار','البادية','الجامعيين','الجلوية','الجوهرة','الحمراء','الخليج','الروضة','الريان','الزهور','الشاطئ الشرقي','الشاطئ الغربي','الشعلة','الصفا','الضباب','العدامة','العزيزية','الفاخرية','الفردوس','الفيحاء','الفيصلية','القزاز','المزروعية','المنار','الندى','النزهة','النخيل','النور','الواحة','بدر','طيبة','غرناطة','ضاحية الملك فهد'],
+'الظهران':['أجيال','الدوحة الجنوبية','الدوحة الشمالية','القصور','هجر'],
+'القطيف':['أم الحمام','الأوجام','البحاري','التركية','التوبي','الجارودية','الجش','الحسين','الخويلدية','الدخل المحدود','الشريعة','العوامية','القديح','المجيدية','المزروع','المشاري','الملاحة','المنيرة','الناصرة','حلة محيش','قرطبة'],
+'سيهات':['الجمعية','الخصاب','الخليج العربي','الديرة','الدولاب','السلام','الفردوس','الكويت','المحدود','المنتزه','المهندسين','النقا','النمر الجنوبي','النمر الشمالي','مدينة العمال'],
+'صفوى':['البدور','الرحاب','حزم صفوى'],
+'تاروت':['الديرة','الربيعية','الزور','دارين','سنابس','نيو بيتش']};
+function hoodSync(){var pc=document.querySelector('[name=pcity]:checked'),sl=$('w-phsel'),tx=$('w-phood'),v=pc?pc.value:null,l=v?HOODS[v]:null,cur=sl.value;
+ if(!pc){sl.hidden=false;tx.hidden=true;sl.innerHTML='<option value="">اختر المدينة أولاً</option>';$('l-phood').textContent='الحي';$('l-phood').htmlFor='w-phsel';return}
+ if(!l){sl.hidden=true;tx.hidden=false;tx.placeholder='المدينة والحي، مثال: الجبيل، الفناتير';$('l-phood').textContent='المدينة والحي';$('l-phood').htmlFor='w-phood';return}
+ if(sl.dataset.city!==v){sl.dataset.city=v;sl.innerHTML='<option value="">اختر الحي</option>'+l.map(function(h){return '<option>'+h+'</option>'}).join('')+'<option value="_o">حي آخر</option>';tx.value='';cur=''}
+ sl.hidden=false;$('l-phood').textContent='الحي';$('l-phood').htmlFor='w-phsel';var o=sl.value==='_o';tx.hidden=!o;tx.placeholder='اكتب اسم الحي';if(!o)tx.value=sl.value}
+document.querySelectorAll('[name=pcity]').forEach(function(r){r.addEventListener('change',hoodSync)});
+document.getElementById('w-phsel').addEventListener('change',function(){hoodSync();fitCalc();if(this.value==='_o')$('w-phood').focus()});
 var XT={dig:'الحفر والإحلال والدفان',shore:'إسناد جوانب الحفر',util:'ماء الموقع وكهرباؤه',guard:'حراسة الموقع'};function EXS(){return AJ?[]:[].slice.call(document.querySelectorAll('#xtra input:checked')).map(function(i){return i.value})}
 var AJ=false,SHR='إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة';
 function segSet(h){AJ=/[أاإآ]\s*جيال|ajyal/i.test(h||'');PK.p2.l=AJ?['المقاول يورّد المواد وينفّذ',SHR,'يبدأ من القواعد']:['المقاول يورّد المواد وينفّذ','يبدأ من القواعد'];document.querySelector('.fpks').classList.toggle('ajyal',AJ);$('s-spk').classList.toggle('ajyal-s',AJ);document.querySelector('.fpk[data-pk=p3]').style.display=AJ?'':'none';WHY.p1=AJ?WHY1[0]:WHY1[1]}
@@ -605,7 +621,7 @@ function show(id,push){var tw=document.getElementById('tw');if(tw)tw.hidden=WORK
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);if(/^p[12]$/.test(p)){var xs=EXS();if(xs.length)c.push('إضافة: '+xs.map(function(k){return XT[k]}).join('، '))}var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value);var ph0=$('w-phood').value.trim();if(ph0&&!$('w-loc').value.trim())$('w-loc').value=ph0}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;show('s-have')})});
-document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){WORK='str';FITSEEN=1;show('s-strpk')}else if(g==='spk'){var pc=document.querySelector('[name=pcity]:checked'),hd=$('w-phood').value.trim();$('e-pcity').textContent=pc?'':'اختر موقع المشروع';$('e-phood').textContent=hd?'':'اكتب اسم الحي';if(!pc){document.querySelector('[name=pcity]').focus();return}if(!hd){$('w-phood').focus();return}segSet(hd);show('s-spk')}else if(g==='finq'){WORK='fin';FITSEEN=0;show('s-fin')}else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;if(g==='land'){WORK='str';FITSEEN=1;show('s-strpk')}else if(g==='spk'){var pc=document.querySelector('[name=pcity]:checked'),hd=$('w-phood').value.trim();$('e-pcity').textContent=pc?'':'اختر موقع المشروع';$('e-phood').textContent=hd?'':($('w-phood').hidden?'اختر الحي':'اكتب اسم الحي');if(!pc){document.querySelector('[name=pcity]').focus();return}if(!hd){($('w-phood').hidden?$('w-phsel'):$('w-phood')).focus();return}segSet(hd);show('s-spk')}else if(g==='finq'){WORK='fin';FITSEEN=0;show('s-fin')}else if(g==='finpk')show('s-finpk');else if(g==='items')show('s-items');else pick(g)})});
 var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8},LD={l1:250,l2:350,l3:450,l4:600,l5:800};
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
 // rough per comparison m², incl. VAT, from our own package quotes (internal; never shown): package 2 ≈ 1,050; package 3 ≈ +6% (ground preparation and yard backfill)
