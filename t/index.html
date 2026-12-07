@@ -28,6 +28,10 @@ header span{font-size:var(--fs-sm);color:var(--muted)}
 .step{display:flex;gap:var(--s-4);padding:var(--s-2) 0}.step b{display:block;font-weight:600}.step small{color:var(--muted);font-size:var(--fs-sm)}
 .dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs-body);color:var(--on-dark);background:var(--navy)}
 .dot.now{background:var(--primary)}.dot.next{background:var(--surface);border:2px solid var(--on-dark-2);color:var(--muted)}.step.next{color:var(--muted)}
+.chips+.lbl{margin-top:var(--s-6)}
+.chips.no li{color:var(--muted);text-decoration:none;border-style:dashed}
+.visit .addr{margin:var(--s-2) 0 var(--s-4);line-height:1.7}
+@media print{body>*{display:none!important}body::after{content:"هذه الصفحة للعرض على الشاشة فقط. لتفاصيل التسعير اطلب الدراسة الهندسية من صفحة طلبك.";display:block;padding:40px;font:16px sans-serif}}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}.chips li{border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-size:var(--fs-body)}
 .lbl{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--s-1)}
 .big{font-size:var(--fs-display);font-weight:700;line-height:1.25;margin:0}
@@ -82,8 +86,12 @@ function price(){var p=D.price;
  +(p.validUntil?(p.expired?'<p class="vd x">انتهت صلاحية هذا السعر. تواصل مع '+esc(D.sales.name)+' لتحديثه.</p>':'<p class="vd">السعر صالح حتى '+new Date(p.validUntil).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+'</p>'):'')
  +'<div class="two">'+(p.months?'<div><small class="lbl">المدة</small><b>'+p.months+(p.months>10?' شهراً':' شهور')+'</b></div>':'')+'<div><small class="lbl">الضمان</small><b>'+esc(p.warranty)+'</b></div></div>'
  +(p.chips.length?'<p class="lbl">يشمل السعر</p><ul class="chips">'+p.chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
+ +(p.excl&&p.excl.length?'<p class="lbl">لا يشمل السعر</p><ul class="chips no">'+p.excl.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
  +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
- +'<p class="note">يرسل لك '+esc(D.sales.name)+' عرض السعر الكامل ويشرحه لك.</p><p class="err" id="want-m" role="status"></p></div>'}
+ +'<p class="err" id="want-m" role="status"></p></div>'+visit()}
+function visit(){var o=D.office||{},ph=(o.phone||'0573763445').replace(/^0/,'966'),m=encodeURIComponent('السلام عليكم، أرغب بموعد في المكتب لمناقشة عرض طلبي '+D.no);
+ return '<div class="card visit"><h2>ناقش عرضك معنا</h2><p class="lbl">نتشرف بزيارتك في مكتبنا: نشرح لك السعر ونجاوب على أسئلتك.</p>'+(o.address?'<p class="addr">📍 '+esc(o.address)+'</p>':'')
+ +'<a class="btn line" href="https://wa.me/'+ph+'?text='+m+'" target="_blank" rel="noopener">احجز موعداً على واتساب</a></div>'}
 function files(){var o=D.offer;if(!o)return'';
  var it=o.items.map(function(x){var r=x.paid?(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح الملف</a>':'<span class="ok">مدفوع — قيد التجهيز</span>'):'<span class="p">'+fmt(x.p)+' '+SAR+'</span>';
   return '<label>'+(x.paid?'<input type="checkbox" checked disabled>':'<input type="checkbox" data-k="'+x.k+'"'+(pick[x.k]?' checked':'')+'>')+'<span>'+esc(x.t)+'</span>'+r+'</label>'}).join('');
