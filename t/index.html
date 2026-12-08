@@ -93,6 +93,14 @@ h2{font-size:var(--fs-title);margin:0 0 var(--s-2);line-height:1.4}
 .tl-b{font:inherit;color:inherit;background:none;text-align:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;cursor:pointer;min-height:44px}
 .tl-b small{color:var(--muted)}.tl-b span{font-size:14px;font-weight:600}.tl-b.on{border:2px solid var(--navy)}.tl-b:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .tl-t{margin:12px 0 0;font-size:16px}
+.ct-sum{display:grid;gap:var(--s-2);margin:var(--s-4) 0}.ct-sum div{display:flex;justify-content:space-between;gap:var(--s-4);border-bottom:1px solid var(--line);padding-bottom:var(--s-2)}.ct-sum dt{color:var(--muted)}.ct-sum dd{margin:0;font-weight:600;text-align:end}
+.ct-cl details{border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:var(--s-2);background:var(--surface)}.ct-cl summary{padding:var(--s-4);cursor:pointer;font-weight:600;min-height:44px}.ct-cl summary small{color:var(--primary);font-weight:500}
+.ct-tx{white-space:pre-line;padding:0 var(--s-4) var(--s-4);line-height:1.9}.ct-ch{margin:0 var(--s-4) var(--s-4);background:var(--bg);border-radius:var(--r-sm);padding:var(--s-2) var(--s-4);font-size:var(--fs-body)}.ct-ch small{font-size:var(--fs-sm)}
+.ct-cl .ct-ask,.ct-cl .two,.ct-cl .ct-f,.ct-cl .err{margin:0 var(--s-4) var(--s-4);width:auto}.ct-cl .ct-ask{padding:var(--s-2)}
+.ct-f{display:block;margin:var(--s-4) 0 0;font-weight:600}.ct-f input,.ct-f textarea{display:block;width:100%;margin-top:var(--s-1);font:400 17px var(--f);padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);min-height:48px}
+.ct-pad{display:block;width:100%;height:160px;border:1.5px dashed var(--navy);border-radius:var(--r-sm);background:#fff;touch-action:none}
+.ct-ok{display:flex;gap:var(--s-2);align-items:flex-start;margin:var(--s-4) 0;cursor:pointer}.ct-ok input{width:20px;height:20px;margin-top:5px;accent-color:var(--primary);flex-shrink:0}
+.ct-sign .btn{margin-top:var(--s-4)}.ct-sg{margin:var(--s-2) 0 0;color:var(--success);font-weight:600}
 </style>
 </head>
 <body>
@@ -186,9 +194,72 @@ function files(){var o=D.offer;if(!o)return'';
  +'<div style="display:grid;gap:8px"><button class="btn red" id="buy-all">احصل على الملف الكامل</button><button class="btn line" id="buy-pick" disabled>ادفع قيمة الملفات التي اخترتها</button></div>':'<p class="lbl">دفعت رسوم جميع الملفات ✓</p>')
  +'<p class="note">تُخصم رسوم الملفات كاملة من قيمة العقد عند توقيعه معنا.</p><p class="err" id="buy-m" role="status"></p>'
  +(o.pending?'<p class="note">طلبت ملفات بقيمة '+fmt(o.pending.amount)+' '+SAR+'، وتتواصل معك '+esc(D.sales.name)+' لإتمام الدفع.</p>':'')+'</div>'}
+// the contract: read every clause, ask a change on one, then sign with name + national ID + a WhatsApp code + a drawn signature
+var CT={ask:null,sent:false};window.addEventListener('resize',function(){if(CT.fit)CT.fit()});
+function ttlT(t){t=t||10;return t>=60?'ساعة':t+(t<=10?' دقائق':' دقيقة')}
+function dg(v){return String(v||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/\D/g,'')}
+function dt(s){try{return new Date(s).toLocaleString('ar-SA-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'})}catch(e){return s}}
+function contract(){var c=D.contract;if(!c)return'';var open=c.status==='sent';
+ var h='<div class="card ct" id="ct"><p class="lbl">'+esc(c.title)+' · '+esc(c.no)+(c.rev>1?' · النسخة '+c.rev:'')+'</p><h2>'+(c.status==='signed'?'عقدك موقّع من الطرفين':c.status==='partially_signed'?'وقّعت العقد، وبانتظار توقيع المؤسسة':'عقدك جاهز للمراجعة والتوقيع')+'</h2>'
+  +'<dl class="ct-sum">'+c.summary.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]).replace(/ر\.س/,SAR)+'</dd></div>'}).join('')+'</dl>';
+ if(c.status==='signed')h+=(c.hasPdf?'<label class="ct-f">رقم هوية المالك (يحمي بياناتك في الملف)<input id="ct-pnid" inputmode="numeric" maxlength="10" autocomplete="off"></label>':'')+'<button class="btn red" id="ct-pdf"'+(c.hasPdf?'':' disabled')+'>تحميل العقد الموقّع (PDF)</button><p class="err" id="ct-pdf-m" role="status"></p>';
+ if(c.customer)h+='<p class="ct-sg">✓ وقّعه '+esc(c.customer.name)+' — <bdi>'+esc(dt(c.customer.at))+'</bdi></p>';
+ if(c.company)h+='<p class="ct-sg">✓ وقّعه عن المؤسسة '+esc(c.company.name)+' — <bdi>'+esc(dt(c.company.at))+'</bdi></p>';
+ h+='<p class="lbl" style="margin-top:var(--s-6)">بنود العقد ('+c.clauses.length+')</p>'+(open?'<p class="note" style="text-align:start;margin:0 0 var(--s-2)">اقرأ كل بند. إن أردت تعديلاً على بند اطلبه من داخل البند، ويرد عليك فريق المبيعات هنا.</p>':'')
+  +'<div class="ct-cl">'+c.clauses.map(function(x,i){var ch=c.changes.filter(function(y){return y.clause===x.id});
+   return '<details'+(CT.ask===x.id?' open':'')+'><summary>'+(i+1)+'. '+esc(x.title)+(ch.length?' <small>· طلبت تعديلاً</small>':'')+'</summary><div class="ct-tx">'+esc(x.text)+'</div>'
+    +ch.map(function(y){return '<div class="ct-ch"><b>طلبك:</b> '+esc(y.note)+(y.answer?'<br><b>رد طاء:</b> '+esc(y.answer.text):'<br><small>قيد المراجعة</small>')+'</div>'}).join('')
+    +(open?(CT.ask===x.id?'<label class="ct-f">ما التعديل الذي تطلبه؟<textarea id="ct-note" rows="3" maxlength="800"></textarea></label><div class="two"><button class="btn red" data-send="'+esc(x.id)+'">إرسال الطلب</button><button class="btn line" data-cancel="1">إلغاء</button></div><p class="err" id="ct-ch-m" role="status"></p>'
+      :'<button class="btn line ct-ask" data-ask="'+esc(x.id)+'">طلب تعديل على هذا البند</button>'):'')+'</details>'}).join('')+'</div>';
+ if(c.pay&&c.pay.length)h+='<p class="lbl" style="margin-top:var(--s-6)">جدول الدفعات</p><ol class="pays">'+c.pay.map(function(p){return '<li><div><b>'+esc(p.name||p[0])+'</b></div><span>'+esc(p.pct!=null?p.pct+'٪':'')+(p.amount!=null?' · '+fmt(p.amount)+' '+SAR:'')+'</span></li>'}).join('')+'</ol>';
+ if(open)h+='<div class="ct-sign"><h2 style="margin-top:var(--s-6)">التوقيع على العقد</h2>'
+  +'<label class="ct-f">الاسم الكامل كما في الهوية<input id="ct-name" autocomplete="name"></label>'
+  +'<label class="ct-f">رقم الهوية الوطنية أو الإقامة<input id="ct-nid" inputmode="numeric" maxlength="10" autocomplete="off"></label>'
+  +'<p class="ct-f" style="margin-bottom:var(--s-1)">وقّع بإصبعك داخل المربع</p><canvas id="ct-pad" class="ct-pad" role="img" aria-label="مربع التوقيع"></canvas><button class="btn line" id="ct-clear" style="margin-top:var(--s-2)">مسح التوقيع</button>'
+  +'<label class="ct-ok"><input type="checkbox" id="ct-cons"><span>قرأت العقد كاملاً وأوافق على جميع بنوده، وأقرّ بأن توقيعي الإلكتروني هذا مُلزم لي كتوقيعي بخط يدي.</span></label>'
+  +'<button class="btn navy" id="ct-otp">أرسل رمز التحقق إلى واتساب <bdi dir="ltr">'+esc(c.phone||'')+'</bdi></button><p class="note" id="ct-otp-m" role="status"></p>'
+  +'<label class="ct-f"'+(CT.sent?'':' hidden')+' id="ct-code-l">رمز التحقق (6 أرقام)<input id="ct-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>'
+  +'<button class="btn red" id="ct-sign"'+(CT.sent?'':' hidden')+'>وقّع العقد</button><p class="err" id="ct-sign-m" role="status"></p></div>';
+ return h+'</div>'}
+function ctKeep(){var pad=document.getElementById('ct-pad');if(!pad)return;var ik=CT.ink?CT.ink():0;
+ CT.form={name:document.getElementById('ct-name').value,nid:document.getElementById('ct-nid').value,cons:document.getElementById('ct-cons').checked,ink:ik,sig:ik?pad.toDataURL('image/png'):null,w:pad.clientWidth,h:pad.clientHeight}}
+// the text changed after the page was opened (staff republished it): show the new text, keep what was typed, ask for the consent again
+function ctChanged(j,m){ctKeep();if(CT.form)CT.form.cons=false;D.contract=j.contract;CT.sent=false;draw();var e=document.getElementById(m);if(e)e.textContent=j.error;var k=document.getElementById('ct');if(k)k.scrollIntoView()}
+// the answer was lost or the contract moved on meanwhile (signed in another tab): read its state again
+function ctRefresh(){call({op:'view'}).then(function(j){if(j._s===200&&j.contract&&(!D.contract||j.contract.status!==D.contract.status)){D=j;draw()}}).catch(function(){})}
+function ctBind(){var c=D.contract;if(!c)return;
+ var pd=document.getElementById('ct-pdf');if(pd)pd.onclick=function(){var pn=document.getElementById('ct-pnid'),nv=pn?dg(pn.value):'';if(nv.length!==10){document.getElementById('ct-pdf-m').textContent='اكتب رقم هوية المالك (10 أرقام)';if(pn)pn.focus();return}
+  document.getElementById('ct-pdf-m').textContent='';var w=window.open('','_blank');pd.disabled=true;call({op:'ct_pdf',nid:nv}).then(function(j){pd.disabled=false;if(j.url){if(w)w.location=j.url;else location.href=j.url}else{if(w)w.close();document.getElementById('ct-pdf-m').textContent=j.error||'تعذّر فتح الملف'}}).catch(function(){pd.disabled=false;if(w)w.close();document.getElementById('ct-pdf-m').textContent='تعذّر الاتصال — حاول مرة أخرى'})};
+ app.querySelectorAll('[data-ask]').forEach(function(b){b.onclick=function(){CT.ask=b.dataset.ask;ctKeep();draw();var t=document.getElementById('ct-note');if(t)t.focus()}});
+ app.querySelectorAll('[data-cancel]').forEach(function(b){b.onclick=function(){CT.ask=null;ctKeep();draw()}});
+ app.querySelectorAll('[data-send]').forEach(function(b){b.onclick=function(){var n=document.getElementById('ct-note').value.trim(),m=document.getElementById('ct-ch-m');if(n.length<5){m.textContent='اكتب التعديل الذي تطلبه';return}
+  b.disabled=true;call({op:'ct_change',clause:b.dataset.send,note:n}).then(function(j){if(j._s===200){D.contract=j.contract;CT.ask=null;ctKeep();draw()}else{b.disabled=false;m.textContent=j.error||'تعذّر الإرسال'}}).catch(function(){b.disabled=false;m.textContent='تعذّر الاتصال — حاول مرة أخرى'})}});
+ var pad=document.getElementById('ct-pad');if(!pad)return;
+ var r,W,H,g,ink=0;function paint(src,w,h){var im=new Image();im.onload=function(){g.drawImage(im,0,0,w,h)};im.src=src}
+ function fit(keep){var src=keep&&ink?pad.toDataURL('image/png'):null,ow=W,oh=H;r=window.devicePixelRatio||1;W=pad.clientWidth;H=pad.clientHeight;pad.width=W*r;pad.height=H*r;
+  g=pad.getContext('2d');g.scale(r,r);g.lineWidth=2.4;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1d2533';if(src)paint(src,ow,oh)}
+ // a turned phone or a resized window rebuilds the bitmap at the new size; the drawing keeps its size and place (never stretched)
+ fit(false);CT.fit=function(){if(pad.isConnected&&pad.clientWidth&&pad.clientWidth!==W)fit(true)};
+ var down=false,last=null;function pt(e){var b=pad.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+ pad.onpointerdown=function(e){down=true;last=pt(e);pad.setPointerCapture(e.pointerId);e.preventDefault()};
+ pad.onpointermove=function(e){if(!down)return;var p=pt(e);g.beginPath();g.moveTo(last.x,last.y);g.lineTo(p.x,p.y);g.stroke();ink+=Math.abs(p.x-last.x)+Math.abs(p.y-last.y);last=p;e.preventDefault()};
+ pad.onpointerup=pad.onpointercancel=function(){down=false};
+ document.getElementById('ct-clear').onclick=function(){g.clearRect(0,0,W,H);ink=0;CT.form=null};
+ // what the customer typed and drew survives a redraw (opening a change request rebuilds the card)
+ CT.ink=function(){return ink};var F=CT.form;if(F){document.getElementById('ct-name').value=F.name;document.getElementById('ct-nid').value=F.nid;document.getElementById('ct-cons').checked=F.cons;
+  if(F.sig&&F.ink){paint(F.sig,F.w||W,F.h||H);ink=F.ink}}
+ var ob=document.getElementById('ct-otp'),om=document.getElementById('ct-otp-m');
+ ob.onclick=function(){ob.disabled=true;om.textContent='';call({op:'ct_otp',h:c.h}).then(function(j){ob.disabled=false;if(j.changed){ctChanged(j,'ct-otp-m');return}if(j._s!==200){om.textContent=j.error||'تعذّر الإرسال';return}
+  CT.sent=true;document.getElementById('ct-code-l').hidden=false;document.getElementById('ct-sign').hidden=false;ob.textContent='أعد إرسال الرمز';
+  om.innerHTML=j.window==='closed'?'أرسلنا لك رسالة من طاء على واتساب — رد عليها بأي كلمة ليصلك الرمز.':'أرسلنا الرمز إلى واتساب <bdi dir="ltr">'+esc(j.phone||'')+'</bdi>. صالح '+ttlT(j.ttl)+'.';document.getElementById('ct-code').focus()}).catch(function(){ob.disabled=false;om.textContent='تعذّر الاتصال — حاول مرة أخرى'})};
+ var sb=document.getElementById('ct-sign'),sm=document.getElementById('ct-sign-m');
+ sb.onclick=function(){var name=document.getElementById('ct-name').value.trim(),nid=dg(document.getElementById('ct-nid').value),code=dg(document.getElementById('ct-code').value),cons=document.getElementById('ct-cons').checked;
+  sm.textContent=name.split(/\s+/).length<3?'اكتب اسمك الكامل (ثلاثي على الأقل)':!/^\d{10}$/.test(nid)?'رقم الهوية 10 أرقام':ink<60?'ارسم توقيعك في المربع':!cons?'ضع علامة على الإقرار':!/^\d{6}$/.test(code)?'اكتب رمز التحقق المكوّن من 6 أرقام':'';if(sm.textContent)return;
+  sb.disabled=true;call({op:'ct_sign',h:c.h,name:name,nid:nid,code:code,consent:true,sig:pad.toDataURL('image/png')}).then(function(j){if(j._s===200){D.contract=j.contract;CT.sent=false;CT.form=null;draw();var e=document.getElementById('ct');if(e)e.scrollIntoView()}
+   else if(j.changed)ctChanged(j,'ct-sign-m');else{sb.disabled=false;sm.textContent=j.error||'تعذّر التوقيع';if(j._s===409)ctRefresh()}}).catch(function(){sb.disabled=false;sm.textContent='تعذّر الاتصال — حاول مرة أخرى';ctRefresh()})}}
 function draw(){document.getElementById('no').textContent='طلب '+D.no;
  var head='<div class="hero"><p class="s">أهلاً بك يا '+esc(D.name)+'</p><h1>'+(D.price?'عرضك جاهز':D.steps[4].st==='done'?'عرضك جاهز، وترسله لك خدمة العملاء':D.noDrawings?'وصلنا طلبك، وننتظر مخططاتك':'وصلتنا مخططاتك، ويعمل مهندسنا عليها الآن')+'</h1><p class="s">'+esc(D.pkg||D.kind)+'</p></div>';
- app.innerHTML=head+(D.price?price()+files():steps())+who();
+ app.innerHTML=head+contract()+(D.price?price()+files():steps())+who();ctBind();
  document.querySelectorAll('.tl-b').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;document.querySelectorAll('.tl-b').forEach(function(x){x.disabled=true});call({op:'tile',k:b.dataset.k}).then(function(j){if(j._s===200){D=j;draw()}else{document.getElementById('tl-m').textContent=j.error||'تعذّر الحفظ';document.querySelectorAll('.tl-b').forEach(function(x){x.disabled=false})}})}});
  var w=document.getElementById('want');if(w)w.onclick=function(){w.disabled=true;call({op:'want'}).then(function(j){document.getElementById('want-m').textContent=j._s===200?'وصلنا طلبك ✓ تتواصل معك '+D.sales.name+' قريباً':(j.error||'تعذّر الإرسال');if(j._s!==200)w.disabled=false})};
  var bp=document.getElementById('buy-pick'),cb=app.querySelectorAll('input[data-k]');
