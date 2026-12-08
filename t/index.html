@@ -128,8 +128,8 @@ function price(){var p=D.price;
  +'<p class="err" id="want-m" role="status"></p>'
  +'<div class="nx" id="nx"><p class="lbl">بعد «أريد المتابعة»</p><ol><li>يتواصل معك '+esc(D.sales.name)+' لمناقشة العرض والإجابة عن أسئلتك.</li><li>نراجع معك التفاصيل في مكتبنا أو في موقع مشروعك.</li><li>عند اتفاقنا نوقّع العقد، ثم نبدأ.</li></ol><small>الضغط على الزر لا يلزمك بشيء، ولا تدفع شيئاً الآن.</small></div></div>'+visit()}
 // payment stages: only what the approved estimate states (the server sends none otherwise)
-function pays(p){var a=p.payments||[];if(!a.length)return'';
- return '<p class="lbl" style="margin-top:var(--s-6)">مراحل الدفع</p><ol class="pays">'+a.map(function(x){return '<li><div><b>'+esc(x.name)+'</b>'+(x.when?'<small>'+esc(x.when)+'</small>':'')+'</div><span><b>'+fmt(x.amount)+' '+SAR+'</b><small>'+x.pct+'٪</small></span></li>'}).join('')+'</ol>'}
+function pays(p){var a=p.payments||[],n=function(x){return typeof x==='number'&&isFinite(x)};if(!a.length||!a.every(function(x){return x&&x.name&&n(x.amount)&&n(x.pct)}))return'';
+ return '<p class="lbl" style="margin-top:var(--s-6)">مراحل الدفع</p><ol class="pays">'+a.map(function(x){return '<li><div><b>'+esc(x.name)+'</b>'+(x.when?'<small>'+esc(x.when)+'</small>':'')+'</div><span><b>'+fmt(x.amount)+' '+SAR+'</b><small>'+esc(x.pct)+'٪</small></span></li>'}).join('')+'</ol>'}
 function tile(p){var t=p.tile;if(!t||p.expired)return'';var on=t.pick||t.cur;
  return '<div class="tl"><p class="lbl">مستوى البلاط</p><p class="tl-n">السعر محسوب على مستوى «'+esc((t.levels[0]||{}).t)+'». اختر مستوى أعلى إن رغبت، ويتحدث السعر مباشرة.</p><div class="tl-o" role="radiogroup" aria-label="مستوى البلاط">'
  +t.levels.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x.k===on)+'" class="tl-b'+(x.k===on?' on':'')+'" data-k="'+x.k+'"><b>'+esc(x.t)+'</b><small>حتى '+x.cap+' '+SAR+' للمتر</small><span>'+(x.delta?'+ '+fmt(x.delta)+' '+SAR:'المحسوب في السعر')+'</span></button>'}).join('')+'</div>'

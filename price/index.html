@@ -639,10 +639,10 @@ var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بن
  f4:{t:'التشطيب — الباقة الفاخرة',l:['كل ما في المتميزة','المطابخ وأنظمة التيار الخفيف','التجهيزات الداخلية والأعمال الخارجية'],need:['arch']},
  f5:{t:'التشطيب — الباقة الشاملة',l:['كل ما في الفاخرة','المصعد وأعمال الديكور','المسبح إن وُجد في المخططات'],need:['arch']}};
 var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
-var HREADY=false,steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
+var LOAD=Math.random().toString(36).slice(2),SENDING=false,HREADY=false,steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-finfit':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push,pop){if(push!==false&&!pop&&HREADY)history.pushState({q:id,n:hist.length+1},'');var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();if(HREADY)saveSoon();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
+function show(id,push,pop){if(push!==false&&!pop&&HREADY)history.pushState({q:id,n:hist.length+1,L:LOAD},'');if(HREADY)$('resume').hidden=true;var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();if(HREADY)saveSoon();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار',g4:'أربعة أدوار',g5:'خمسة أدوار فأكثر'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;if(FITV&&/^p[123]$/.test(p)){FITV.mat=p==='p1'?'without':'with';if(p==='p1')delete FITV.sup;else FITV.sup=supOf()}$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);if(FASK&&/^(fin|fi|f[1-5])$/.test(p))c=c.concat([FAT.state[FASK.state],FFL[FASK.floors],FAT.area[FASK.area],FAT.when[FASK.when]].filter(Boolean));if(/^p[12]$/.test(p)){var xs=EXS();if(xs.length)c.push('إضافة: '+xs.map(function(k){return XT[k]}).join('، '))}var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value);var ph0=$('w-phood').value.trim();if(ph0&&!$('w-loc').value.trim())$('w-loc').value=ph0}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});var f4=document.querySelector('[name=fl]:checked');if(USE!=='commercial'&&f4&&/g4|g5/.test(f4.value))document.querySelector('[name=fl][value=g2a]').checked=true;show('s-have')})});
@@ -675,7 +675,8 @@ document.querySelectorAll('#s-strpk input').forEach(function(i){i.addEventListen
 var sel={items:[],mat:''};var IT={elec:'الكهرباء',plumb:'السباكة',plaster:'اللياسة',tile:'البلاط',paint:'الدهان',gypsum:'الجبس',insul:'العزل'};
 $('s-items').addEventListener('change',function(){$('items-err').textContent=''});$('items-go').addEventListener('click',function(){var it=[].slice.call(document.querySelectorAll('#items input:checked')).map(function(i){return i.value});var m=document.querySelector('.matq input:checked');var e=$('items-err');e.textContent='';
  if(!it.length)return e.textContent='اختر بنداً واحداً على الأقل';if(!m)return e.textContent='اختر من يورّد المواد';
- sel={items:it,mat:m.value};PK.fi.l=[it.map(function(k){return IT[k]}).join('، '),m.value==='company'?'مع المواد: المقاول يورّد وينفّذ':'مصنعية فقط: المواد من المالك'];finAsk('fi')});
+ sel={items:it,mat:m.value};fiL();finAsk('fi')});
+function fiL(){PK.fi.l=[(sel.items||[]).map(function(k){return IT[k]}).filter(Boolean).join('، '),sel.mat==='company'?'مع المواد: المقاول يورّد وينفّذ':'مصنعية فقط: المواد من المالك']}
 // the finishing questions (owner, 7 Dec 2026): what sales would ask before pricing. Building state, floors, area and start date are required;
 // rooms, bathrooms, tile budget, gypsum and extra works are optional. Tile budget only when the contractor supplies the tiles; gypsum only when it is
 // in the work; extra works only for full finishing, without what the chosen package already holds.
@@ -695,9 +696,12 @@ $('finfit-go').addEventListener('click',function(){var M={state:'اختر حال
  var ad=$('fq-add').hidden?[]:[].slice.call(document.querySelectorAll('#fq-add label:not([hidden]) input:checked')).map(function(i){return i.value});if(ad.length)FASK.add=ad;
  pick(FPEND)});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){history.back()})});
-addEventListener('popstate',function(e){var st=e.state||{};if(CUR==='s-done')return;
+addEventListener('popstate',function(e){var st=e.state;if(CUR==='s-done'||!st||!st.q)return;
+ // an entry from before a reload, or a step whose answers this page no longer holds: back to the first question
+ if(st.L!==LOAD||!stepOk(st.q)){hist=['s-use'];show('s-use',true,true);history.replaceState({q:'s-use',n:1,L:LOAD},'');return}
  // the entry says which step it is and how deep: a jump of several steps (long-press Back) lands on that step
- if(st.n&&st.q){hist=hist.slice(0,Math.min(hist.length,st.n-1));show(st.q,true,true);return}hist.pop();show(hist.pop()||'s-use',true,true)});
+ hist=hist.slice(0,Math.min(hist.length,st.n-1));show(st.q,true,true)});
+function stepOk(q){return q in STEP&&(!/^s-(info|files)$/.test(q)||!!(pkg&&PK[pkg]))&&(q!=='s-files'||!!token)&&(q!=='s-finfit'||!!FPEND)}
 function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
 document.querySelectorAll('[name=city]').forEach(function(r){r.addEventListener('change',function(){var o=r.value==='';$('l-loc').textContent=o?'المدينة والحي':'الحي';$('w-loc').placeholder=o?'مثال: الجبيل، الفناتير':'اختر الحي من القائمة أو اكتبه';var dl=$('dl-hood');dl.innerHTML='';(HOODS[r.value]||[]).forEach(function(h){var x=document.createElement('option');x.value=h;dl.appendChild(x)});$('w-loc').focus()})});
 function ferr(id,m){var e=$('e-'+id);e.textContent=m||'';e.parentNode.classList.toggle('bad',!!m);return !!m}
@@ -708,10 +712,10 @@ $('info').addEventListener('submit',function(e){e.preventDefault();var f=e.targe
  var pre=!$('f-city').hidden;if(pre){city=v('city2');bad+=ferr('city',city.length<2?'اكتب المدينة':'');bad+=ferr('loc',v('loc').length<2?'اكتب اسم الحي':'')}else bad+=ferr('loc',city===null?'اختر موقع المشروع أولاً':v('loc').length<2?(city?'اكتب اسم الحي':'اكتب المدينة والحي'):'');
  if(bad){var fe=f.querySelector('.bad input');if(fe)fe.focus();return}
  var loc=city?v('loc')+'، '+city:v('loc');
- var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';
+ var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جاري الحفظ…';token=null;
  call({op:'start',use:USE||undefined,pkg:pkg,fit:FITSEEN&&/^p[123]$/.test(pkg)?FITV:undefined,items:pkg==='fi'?sel.items:undefined,mat:pkg==='fi'?sel.mat:undefined,extras:/^p[12]$/.test(pkg)&&EXS().length?EXS():undefined,ask:/^(fin|fi|f[1-5])$/.test(pkg)&&FASK?FASK:undefined,name:v('name')+' '+v('fam'),phone:'0'+ph,loc:loc,note:v('note'),hp:v('hp')}).then(function(j){btn.disabled=false;btn.textContent='التالي: رفع المخططات';
   if(j._s!==200||!j.token){err.textContent=j.error||'تعذّر الحفظ — حاول مرة أخرى';return}
-  token=j.token;no=j.no;drawSlots();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
+  token=j.token;no=j.no;files=[];drawSlots();show('s-files')}).catch(function(){btn.disabled=false;btn.textContent='التالي: رفع المخططات';err.textContent='تعذّر الاتصال — تحقق من الإنترنت وحاول مرة أخرى'})});
 function guess(n){n=n.toLowerCase();var a=/arch|معمار/.test(n),s=/(^|[^a-z])str|structur|انشا|إنشا/.test(n);if(a&&s)return 'archstr';if(a)return 'arch';if(s)return 'str';if(/soil|geotech|تربة|تربه/.test(n))return 'soil';if(/elec|كهرب/.test(n))return 'elec';if(/plm|plumb|سباك/.test(n))return 'plumb';if(/\.(jpe?g|png|webp|heic)$/.test(n))return 'photos';return 'other'}
 var SLOTS={p1:['arch','str','elec','plumb','soil'],p2:['arch','str','soil','elec','plumb'],p3:['arch','str','soil','elec','plumb']},OPT={p1:['soil']},later={};
 function slotsOf(){return (SLOTS[pkg]||['arch','elec','plumb']).concat(['other'])}
@@ -730,7 +734,7 @@ function need(){var req=reqOf(),done=req.filter(covered).length;
   var up=li.querySelector('.up span');if(up)up.textContent=c?'أضف ملفاً':'ارفع'});
  $('cnt').textContent=done+' من '+req.length+' وصلت';$('cnt-bar').style.width=Math.round(100*done/req.length)+'%';
  var ok=files.some(function(f){return f.ok}),busy=files.some(function(f){return f.busy}),none=!ok&&req.every(function(k){return later[k]});
- $('send').disabled=busy||(!ok&&!none);$('send').textContent=none?'أرسل الطلب بدون مخططات':!ok||done===req.length?'أرسل الطلب':'أرسل الموجود';
+ if(SENDING){$('send').disabled=true;return}$('send').disabled=busy||(!ok&&!none);$('send').textContent=none?'أرسل الطلب بدون مخططات':!ok||done===req.length?'أرسل الطلب':'أرسل الموجود';
  $('send-h').textContent=ok||none?'':'ليس عندك مخططات الآن؟ اختر «ليس عندي الآن» لكل مخطط، ويتواصل معك فريقنا لاستلامها.'}
 function add(list,k){[].slice.call(list).forEach(function(file){
  var kk=k==='arch'&&$('both')&&$('both').checked?'archstr':k==='other'?guess(file.name):k;if(k==='other'&&['arch','str','archstr','soil','elec','plumb'].indexOf(kk)>=0)kk='other';
@@ -750,10 +754,10 @@ function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i'
  return new Promise(function(res){var rd=new FileReader();rd.onload=function(){bar.style.width='60%';var b64=String(rd.result).split(',')[1]||'';
   call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;saveSoon();bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
   rd.onerror=function(){f.busy=false;st.textContent='تعذّر قراءة الملف';st.className='st bad';need();res()};rd.readAsDataURL(f.file)})}
-$('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
+$('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;SENDING=true;b.textContent='جاري الإرسال…';
  var nodraw=!files.some(function(f){return f.ok});
- queue.then(function(){return call({op:'done',nodraw:nodraw||undefined,kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  doneSteps(!!j.noDrawings);try{localStorage.removeItem(SKEY)}catch(e){}$('done-no').textContent=j.no;if(!j.noDrawings)$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+ queue.then(function(){return call({op:'done',nodraw:nodraw||undefined,kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){if(j._s!==200){SENDING=false;need();err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
+  doneSteps(!!j.noDrawings);try{localStorage.removeItem(SKEY)}catch(e){}$('done-no').textContent=j.no;if(!j.noDrawings)$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){SENDING=false;need();err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 
 var WORK=null,CUR='s-use',CFGX=false,BUDT={b1:'أقل من 300 ألف',b2:'300 إلى 450 ألف',b3:'450 إلى 600 ألف',b4:'600 إلى 800 ألف',b5:'800 ألف إلى مليون',b6:'مليون إلى 1.3 مليون',b7:'أكثر من 1.3 مليون'};
 function supName(k){var r=document.querySelector('[name=sp-'+k+']:checked');return r?r.parentNode.querySelector('.sn').textContent:''}
@@ -784,26 +788,28 @@ function fields(){return [].slice.call(document.querySelectorAll('.q input,.q se
 function saveSoon(){clearTimeout(stT);stT=setTimeout(save,250)}
 function save(){try{if(CUR==='s-done'){localStorage.removeItem(SKEY);return}if(CUR==='s-use'&&!USE)return;
  var v={};fields().forEach(function(i){var k=fkey(i);if(i.type==='radio'||i.type==='checkbox'){if(i.checked)v[k]=1}else if(i.value)v[k]=i.value});
- var old=JSON.parse(localStorage.getItem(SKEY)||'null'),tAt=token?(old&&old.token===token?old.tAt:Date.now()):null;
- localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),v:v,cur:CUR,hist:hist,g:{USE:USE,WORK:WORK,pkg:pkg,FITV:FITV,FITSEEN:FITSEEN,FASK:FASK,FPEND:FPEND,sel:sel,later:later,fil:PK.fi.l},token:token,tAt:tAt,no:no,files:files.filter(function(x){return x.ok}).map(function(x){return {name:x.file.name,i:x.i,kind:x.kind,k:x.slot}})}))}catch(e){}}
+ if(token)noContact(v);var old=JSON.parse(localStorage.getItem(SKEY)||'null'),cAt=old&&old.cAt||Date.now(),tAt=token?(old&&old.token===token?old.tAt:Date.now()):null;
+ localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),cAt:cAt,v:v,cur:CUR,hist:hist,g:{USE:USE,WORK:WORK,pkg:pkg,FITV:FITV,FITSEEN:FITSEEN,FASK:FASK,FPEND:FPEND,sel:sel,later:later},token:token,tAt:tAt,no:no,files:files.filter(function(x){return x.ok}).map(function(x){return {name:x.file.name,i:x.i,kind:x.kind,k:x.slot}})}))}catch(e){}}
 document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.q,#s-strpk'))saveSoon()});
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.q'))saveSoon()});
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+function noContact(v){CONTACT.forEach(function(k){delete v[k]})}
+function stale(d){return Date.now()-(d.cAt||d.at)>SCONT}
 function resumeOffer(){var d;try{d=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
- if(d&&d.v&&Date.now()-d.at>SCONT){CONTACT.forEach(function(k){delete d.v[k]});d.token=null;d.files=[];try{localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}}
+ if(d&&d.v&&stale(d)){noContact(d.v);d.token=null;d.files=[];try{localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}}
  if(!d||!d.cur||d.cur==='s-use'||d.cur==='s-done'||Date.now()-d.at>SKEEP){try{localStorage.removeItem(SKEY)}catch(e){}return}
- var bx=$('resume');bx.hidden=false;$('resume-go').onclick=function(){bx.hidden=true;resume(d)};$('resume-new').onclick=function(){bx.hidden=true;try{localStorage.removeItem(SKEY)}catch(e){}$('s-use').querySelector('h2,h3').focus()};$('resume-go').focus({preventScroll:true})}
-function resume(d){var v=d.v||{},g=d.g||{};if(Date.now()-d.at>SCONT){CONTACT.forEach(function(k){delete v[k]});d.token=null}
+ var bx=$('resume');bx.hidden=false;$('resume-go').onclick=function(){bx.hidden=true;try{resume(d)}catch(e){try{localStorage.removeItem(SKEY)}catch(x){}location.reload()}};$('resume-new').onclick=function(){bx.hidden=true;try{localStorage.removeItem(SKEY)}catch(e){}var o=$('s-use').querySelector('.opt');if(o)o.focus()};$('resume-go').focus({preventScroll:true})}
+function resume(d){var v=d.v||{},g=d.g||{};if(!(d.cur in STEP)||g.pkg&&!PK[g.pkg])throw new Error('old draft');if(stale(d)){noContact(v);d.token=null}files=[];token=null;no=null;
  fields().forEach(function(i){var k=fkey(i);if(i.type==='radio'||i.type==='checkbox')i.checked=!!v[k];else if(k in v)i.value=v[k]});
- USE=g.USE||null;WORK=g.WORK||null;FITV=g.FITV||null;FITSEEN=g.FITSEEN||0;FASK=g.FASK||null;FPEND=g.FPEND||null;sel=g.sel||{items:[],mat:''};later=g.later||{};if(g.fil)PK.fi.l=g.fil;
+ USE=g.USE||null;WORK=g.WORK||null;FITV=g.FITV||null;FITSEEN=g.FITSEEN||0;FASK=g.FASK||null;FPEND=g.FPEND||null;sel=g.sel||{items:[],mat:''};later=g.later||{};if(sel.items&&sel.items.length)fiL();
  document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});
  hoodSync();var ph=$('w-phsel');if(v['#w-phsel'])ph.value=v['#w-phsel'];hoodSync();if(v['#w-phood'])$('w-phood').value=v['#w-phood'];
  if(WORK==='str')fitCalc();
  var live=d.token&&d.tAt&&Date.now()-d.tAt<STOK,cur=d.cur;if(cur==='s-files'&&!live)cur='s-info';
  hist=(d.hist||[]).filter(function(x){return x!=='s-files'||live});while(hist.length&&(hist[hist.length-1]===cur||((cur==='s-files'||cur==='s-info')&&/^s-(info|files)$/.test(hist[hist.length-1]))))hist.pop();
- var h0=hist.slice();history.replaceState({q:h0[0]||'s-use',n:1},'');HREADY=false;h0.slice(1).forEach(function(x,i){history.pushState({q:x,n:i+2},'')});HREADY=true;
+ var h0=hist.slice();history.replaceState({q:h0[0]||'s-use',n:1,L:LOAD},'');HREADY=false;h0.slice(1).forEach(function(x,i){history.pushState({q:x,n:i+2,L:LOAD},'')});HREADY=true;
  if(cur==='s-info'||cur==='s-files'){if(!g.pkg){show('s-use');return}pick(g.pkg)}else if(cur==='s-finfit'&&FPEND)finAsk(FPEND);else show(cur);
- if(cur==='s-files'){token=d.token;no=d.no;drawSlots();(d.files||[]).forEach(function(x){var f={file:{name:x.name},kind:x.kind,slot:x.k,i:x.i,ok:true,busy:false},li=document.createElement('li');li.innerHTML='<span class="nm"></span><span class="bar2"><i style="width:100%"></i></span><span class="st ok">تم الرفع</span>';li.querySelector('.nm').textContent=x.name;f.li=li;files.push(f);var ul=document.querySelector('.slot[data-k="'+(x.k||x.kind)+'"] .sfiles')||document.querySelector('.slot[data-k="other"] .sfiles');ul.appendChild(li)});pkg=g.pkg;need();show('s-files')}}
+ if(cur==='s-files'){token=d.token;no=d.no;drawSlots();(d.files||[]).forEach(function(x){var f={file:{name:x.name},kind:x.kind,slot:x.k,i:x.i,ok:true,busy:false},li=document.createElement('li');li.innerHTML='<span class="nm"></span><span class="bar2"><i style="width:100%"></i></span><span class="st ok">تم الرفع</span>';li.querySelector('.nm').textContent=x.name;f.li=li;files.push(f);var sk=DOC[x.k]?x.k:DOC[x.kind]?x.kind:'other',ul=document.querySelector('.slot[data-k="'+sk+'"] .sfiles')||document.querySelector('.slot[data-k="other"] .sfiles');if(ul)ul.appendChild(li)});pkg=g.pkg;need();show('s-files')}}
 function openCmp(k,from){var d=CMP[k];if(k==='str'&&!AJ)d={t:d.t,s:d.s,cols:d.cols.slice(0,2),rows:d.rows.filter(function(r){return r[2]!=='aj'&&/1/.test(r[1].slice(0,2))}).map(function(r){return [r[0],r[1].slice(0,2)]}),common:d.common};var rec=k==='str'&&FITV?FITV.rec:null,tb=$('cmpd-tb');CMPBACK=from;$('cmpd-t').textContent=d.t;$('cmpd-s').textContent=d.s;
  var hc=function(i){return d.cols[i][0]===rec?' class="hl"':''};
  var h='<thead><tr><th scope="col"><span class="sr">البند</span></th>'+d.cols.map(function(c,i){return '<th scope="col"'+hc(i)+'>'+c[1]+(c[0]===rec?'<small>نقترحها لك</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
@@ -816,7 +822,7 @@ document.querySelectorAll('[data-cmp]').forEach(function(b){b.addEventListener('
 $('cmpd-x').addEventListener('click',function(){$('cmpd').close()});
 $('cmpd').addEventListener('click',function(e){if(e.target===this)this.close()});
 $('cmpd').addEventListener('close',function(){if(CMPBACK)CMPBACK.focus();CMPBACK=null});
-show('s-use');hist=['s-use'];history.replaceState({q:'s-use',n:1},'');HREADY=true;resumeOffer();
+show('s-use');hist=['s-use'];history.replaceState({q:'s-use',n:1,L:LOAD},'');HREADY=true;resumeOffer();
 })();
 </script>
 </body>
