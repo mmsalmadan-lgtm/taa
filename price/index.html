@@ -695,7 +695,9 @@ $('finfit-go').addEventListener('click',function(){var M={state:'اختر حال
  var ad=$('fq-add').hidden?[]:[].slice.call(document.querySelectorAll('#fq-add label:not([hidden]) input:checked')).map(function(i){return i.value});if(ad.length)FASK.add=ad;
  pick(FPEND)});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){history.back()})});
-addEventListener('popstate',function(e){var st=e.state||{};if(CUR==='s-done')return;if(st.n&&st.n>hist.length&&st.q){show(st.q,true,true);return}hist.pop();show(hist.pop()||'s-use',true,true)});
+addEventListener('popstate',function(e){var st=e.state||{};if(CUR==='s-done')return;
+ // the entry says which step it is and how deep: a jump of several steps (long-press Back) lands on that step
+ if(st.n&&st.q){hist=hist.slice(0,Math.min(hist.length,st.n-1));show(st.q,true,true);return}hist.pop();show(hist.pop()||'s-use',true,true)});
 function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
 document.querySelectorAll('[name=city]').forEach(function(r){r.addEventListener('change',function(){var o=r.value==='';$('l-loc').textContent=o?'المدينة والحي':'الحي';$('w-loc').placeholder=o?'مثال: الجبيل، الفناتير':'اختر الحي من القائمة أو اكتبه';var dl=$('dl-hood');dl.innerHTML='';(HOODS[r.value]||[]).forEach(function(h){var x=document.createElement('option');x.value=h;dl.appendChild(x)});$('w-loc').focus()})});
 function ferr(id,m){var e=$('e-'+id);e.textContent=m||'';e.parentNode.classList.toggle('bad',!!m);return !!m}
@@ -776,7 +778,7 @@ var CMP={str:{t:'قارن باقات العظم',s:'ما يختلف بين ال�
 var CMPBACK=null;
 // answers kept on this device (critique 8 Dec 2026: a reload, Back or an app switch lost everything). Kept 7 days; the upload link
 // (token) only while the server still accepts it (6 h). Files themselves are on the server: only their names come back.
-var SKEY='taa.price.v1',STOK=6*3600e3-10*60e3,SKEEP=7*864e5,stT=null;
+var SKEY='taa.price.v1',STOK=6*3600e3-10*60e3,SKEEP=7*864e5,SCONT=864e5,stT=null,CONTACT=['#w-name','#w-fam','#w-phone','#w-loc','#w-city','#w-note'];
 function fkey(i){return i.id?'#'+i.id:i.type==='radio'||i.type==='checkbox'?i.name+'='+i.value:i.name?'@'+i.name:''}
 function fields(){return [].slice.call(document.querySelectorAll('.q input,.q select,.q textarea,#s-strpk input')).filter(function(i){return i.type!=='file'&&i.name!=='hp'&&fkey(i)})}
 function saveSoon(){clearTimeout(stT);stT=setTimeout(save,250)}
@@ -788,9 +790,10 @@ document.addEventListener('change',function(e){if(e.target.closest&&e.target.clo
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.q'))saveSoon()});
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
 function resumeOffer(){var d;try{d=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+ if(d&&d.v&&Date.now()-d.at>SCONT){CONTACT.forEach(function(k){delete d.v[k]});d.token=null;d.files=[];try{localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){}}
  if(!d||!d.cur||d.cur==='s-use'||d.cur==='s-done'||Date.now()-d.at>SKEEP){try{localStorage.removeItem(SKEY)}catch(e){}return}
  var bx=$('resume');bx.hidden=false;$('resume-go').onclick=function(){bx.hidden=true;resume(d)};$('resume-new').onclick=function(){bx.hidden=true;try{localStorage.removeItem(SKEY)}catch(e){}$('s-use').querySelector('h2,h3').focus()};$('resume-go').focus({preventScroll:true})}
-function resume(d){var v=d.v||{},g=d.g||{};
+function resume(d){var v=d.v||{},g=d.g||{};if(Date.now()-d.at>SCONT){CONTACT.forEach(function(k){delete v[k]});d.token=null}
  fields().forEach(function(i){var k=fkey(i);if(i.type==='radio'||i.type==='checkbox')i.checked=!!v[k];else if(k in v)i.value=v[k]});
  USE=g.USE||null;WORK=g.WORK||null;FITV=g.FITV||null;FITSEEN=g.FITSEEN||0;FASK=g.FASK||null;FPEND=g.FPEND||null;sel=g.sel||{items:[],mat:''};later=g.later||{};if(g.fil)PK.fi.l=g.fil;
  document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});
