@@ -331,6 +331,8 @@ body.has-cfg{padding-bottom:80px}body.has-cfg.has-tk{padding-bottom:120px}html{s
 .cnt{display:grid;gap:var(--s-2);margin:0 0 var(--s-4)}.cnt b{font-size:var(--fs-body)}
 .slots{list-style:none;margin:0 0 var(--s-4);padding:0;display:grid;gap:var(--s-2)}
 .slot{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-4);display:grid;gap:var(--s-2);background:var(--surface)}
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-4);margin:0 0 var(--s-5);border:1px solid var(--line,#e3e5e8);border-top:3px solid var(--navy,#1D2533);border-radius:8px;background:var(--surface,#fff)}.resume[hidden]{display:none}.resume p{margin:0;display:grid;gap:.2em}.resume p span{color:var(--muted)}.resume>div{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.fopt{margin:var(--s-4) 0 0;border-top:1px solid var(--line,#e3e5e8);padding-top:var(--s-3)}.fopt>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 .6em}.fopt>summary span{font-weight:400;color:var(--muted);font-size:.9em}.fopt[open]>summary{margin-bottom:var(--s-3)}
 .slot.ok{border-color:var(--success-line);background:var(--success-bg)}.slot.later{background:var(--surface-2)}.slot.over{border-color:var(--navy)}
 .slot-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s-2)}
 .slot-h b{font-size:var(--fs-body)}.slot-h small{font-size:var(--fs-sm);color:var(--muted)}.slot.ok .slot-h small{color:var(--success);font-weight:600}
@@ -386,6 +388,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
   <div class="wrap tool">
     <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
 
+    <div class="resume" id="resume" hidden role="region" aria-labelledby="resume-t"><p id="resume-t"><b>عندك طلب لم يكتمل على هذا الجهاز</b><span>إجاباتك محفوظة، تكمل من حيث توقفت.</span></p><div><button class="btn red" type="button" id="resume-go">أكمل من حيث توقفت</button><button class="btn ghost" type="button" id="resume-new">ابدأ من جديد</button></div></div>
     <div class="q" id="s-use">
       <div class="opts" role="group" aria-label="نوع المشروع">
         <button class="opt" data-use="home"><b>بيت للسكن</b><span>فيلا أو دور أو بيت لعائلتك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -511,20 +514,22 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
     <div class="q" id="s-finfit" hidden>
       <h2>أخبرنا عن مشروعك</h2><p>إجابات قصيرة تساعد المهندس على تسعير مشروعك بدقة.</p>
       <div class="fit">
-        <fieldset class="chipq" id="fq-state"><legend>حالة المبنى</legend><label><input type="radio" name="fa-state" value="str"><span>العظم جارٍ</span></label><label><input type="radio" name="fa-state" value="done"><span>العظم منتهٍ</span></label><label><input type="radio" name="fa-state" value="old"><span>مبنى قائم يحتاج تشطيباً أو ترميماً</span></label></fieldset>
-        <p class="ferr" id="e-fa-state"></p>
-        <fieldset class="chipq" id="fq-floors"><legend>عدد الأدوار</legend><label><input type="radio" name="fa-floors" value="g1"><span>دور واحد</span></label><label><input type="radio" name="fa-floors" value="g1a"><span>دور وملحق</span></label><label><input type="radio" name="fa-floors" value="g2"><span>دوران</span></label><label><input type="radio" name="fa-floors" value="g2a"><span>دوران وملحق</span></label><label><input type="radio" name="fa-floors" value="g3"><span>ثلاثة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g4"><span>أربعة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g5"><span>خمسة أدوار فأكثر</span></label></fieldset>
-        <p class="ferr" id="e-fa-floors"></p>
-        <fieldset class="chipq" id="fq-area"><legend>مسطح البناء التقريبي</legend><label><input type="radio" name="fa-area" value="a1"><span>أقل من 300 م²</span></label><label><input type="radio" name="fa-area" value="a2"><span>300 إلى 500 م²</span></label><label><input type="radio" name="fa-area" value="a3"><span>500 إلى 700 م²</span></label><label><input type="radio" name="fa-area" value="a4"><span>700 إلى 1000 م²</span></label><label><input type="radio" name="fa-area" value="a5"><span>أكثر من 1000 م²</span></label></fieldset>
-        <p class="ferr" id="e-fa-area"></p>
+        <fieldset class="chipq" id="fq-state" aria-describedby="e-fa-state"><legend>حالة المبنى</legend><label><input type="radio" name="fa-state" value="str"><span>العظم جارٍ</span></label><label><input type="radio" name="fa-state" value="done"><span>العظم منتهٍ</span></label><label><input type="radio" name="fa-state" value="old"><span>مبنى قائم يحتاج تشطيباً أو ترميماً</span></label></fieldset>
+        <p class="ferr" id="e-fa-state" role="alert"></p>
+        <fieldset class="chipq" id="fq-floors" aria-describedby="e-fa-floors"><legend>عدد الأدوار</legend><label><input type="radio" name="fa-floors" value="g1"><span>دور واحد</span></label><label><input type="radio" name="fa-floors" value="g1a"><span>دور وملحق</span></label><label><input type="radio" name="fa-floors" value="g2"><span>دوران</span></label><label><input type="radio" name="fa-floors" value="g2a"><span>دوران وملحق</span></label><label><input type="radio" name="fa-floors" value="g3"><span>ثلاثة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g4"><span>أربعة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g5"><span>خمسة أدوار فأكثر</span></label></fieldset>
+        <p class="ferr" id="e-fa-floors" role="alert"></p>
+        <fieldset class="chipq" id="fq-area" aria-describedby="e-fa-area"><legend>مسطح البناء التقريبي</legend><label><input type="radio" name="fa-area" value="a1"><span>أقل من 300 م²</span></label><label><input type="radio" name="fa-area" value="a2"><span>300 إلى 500 م²</span></label><label><input type="radio" name="fa-area" value="a3"><span>500 إلى 700 م²</span></label><label><input type="radio" name="fa-area" value="a4"><span>700 إلى 1000 م²</span></label><label><input type="radio" name="fa-area" value="a5"><span>أكثر من 1000 م²</span></label></fieldset>
+        <p class="ferr" id="e-fa-area" role="alert"></p>
+        <fieldset class="chipq" id="fq-when" aria-describedby="e-fa-when"><legend>متى تريد البدء؟</legend><label><input type="radio" name="fa-when" value="now"><span>فوراً</span></label><label><input type="radio" name="fa-when" value="m1"><span>خلال شهر</span></label><label><input type="radio" name="fa-when" value="m3"><span>خلال 1 إلى 3 أشهر</span></label><label><input type="radio" name="fa-when" value="later"><span>بعد 3 أشهر</span></label></fieldset>
+        <p class="ferr" id="e-fa-when" role="alert"></p>
+        <details class="fopt" id="fq-opt"><summary>تفاصيل اختيارية تساعد المهندس<span>الغرف، دورات المياه، وغيرها</span></summary>
         <fieldset class="chipq" id="fq-rooms"><legend>عدد الغرف <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-rooms" value="r1"><span>3 أو أقل</span></label><label><input type="radio" name="fa-rooms" value="r2"><span>4 إلى 5</span></label><label><input type="radio" name="fa-rooms" value="r3"><span>6 إلى 7</span></label><label><input type="radio" name="fa-rooms" value="r4"><span>8 فأكثر</span></label></fieldset>
         <fieldset class="chipq" id="fq-baths"><legend>عدد دورات المياه <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-baths" value="w1"><span>2 أو أقل</span></label><label><input type="radio" name="fa-baths" value="w2"><span>3 إلى 4</span></label><label><input type="radio" name="fa-baths" value="w3"><span>5 إلى 6</span></label><label><input type="radio" name="fa-baths" value="w4"><span>7 فأكثر</span></label></fieldset>
         <fieldset class="chipq" id="fq-tile" hidden><legend>ميزانيتك لمتر البلاط (المادة فقط) <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-tile" value="t1"><span>أقل من 40 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t2"><span>40 إلى 70 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t3"><span>70 إلى 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t4"><span>أكثر من 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t0"><span>لم أحدد بعد</span></label></fieldset>
         <fieldset class="chipq" id="fq-gypsum" hidden><legend>أين تريد الجبس؟ <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-gypsum" value="all"><span>في كل البيت</span></label><label><input type="radio" name="fa-gypsum" value="some"><span>في المجالس والصالات فقط</span></label><label><input type="radio" name="fa-gypsum" value="none"><span>بدون جبس</span></label><label><input type="radio" name="fa-gypsum" value="t0"><span>لم أحدد بعد</span></label></fieldset>
-        <fieldset class="chipq" id="fq-when"><legend>متى تريد البدء؟</legend><label><input type="radio" name="fa-when" value="now"><span>فوراً</span></label><label><input type="radio" name="fa-when" value="m1"><span>خلال شهر</span></label><label><input type="radio" name="fa-when" value="m3"><span>خلال 1 إلى 3 أشهر</span></label><label><input type="radio" name="fa-when" value="later"><span>بعد 3 أشهر</span></label></fieldset>
-        <p class="ferr" id="e-fa-when"></p>
         <fieldset class="xtra" id="fq-add" hidden><legend>أعمال تريد تسعيرها معنا أيضاً <span>اختياري</span></legend><p>غير مشمولة في اختيارك. تُسعّر لك منفصلة.</p>
           <label data-x="ac"><input type="checkbox" name="fa-add" value="ac"><span>التكييف</span></label><label data-x="kitchen"><input type="checkbox" name="fa-add" value="kitchen"><span>المطابخ</span></label><label data-x="lc"><input type="checkbox" name="fa-add" value="lc"><span>الكاميرات والإنتركم</span></label><label data-x="garden"><input type="checkbox" name="fa-add" value="garden"><span>تنسيق الحديقة</span></label><label data-x="lift"><input type="checkbox" name="fa-add" value="lift"><span>المصعد</span></label></fieldset>
+        </details>
       </div>
       <button class="btn red" type="button" id="finfit-go" style="justify-content:center;width:100%">متابعة</button>
       <button class="back" data-back>رجوع</button>
@@ -558,6 +563,7 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
       <ul class="slots" id="slots"></ul>
       <p class="err" id="files-err" role="alert"></p>
       <button class="btn red" id="send" type="button" style="justify-content:center;width:100%" disabled>أرسل الطلب</button>
+      <p class="fine" id="send-h" style="margin-top:var(--s-2)"></p>
       <p class="fine" style="margin-top:var(--s-2)">ما ليس عندك الآن أرسله لاحقاً على واتساب، ونكمل التسعير بما وصلنا.</p>
       <button class="back" data-back>رجوع</button>
     </div>
@@ -633,10 +639,10 @@ var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بن
  f4:{t:'التشطيب — الباقة الفاخرة',l:['كل ما في المتميزة','المطابخ وأنظمة التيار الخفيف','التجهيزات الداخلية والأعمال الخارجية'],need:['arch']},
  f5:{t:'التشطيب — الباقة الشاملة',l:['كل ما في الفاخرة','المصعد وأعمال الديكور','المسبح إن وُجد في المخططات'],need:['arch']}};
 var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
-var steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
+var HREADY=false,steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
 var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-finfit':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push){var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
+function show(id,push,pop){if(push!==false&&!pop&&HREADY)history.pushState({q:id,n:hist.length+1},'');var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();if(HREADY)saveSoon();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار',g4:'أربعة أدوار',g5:'خمسة أدوار فأكثر'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;if(FITV&&/^p[123]$/.test(p)){FITV.mat=p==='p1'?'without':'with';if(p==='p1')delete FITV.sup;else FITV.sup=supOf()}$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);if(FASK&&/^(fin|fi|f[1-5])$/.test(p))c=c.concat([FAT.state[FASK.state],FFL[FASK.floors],FAT.area[FASK.area],FAT.when[FASK.when]].filter(Boolean));if(/^p[12]$/.test(p)){var xs=EXS();if(xs.length)c.push('إضافة: '+xs.map(function(k){return XT[k]}).join('، '))}var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value);var ph0=$('w-phood').value.trim();if(ph0&&!$('w-loc').value.trim())$('w-loc').value=ph0}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});var f4=document.querySelector('[name=fl]:checked');if(USE!=='commercial'&&f4&&/g4|g5/.test(f4.value))document.querySelector('[name=fl][value=g2a]').checked=true;show('s-have')})});
@@ -684,11 +690,12 @@ function faVal(k){var r=document.querySelector('[name=fa-'+k+']:checked');return
 $('s-finfit').addEventListener('change',function(e){var n=e.target.name;if(n&&$('e-'+n))$('e-'+n).textContent=''});
 $('finfit-go').addEventListener('click',function(){var M={state:'اختر حالة المبنى',floors:'اختر عدد الأدوار',area:'اختر مسطح البناء التقريبي',when:'اختر موعد البدء'},first=null;
  Object.keys(M).forEach(function(k){var ok=!!faVal(k);$('e-fa-'+k).textContent=ok?'':M[k];if(!ok&&!first)first=k});
- if(first){var f=document.querySelector('[name=fa-'+first+']');if(f)f.focus();return}
+ if(first){var f=document.querySelector('[name=fa-'+first+']'),fs=$('fq-'+first);if(fs)fs.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(f)f.focus({preventScroll:true});return}
  FASK={};['state','floors','area','rooms','baths','tile','gypsum','when'].forEach(function(k){var v=faVal(k);if(v)FASK[k]=v});
  var ad=$('fq-add').hidden?[]:[].slice.call(document.querySelectorAll('#fq-add label:not([hidden]) input:checked')).map(function(i){return i.value});if(ad.length)FASK.add=ad;
  pick(FPEND)});
-document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){hist.pop();show(hist.pop()||'s-use')})});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){history.back()})});
+addEventListener('popstate',function(e){var st=e.state||{};if(CUR==='s-done')return;if(st.n&&st.n>hist.length&&st.q){show(st.q,true,true);return}hist.pop();show(hist.pop()||'s-use',true,true)});
 function call(body){return fetch(API,{method:'POST',headers:Object.assign({'content-type':'application/json'},token?{'x-form-token':token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
 document.querySelectorAll('[name=city]').forEach(function(r){r.addEventListener('change',function(){var o=r.value==='';$('l-loc').textContent=o?'المدينة والحي':'الحي';$('w-loc').placeholder=o?'مثال: الجبيل، الفناتير':'اختر الحي من القائمة أو اكتبه';var dl=$('dl-hood');dl.innerHTML='';(HOODS[r.value]||[]).forEach(function(h){var x=document.createElement('option');x.value=h;dl.appendChild(x)});$('w-loc').focus()})});
 function ferr(id,m){var e=$('e-'+id);e.textContent=m||'';e.parentNode.classList.toggle('bad',!!m);return !!m}
@@ -711,7 +718,7 @@ function covered(k){return files.some(function(f){return f.ok&&(f.kind===k||(f.k
 function drawSlots(){$('slots').innerHTML=slotsOf().map(function(k){var req=reqOf().indexOf(k)>=0;
  return '<li class="slot" data-k="'+k+'"><div class="slot-h"><b>'+(k==='other'?'ملفات أخرى':DOC[k])+'</b><small></small></div><ul class="sfiles"></ul><div class="slot-a"><label class="up"><input type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden data-k="'+k+'"><span>ارفع</span></label>'+(req?'<button class="lt" type="button" data-later="'+k+'">ليس عندي الآن</button>':'')+(k==='arch'?'<label class="both"><input type="checkbox" id="both"> الملف فيه الإنشائي أيضاً</label>':'')+'</div></li>'}).join('');
  [].slice.call($('slots').querySelectorAll('input[type=file]')).forEach(function(inp){inp.addEventListener('change',function(e){add(e.target.files,inp.dataset.k);e.target.value=''})});
- [].slice.call($('slots').querySelectorAll('[data-later]')).forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.later;later[k]=!later[k];need()})});
+ [].slice.call($('slots').querySelectorAll('[data-later]')).forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.later;later[k]=!later[k];need();saveSoon()})});
  [].slice.call($('slots').querySelectorAll('.slot')).forEach(function(li){['dragenter','dragover'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.add('over')})});['dragleave','drop'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.remove('over')})});li.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files,li.dataset.k)})});
  need()}
 function need(){var req=reqOf(),done=req.filter(covered).length;
@@ -720,24 +727,31 @@ function need(){var req=reqOf(),done=req.filter(covered).length;
   var b=li.querySelector('[data-later]');if(b){b.hidden=c;b.textContent=lt?'تراجع':'ليس عندي الآن'}
   var up=li.querySelector('.up span');if(up)up.textContent=c?'أضف ملفاً':'ارفع'});
  $('cnt').textContent=done+' من '+req.length+' وصلت';$('cnt-bar').style.width=Math.round(100*done/req.length)+'%';
- var ok=files.some(function(f){return f.ok}),busy=files.some(function(f){return f.busy});$('send').disabled=!ok||busy;$('send').textContent=done===req.length?'أرسل الطلب':'أرسل الموجود'}
+ var ok=files.some(function(f){return f.ok}),busy=files.some(function(f){return f.busy}),none=!ok&&req.every(function(k){return later[k]});
+ $('send').disabled=busy||(!ok&&!none);$('send').textContent=none?'أرسل الطلب بدون مخططات':!ok||done===req.length?'أرسل الطلب':'أرسل الموجود';
+ $('send-h').textContent=ok||none?'':'ليس عندك مخططات الآن؟ اختر «ليس عندي الآن» لكل مخطط، ويتواصل معك فريقنا لاستلامها.'}
 function add(list,k){[].slice.call(list).forEach(function(file){
  var kk=k==='arch'&&$('both')&&$('both').checked?'archstr':k==='other'?guess(file.name):k;if(k==='other'&&['arch','str','archstr','soil','elec','plumb'].indexOf(kk)>=0)kk='other';
- var f={file:file,kind:kk,busy:true,ok:false},li=document.createElement('li');
+ var f={file:file,kind:kk,slot:k,busy:true,ok:false},li=document.createElement('li');
  li.innerHTML='<span class="nm"></span><span class="bar2"><i></i></span><span class="st">جاري الرفع…</span>';
  li.querySelector('.nm').textContent=file.name;f.li=li;files.push(f);document.querySelector('.slot[data-k="'+k+'"] .sfiles').appendChild(li);need();
  queue=queue.then(function(){return up(f)});})}
 var queue=Promise.resolve();
+// what happens next: with drawings the engineer starts; without them our team first collects them (the price clock starts then)
+function doneSteps(nd){var L=$('s-done').querySelectorAll('.nextd li');
+ var T=nd?[['يتواصل معك فريق العناية بالعملاء','لاستلام المخططات منك، في أيام العمل'],['يراجع المهندس مخططاتك ويسعّر مشروعك','بعد وصولها'],['تجد السعر في صفحة طلبك','خلال يوم عمل من وصول المخططات']]:[['يراجع المهندس مخططاتك','يبدأ اليوم في أيام العمل'],['يتواصل معك فريق العناية بالعملاء بالسعر',''],['تجد السعر في صفحة طلبك','مع خطوات طلبك أولاً بأول']];
+ [].forEach.call(L,function(li,i){li.querySelector('b').textContent=T[i][0];if(T[i][1]||nd)li.querySelector('span').textContent=T[i][1]})}
 function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i');
  if(!/\.(pdf|dwg|dxf|jpe?g|png|webp|heic)$/i.test(f.file.name)){f.busy=false;st.textContent='نوع غير مدعوم — PDF أو DWG أو صور';st.className='st bad';need();return}
  if(f.file.size>15*1024*1024){f.busy=false;st.textContent='أكبر من 15 ميجا — أرسله على واتساب 0573763445';st.className='st bad';need();return}
  bar.style.width='30%';
  return new Promise(function(res){var rd=new FileReader();rd.onload=function(){bar.style.width='60%';var b64=String(rd.result).split(',')[1]||'';
-  call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
+  call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;saveSoon();bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
   rd.onerror=function(){f.busy=false;st.textContent='تعذّر قراءة الملف';st.className='st bad';need();res()};rd.readAsDataURL(f.file)})}
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;b.textContent='جاري الإرسال…';
- queue.then(function(){return call({op:'done',kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  $('done-no').textContent=j.no;$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+ var nodraw=!files.some(function(f){return f.ok});
+ queue.then(function(){return call({op:'done',nodraw:nodraw||undefined,kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){b.textContent='أرسل الطلب';if(j._s!==200){b.disabled=false;err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
+  doneSteps(!!j.noDrawings);try{localStorage.removeItem(SKEY)}catch(e){}$('done-no').textContent=j.no;if(!j.noDrawings)$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){b.disabled=false;b.textContent='أرسل الطلب';err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 
 var WORK=null,CUR='s-use',CFGX=false,BUDT={b1:'أقل من 300 ألف',b2:'300 إلى 450 ألف',b3:'450 إلى 600 ألف',b4:'600 إلى 800 ألف',b5:'800 ألف إلى مليون',b6:'مليون إلى 1.3 مليون',b7:'أكثر من 1.3 مليون'};
 function supName(k){var r=document.querySelector('[name=sp-'+k+']:checked');return r?r.parentNode.querySelector('.sn').textContent:''}
@@ -760,6 +774,33 @@ var CMP={str:{t:'قارن باقات العظم',s:'ما يختلف بين ال�
   rows:[['مواد البلاط الداخلي والدرج','01111'],['الأبواب الداخلية','01111'],['النوافذ','01111'],['ماء الموقع وكهرباؤه','01111'],['مواد البلاط الخارجي','00111'],['الأبواب الخارجية والبوابات','00111'],['المطابخ','00011'],['أنظمة التيار الخفيف','00011'],['التجهيزات الداخلية','00011'],['الأعمال الخارجية','00011'],['المصعد','00001'],['أعمال الديكور','00001'],['المسبح إن وُجد في المخططات','00001']],
   common:'الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد، وتركيب البلاط مع مواد التسوية. التكييف غير مشمول ويُضاف عند الطلب.'}};
 var CMPBACK=null;
+// answers kept on this device (critique 8 Dec 2026: a reload, Back or an app switch lost everything). Kept 7 days; the upload link
+// (token) only while the server still accepts it (6 h). Files themselves are on the server: only their names come back.
+var SKEY='taa.price.v1',STOK=6*3600e3-10*60e3,SKEEP=7*864e5,stT=null;
+function fkey(i){return i.id?'#'+i.id:i.type==='radio'||i.type==='checkbox'?i.name+'='+i.value:i.name?'@'+i.name:''}
+function fields(){return [].slice.call(document.querySelectorAll('.q input,.q select,.q textarea,#s-strpk input')).filter(function(i){return i.type!=='file'&&i.name!=='hp'&&fkey(i)})}
+function saveSoon(){clearTimeout(stT);stT=setTimeout(save,250)}
+function save(){try{if(CUR==='s-done'){localStorage.removeItem(SKEY);return}if(CUR==='s-use'&&!USE)return;
+ var v={};fields().forEach(function(i){var k=fkey(i);if(i.type==='radio'||i.type==='checkbox'){if(i.checked)v[k]=1}else if(i.value)v[k]=i.value});
+ var old=JSON.parse(localStorage.getItem(SKEY)||'null'),tAt=token?(old&&old.token===token?old.tAt:Date.now()):null;
+ localStorage.setItem(SKEY,JSON.stringify({at:Date.now(),v:v,cur:CUR,hist:hist,g:{USE:USE,WORK:WORK,pkg:pkg,FITV:FITV,FITSEEN:FITSEEN,FASK:FASK,FPEND:FPEND,sel:sel,later:later,fil:PK.fi.l},token:token,tAt:tAt,no:no,files:files.filter(function(x){return x.ok}).map(function(x){return {name:x.file.name,i:x.i,kind:x.kind,k:x.slot}})}))}catch(e){}}
+document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.q,#s-strpk'))saveSoon()});
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.q'))saveSoon()});
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+function resumeOffer(){var d;try{d=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+ if(!d||!d.cur||d.cur==='s-use'||d.cur==='s-done'||Date.now()-d.at>SKEEP){try{localStorage.removeItem(SKEY)}catch(e){}return}
+ var bx=$('resume');bx.hidden=false;$('resume-go').onclick=function(){bx.hidden=true;resume(d)};$('resume-new').onclick=function(){bx.hidden=true;try{localStorage.removeItem(SKEY)}catch(e){}$('s-use').querySelector('h2,h3').focus()};$('resume-go').focus({preventScroll:true})}
+function resume(d){var v=d.v||{},g=d.g||{};
+ fields().forEach(function(i){var k=fkey(i);if(i.type==='radio'||i.type==='checkbox')i.checked=!!v[k];else if(k in v)i.value=v[k]});
+ USE=g.USE||null;WORK=g.WORK||null;FITV=g.FITV||null;FITSEEN=g.FITSEEN||0;FASK=g.FASK||null;FPEND=g.FPEND||null;sel=g.sel||{items:[],mat:''};later=g.later||{};if(g.fil)PK.fi.l=g.fil;
+ document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});
+ hoodSync();var ph=$('w-phsel');if(v['#w-phsel'])ph.value=v['#w-phsel'];hoodSync();if(v['#w-phood'])$('w-phood').value=v['#w-phood'];
+ if(WORK==='str')fitCalc();
+ var live=d.token&&d.tAt&&Date.now()-d.tAt<STOK,cur=d.cur;if(cur==='s-files'&&!live)cur='s-info';
+ hist=(d.hist||[]).filter(function(x){return x!=='s-files'||live});while(hist.length&&(hist[hist.length-1]===cur||((cur==='s-files'||cur==='s-info')&&/^s-(info|files)$/.test(hist[hist.length-1]))))hist.pop();
+ var h0=hist.slice();history.replaceState({q:h0[0]||'s-use',n:1},'');HREADY=false;h0.slice(1).forEach(function(x,i){history.pushState({q:x,n:i+2},'')});HREADY=true;
+ if(cur==='s-info'||cur==='s-files'){if(!g.pkg){show('s-use');return}pick(g.pkg)}else if(cur==='s-finfit'&&FPEND)finAsk(FPEND);else show(cur);
+ if(cur==='s-files'){token=d.token;no=d.no;drawSlots();(d.files||[]).forEach(function(x){var f={file:{name:x.name},kind:x.kind,slot:x.k,i:x.i,ok:true,busy:false},li=document.createElement('li');li.innerHTML='<span class="nm"></span><span class="bar2"><i style="width:100%"></i></span><span class="st ok">تم الرفع</span>';li.querySelector('.nm').textContent=x.name;f.li=li;files.push(f);var ul=document.querySelector('.slot[data-k="'+(x.k||x.kind)+'"] .sfiles')||document.querySelector('.slot[data-k="other"] .sfiles');ul.appendChild(li)});pkg=g.pkg;need();show('s-files')}}
 function openCmp(k,from){var d=CMP[k];if(k==='str'&&!AJ)d={t:d.t,s:d.s,cols:d.cols.slice(0,2),rows:d.rows.filter(function(r){return r[2]!=='aj'&&/1/.test(r[1].slice(0,2))}).map(function(r){return [r[0],r[1].slice(0,2)]}),common:d.common};var rec=k==='str'&&FITV?FITV.rec:null,tb=$('cmpd-tb');CMPBACK=from;$('cmpd-t').textContent=d.t;$('cmpd-s').textContent=d.s;
  var hc=function(i){return d.cols[i][0]===rec?' class="hl"':''};
  var h='<thead><tr><th scope="col"><span class="sr">البند</span></th>'+d.cols.map(function(c,i){return '<th scope="col"'+hc(i)+'>'+c[1]+(c[0]===rec?'<small>نقترحها لك</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
@@ -772,7 +813,7 @@ document.querySelectorAll('[data-cmp]').forEach(function(b){b.addEventListener('
 $('cmpd-x').addEventListener('click',function(){$('cmpd').close()});
 $('cmpd').addEventListener('click',function(e){if(e.target===this)this.close()});
 $('cmpd').addEventListener('close',function(){if(CMPBACK)CMPBACK.focus();CMPBACK=null});
-show('s-use');hist=['s-use'];
+show('s-use');hist=['s-use'];history.replaceState({q:'s-use',n:1},'');HREADY=true;resumeOffer();
 })();
 </script>
 </body>
