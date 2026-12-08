@@ -62,6 +62,8 @@ header span{font-size:var(--fs-sm);color:var(--muted)}
 @media print{body:not(.pr)>*{display:none!important}body:not(.pr)::after{content:"هذه الصفحة للعرض على الشاشة فقط. لتفاصيل التسعير اطلب الدراسة الهندسية من صفحة طلبك.";display:block;padding:40px;font:16px sans-serif}}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}.chips li{border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);font-size:var(--fs-body)}
 .lbl{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--s-1)}
+.pays{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.pays li{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);padding:var(--s-3) 0;border-bottom:1px solid var(--line)}.pays small{display:block;color:var(--muted);font-size:var(--fs-sm)}.pays span{text-align:end;white-space:nowrap}
+.nx{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line)}.nx ol{margin:var(--s-2) 0;padding-inline-start:1.3em;display:grid;gap:var(--s-2)}.nx small{color:var(--muted);font-size:var(--fs-sm)}
 .big{font-size:var(--fs-display);font-weight:700;line-height:1.25;margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2);margin:var(--s-4) 0}.two div{background:var(--bg);border-radius:var(--r-sm);padding:var(--s-2) var(--s-4)}.two b{display:block}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:var(--r-sm);padding:var(--s-4);font:600 17px var(--f);cursor:pointer;text-decoration:none;min-height:48px}
@@ -112,7 +114,7 @@ function left(){if(!D.due)return'';var h=Math.round((new Date(D.due)-new Date())
 function steps(){var done=D.steps.filter(function(s){return s.st==='done'}).length;
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>طلبك</h2><small style="color:var(--muted)">'+esc(D.price?'':left())+'</small></div>'
  +'<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+done+'"><i style="width:'+Math.max(8,done*20)+'%"></i></div>'
- +D.steps.map(function(s,i){return '<div class="step '+s.st+'"><span class="dot '+s.st+'" aria-hidden="true">'+(s.st==='done'?'✓':(i+1))+'</span><div><b>'+esc(s.t)+'</b>'+(i===3&&s.st!=='done'?'<small>لا يصلك سعر قبل أن يعتمده المهندس.</small>':'')+'</div></div>'}).join('')+'</div>'}
+ +D.steps.map(function(s,i){return '<div class="step '+s.st+'"><span class="dot '+s.st+'" aria-hidden="true">'+(s.st==='done'?'✓':(i+1))+'</span><div><b>'+esc(s.t)+'</b>'+(i===3&&s.st!=='done'?'<small>لا يصلك سعر قبل أن يعتمده المهندس.</small>':i===0&&D.noDrawings?'<small>يتواصل معك '+esc(D.sales.name)+' لاستلامها، ويبدأ التسعير بعد وصولها.</small>':'')+'</div></div>'}).join('')+'</div>'}
 function who(){return '<div class="who"><span class="av" aria-hidden="true">'+'ط'+'</span><div><small style="color:var(--muted)">تواصل معنا</small><b style="display:block">'+esc(D.sales.name)+'</b></div><a href="https://wa.me/966'+D.sales.phone.slice(1)+'">تواصل</a></div>'}
 function price(){var p=D.price;
  return '<div class="card"><p class="lbl">المبلغ الإجمالي شامل الضريبة</p><p class="big">'+fmt(p.total)+' <span style="font-size:var(--fs-title)">'+SAR+'</span></p><p class="lbl">سعر إجمالي حسب التصميم المعتمد</p>'
@@ -120,9 +122,14 @@ function price(){var p=D.price;
  +'<div class="two">'+(p.months?'<div><small class="lbl">المدة</small><b>'+p.months+(p.months>10?' شهراً':' شهور')+'</b></div>':'')+'<div><small class="lbl">الضمان</small><b>'+esc(p.warranty)+'</b></div></div>'
  +(p.chips.length?'<p class="lbl">يشمل السعر</p><ul class="chips">'+p.chips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
  +(p.excl&&p.excl.length?'<p class="lbl">لا يشمل السعر</p><ul class="chips no">'+p.excl.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')
+ +pays(p)
  +tile(p)
- +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
- +'<p class="err" id="want-m" role="status"></p></div>'+visit()}
+ +'<div style="display:grid;gap:8px;margin-top:24px"><button class="btn red" id="want" aria-describedby="nx">أريد المتابعة مع طاء</button><a class="btn line" href="#files" id="go-files">اطّلع على الملفات الهندسية</a></div>'
+ +'<p class="err" id="want-m" role="status"></p>'
+ +'<div class="nx" id="nx"><p class="lbl">بعد «أريد المتابعة»</p><ol><li>يتواصل معك '+esc(D.sales.name)+' لمناقشة العرض والإجابة عن أسئلتك.</li><li>نراجع معك التفاصيل في مكتبنا أو في موقع مشروعك.</li><li>عند اتفاقنا نوقّع العقد، ثم نبدأ.</li></ol><small>الضغط على الزر لا يلزمك بشيء، ولا تدفع شيئاً الآن.</small></div></div>'+visit()}
+// payment stages: only what the approved estimate states (the server sends none otherwise)
+function pays(p){var a=p.payments||[],n=function(x){return typeof x==='number'&&isFinite(x)};if(!a.length||!a.every(function(x){return x&&x.name&&n(x.amount)&&n(x.pct)}))return'';
+ return '<p class="lbl" style="margin-top:var(--s-6)">مراحل الدفع</p><ol class="pays">'+a.map(function(x){return '<li><div><b>'+esc(x.name)+'</b>'+(x.when?'<small>'+esc(x.when)+'</small>':'')+'</div><span><b>'+fmt(x.amount)+' '+SAR+'</b><small>'+esc(x.pct)+'٪</small></span></li>'}).join('')+'</ol>'}
 function tile(p){var t=p.tile;if(!t||p.expired)return'';var on=t.pick||t.cur;
  return '<div class="tl"><p class="lbl">مستوى البلاط</p><p class="tl-n">السعر محسوب على مستوى «'+esc((t.levels[0]||{}).t)+'». اختر مستوى أعلى إن رغبت، ويتحدث السعر مباشرة.</p><div class="tl-o" role="radiogroup" aria-label="مستوى البلاط">'
  +t.levels.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x.k===on)+'" class="tl-b'+(x.k===on?' on':'')+'" data-k="'+x.k+'"><b>'+esc(x.t)+'</b><small>حتى '+x.cap+' '+SAR+' للمتر</small><span>'+(x.delta?'+ '+fmt(x.delta)+' '+SAR:'المحسوب في السعر')+'</span></button>'}).join('')+'</div>'
@@ -180,7 +187,7 @@ function files(){var o=D.offer;if(!o)return'';
  +'<p class="note">تُخصم رسوم الملفات كاملة من قيمة العقد عند توقيعه معنا.</p><p class="err" id="buy-m" role="status"></p>'
  +(o.pending?'<p class="note">طلبت ملفات بقيمة '+fmt(o.pending.amount)+' '+SAR+'، ويتواصل معك '+esc(D.sales.name)+' لإتمام الدفع.</p>':'')+'</div>'}
 function draw(){document.getElementById('no').textContent='طلب '+D.no;
- var head='<div class="hero"><p class="s">أهلاً '+esc(D.name)+'</p><h1>'+(D.price?'عرضك جاهز':D.steps[4].st==='done'?'عرضك جاهز، ويرسله لك فريق العناية بالعملاء':'وصلتنا مخططاتك، ويعمل مهندسنا عليها الآن')+'</h1><p class="s">'+esc(D.pkg||D.kind)+'</p></div>';
+ var head='<div class="hero"><p class="s">أهلاً '+esc(D.name)+'</p><h1>'+(D.price?'عرضك جاهز':D.steps[4].st==='done'?'عرضك جاهز، ويرسله لك فريق العناية بالعملاء':D.noDrawings?'وصل طلبك، وننتظر مخططاتك':'وصلتنا مخططاتك، ويعمل مهندسنا عليها الآن')+'</h1><p class="s">'+esc(D.pkg||D.kind)+'</p></div>';
  app.innerHTML=head+(D.price?price()+files():steps())+who();
  document.querySelectorAll('.tl-b').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;document.querySelectorAll('.tl-b').forEach(function(x){x.disabled=true});call({op:'tile',k:b.dataset.k}).then(function(j){if(j._s===200){D=j;draw()}else{document.getElementById('tl-m').textContent=j.error||'تعذّر الحفظ';document.querySelectorAll('.tl-b').forEach(function(x){x.disabled=false})}})}});
  var w=document.getElementById('want');if(w)w.onclick=function(){w.disabled=true;call({op:'want'}).then(function(j){document.getElementById('want-m').textContent=j._s===200?'وصل طلبك ✓ يتواصل معك '+D.sales.name+' قريباً':(j.error||'تعذّر الإرسال');if(j._s!==200)w.disabled=false})};
