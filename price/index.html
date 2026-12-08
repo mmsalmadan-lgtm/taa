@@ -220,7 +220,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .tool{max-width:820px;margin:0 auto}
 .steps{display:flex;gap:var(--s-2);margin:0 0 var(--s-8);padding:0;list-style:none}
 .steps li{flex:1;height:4px;border-radius:var(--r-xs);background:var(--line);position:relative}.steps li.on{background:var(--navy)}.steps li.cur{background:var(--primary)}
-.steps li span{position:absolute;top:12px;inset-inline-start:0;font-size:var(--fs-sm);color:var(--muted);line-height:1.4;white-space:nowrap}.steps li.cur span,.steps li.on span{color:var(--text)}
+.steps li span{position:absolute;top:12px;inset-inline-start:0;font-size:var(--fs-sm);color:var(--muted);line-height:1.4;white-space:nowrap}.steps li.cur span,.steps li.on span{color:var(--text)}.steps li.on span::after{content:" ✓"}
 .steps{margin-bottom:var(--s-10)}.stepx{margin:0 0 var(--s-6);font-size:var(--fs-sm);color:var(--muted)}
 .fpk.hl{border-color:var(--navy)}.fpk .sug{margin-inline-start:var(--s-2);background:var(--navy);color:var(--on-dark);border-radius:var(--r-pill);padding:0 var(--s-2);font-size:var(--fs-sm);font-weight:600}
 .sgrp{border:0;margin:0;padding:0;display:grid;gap:var(--s-2)}.sgrp legend{font-weight:600;font-size:var(--fs-body);margin-bottom:var(--s-2);padding:0}
@@ -383,84 +383,86 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 </header>
 <main id="main">
 
-<div class="phead"><div class="wrap"><p class="crumb"><a href="/">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قصيرة، ثم ارفع مخططاتك. نسعّر مشروعك من مخططاته، ويراجع السعر مهندس قبل أن يصلك.</p><ul class="trust"><li>السعر خلال يوم عمل</li><li id="tw">ضمان 10 سنوات</li><li>الطلب مجاني وبلا التزام</li></ul></div></div>
+<div class="phead"><div class="wrap"><p class="crumb"><a href="/">الرئيسية</a> / اطلب عرض سعر</p><h1>اطلب عرض سعر</h1><p>أجب عن أسئلة قليلة وارفع مخططاتك، ونسعّر مشروعك من مخططاته، ويراجع مهندسنا السعر قبل أن يصلك.</p><ul class="trust"><li>السعر خلال يوم عمل</li><li id="tw">ضمان 10 سنوات</li><li>الطلب مجاني ولا يلزمك بشيء</li></ul></div></div>
 <section style="padding-top:var(--s-14)">
   <div class="wrap tool">
-    <ol class="steps" aria-hidden="true"><li class="on"><span>طلبك ✓</span></li><li><span>اختيارك</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
+    <ol class="steps" aria-hidden="true"><li class="cur"><span>مشروعك</span></li><li><span>الباقة</span></li><li><span>بياناتك</span></li><li><span>المخططات</span></li></ol><p class="stepx" id="stepx" aria-live="polite"></p>
 
-    <div class="resume" id="resume" hidden role="region" aria-labelledby="resume-t"><p id="resume-t"><b>عندك طلب لم يكتمل على هذا الجهاز</b><span>إجاباتك محفوظة، تكمل من حيث توقفت.</span></p><div><button class="btn red" type="button" id="resume-go">أكمل من حيث توقفت</button><button class="btn ghost" type="button" id="resume-new">ابدأ من جديد</button></div></div>
+    <div class="resume" id="resume" hidden role="region" aria-labelledby="resume-t"><p id="resume-t"><b>لديك طلب لم يكتمل</b><span>حفظنا إجاباتك، ويمكنك المتابعة من حيث توقفت.</span></p><div><button class="btn red" type="button" id="resume-go">أكمل طلبي</button><button class="btn ghost" type="button" id="resume-new">ابدأ طلباً جديداً</button></div></div>
     <div class="q" id="s-use">
+      <h2>ما نوع مشروعك؟</h2>
       <div class="opts" role="group" aria-label="نوع المشروع">
-        <button class="opt" data-use="home"><b>بيت للسكن</b><span>فيلا أو دور أو بيت لعائلتك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="opt" data-use="home"><b>مشروع سكني</b><span>فيلا أو دور أو بيت لعائلتك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="opt" data-use="commercial"><b>مشروع تجاري</b><span>عمارة أو محلات أو مكاتب.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
     </div>
 
     <div class="q" id="s-have" hidden>
+      <h2>ما العمل الذي تحتاجه؟</h2>
       <div class="opts" role="group" aria-label="نوع العمل">
-        <button class="opt" data-go="land"><b>بناء الهيكل الخرساني (العظم)</b><span>من تجهيز الأرض إلى سترة السطح والسور.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="opt" data-go="finq"><b>أعمال التشطيبات</b><span>كهرباء وسباكة ولياسة وبلاط ودهان وجبس وعزل.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="opt" data-go="land"><b>بناء العظم</b><span>الهيكل الخرساني من تجهيز الأرض حتى سترة السطح والسور.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="opt" data-go="finq"><b>التشطيبات</b><span>الكهرباء والسباكة واللياسة والبلاط والدهان والجبس والعزل.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
     </div>
 
     <div class="q" id="s-strpk" hidden>
-      <h2>أخبرنا عن مشروعك</h2><p>اختر الأقرب لمشروعك، ونقترح عليك الباقة التي تناسبه وتناسب ميزانيتك. ويبقى لك الاختيار.</p>
+      <h2>أخبرنا عن مشروعك</h2><p>اختر الأقرب لمشروعك، ونقترح لك الباقة الأنسب لمشروعك وميزانيتك، والقرار لك.</p>
       <div class="fit">
         <fieldset class="chipq"><legend>موقع المشروع</legend><label><input type="radio" name="pcity" value="الخبر"><span>الخبر</span></label><label><input type="radio" name="pcity" value="الدمام"><span>الدمام</span></label><label><input type="radio" name="pcity" value="الظهران"><span>الظهران</span></label><label><input type="radio" name="pcity" value="القطيف"><span>القطيف</span></label><label><input type="radio" name="pcity" value="سيهات"><span>سيهات</span></label><label><input type="radio" name="pcity" value="صفوى"><span>صفوى</span></label><label><input type="radio" name="pcity" value="تاروت"><span>تاروت</span></label><label><input type="radio" name="pcity" value=""><span>مدينة أخرى</span></label></fieldset>
         <p class="ferr" id="e-pcity"></p>
         <div class="field"><label for="w-phsel" id="l-phood">الحي</label><select id="w-phsel" aria-describedby="e-phood"><option value="">اختر المدينة أولاً</option></select><input id="w-phood" name="phood" autocomplete="address-level3" placeholder="اكتب اسم الحي" aria-label="اسم الحي" aria-describedby="e-phood" hidden><p class="ferr" id="e-phood"></p></div>
-        <div class="sups" id="sups">
-          <p class="sups-h"><b>الموردون الذين تفضّلهم</b><span>للباقات التي يورّد فيها المقاول المواد. اخترنا لك الأشهر لكل مادة. اضغط لتغيّره وترى فرق السعر من أسعار السوق اليومية.</span></p>
-          <details class="sdet"><summary class="ssum"><span class="sl"><small>الحديد</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الحديد</legend><label class="sopt"><input type="radio" name="sp-steel" value="sabic" checked><span class="sn">سابك</span><span class="sd" data-pk="st_sabic"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="watani"><span class="sn">الوطني</span><span class="sd" data-pk="st_watani"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="ittifaq"><span class="sn">الاتفاق</span><span class="sd" data-pk="st_ittifaq"></span></label></fieldset></details>
-          <details class="sdet"><summary class="ssum"><span class="sl"><small>الخرسانة</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الخرسانة</legend><label class="sopt"><input type="radio" name="sp-concrete" value="gulf" checked><span class="sn">الخليج</span><span class="sd" data-pk="c_gulf"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="qanbar"><span class="sn">قنبر</span><span class="sd" data-pk="c_qanbar"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="shalawi"><span class="sn">الشلوي</span><span class="sd" data-pk="c_shalawi"></span></label><label class="sopt haddad" hidden><input type="radio" name="sp-concrete" value="haddad"><span class="sn">الحداد</span><span class="sd" data-pk="c_haddad"></span></label></fieldset></details>
-          <details class="sdet"><summary class="ssum"><span class="sl"><small>الطابوق</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الطابوق</legend><label class="sopt"><input type="radio" name="sp-block" value="manaratain" checked><span class="sn">المنارتين</span><span class="sd" data-pk="b_manaratain"></span></label><label class="sopt"><input type="radio" name="sp-block" value="gulf"><span class="sn">الخليج</span><span class="sd" data-pk="b_gulf"></span></label></fieldset></details>
-          <details class="sdet"><summary class="ssum"><span class="sl"><small>المواسير</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">المواسير</legend><label class="sopt"><input type="radio" name="sp-pipe" value="nibro" checked><span class="sn">نيبرو</span><span class="sd" data-pk="p_nibro"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="bahrain"><span class="sn">البحرين بايب</span><span class="sd" data-pk="p_bahrain"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="agm"><span class="sn">AGM</span><span class="sd" data-pk="p_agm"></span></label></fieldset></details>
-        </div>
         <fieldset class="chipq"><legend>عدد الأدوار</legend>
           <label><input type="radio" name="fl" value="g1a"><span>دور وملحق</span></label><label><input type="radio" name="fl" value="g2"><span>دوران</span></label><label><input type="radio" name="fl" value="g2a" checked><span>دوران وملحق</span></label><label><input type="radio" name="fl" value="g3"><span>ثلاثة أدوار</span></label><label class="biz" hidden><input type="radio" name="fl" value="g4"><span>أربعة أدوار</span></label><label class="biz" hidden><input type="radio" name="fl" value="g5"><span>خمسة أدوار فأكثر</span></label>
         </fieldset>
         <fieldset class="chipq"><legend>مساحة الأرض</legend>
           <label><input type="radio" name="ld" value="l1"><span>أقل من 300 م²</span></label><label><input type="radio" name="ld" value="l2"><span>300 إلى 400 م²</span></label><label><input type="radio" name="ld" value="l3" checked><span>400 إلى 500 م²</span></label><label><input type="radio" name="ld" value="l4"><span>500 إلى 700 م²</span></label><label><input type="radio" name="ld" value="l5"><span>أكثر من 700 م²</span></label>
         </fieldset>
-        <div class="budget"><label for="bud">ميزانيتك للعظم، شاملة الضريبة</label>
+        <div class="budget"><label for="bud">ميزانيتك للعظم (شاملة الضريبة)</label>
           <output id="bud-v" for="bud" aria-hidden="true"></output>
           <input type="range" id="bud" min="1" max="7" step="1" value="5">
           <div class="bud-ends" aria-hidden="true"><span>أقل</span><span>أكثر</span></div>
         </div>
+        <div class="sups" id="sups">
+          <p class="sups-h"><b>الموردون المفضّلون</b><span>في الباقات التي نورّد فيها المواد، اخترنا لك المورّد الأشهر لكل مادة. يمكنك تغييره، وترى فرق السعر حسب أسعار السوق اليوم.</span></p>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الحديد</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الحديد</legend><label class="sopt"><input type="radio" name="sp-steel" value="sabic" checked><span class="sn">سابك</span><span class="sd" data-pk="st_sabic"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="watani"><span class="sn">الوطني</span><span class="sd" data-pk="st_watani"></span></label><label class="sopt"><input type="radio" name="sp-steel" value="ittifaq"><span class="sn">الاتفاق</span><span class="sd" data-pk="st_ittifaq"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الخرسانة</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الخرسانة</legend><label class="sopt"><input type="radio" name="sp-concrete" value="gulf" checked><span class="sn">الخليج</span><span class="sd" data-pk="c_gulf"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="qanbar"><span class="sn">قنبر</span><span class="sd" data-pk="c_qanbar"></span></label><label class="sopt"><input type="radio" name="sp-concrete" value="shalawi"><span class="sn">الشلوي</span><span class="sd" data-pk="c_shalawi"></span></label><label class="sopt haddad" hidden><input type="radio" name="sp-concrete" value="haddad"><span class="sn">الحداد</span><span class="sd" data-pk="c_haddad"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>الطابوق</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">الطابوق</legend><label class="sopt"><input type="radio" name="sp-block" value="manaratain" checked><span class="sn">المنارتين</span><span class="sd" data-pk="b_manaratain"></span></label><label class="sopt"><input type="radio" name="sp-block" value="gulf"><span class="sn">الخليج</span><span class="sd" data-pk="b_gulf"></span></label></fieldset></details>
+          <details class="sdet"><summary class="ssum"><span class="sl"><small>المواسير</small><b class="sv"></b></span><span class="sp"></span></summary><fieldset class="sgrp"><legend class="sr">المواسير</legend><label class="sopt"><input type="radio" name="sp-pipe" value="nibro" checked><span class="sn">نيبرو</span><span class="sd" data-pk="p_nibro"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="bahrain"><span class="sn">البحرين بايب</span><span class="sd" data-pk="p_bahrain"></span></label><label class="sopt"><input type="radio" name="sp-pipe" value="agm"><span class="sn">AGM</span><span class="sd" data-pk="p_agm"></span></label></fieldset></details>
+        </div>
       </div>
-      <button class="btn red" type="button" data-go="spk" style="justify-content:center;width:100%">اعرض الباقات المناسبة</button>
+      <button class="btn red" type="button" data-go="spk" style="justify-content:center;width:100%">اعرض الباقات المقترحة</button>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-spk" hidden>
-      <h2>باقات العظم</h2><p>رتّبناها حسب مشروعك وميزانيتك، ويبقى لك الاختيار.</p>
+      <h2>باقات العظم</h2><p>رتّبناها حسب مشروعك وميزانيتك، والقرار لك.</p>
       <div class="rec-why"><p id="rec-why" aria-live="polite"></p><button class="btn ghost" type="button" data-go="p1" id="rec-p1" hidden>التنفيذ والإدارة بدون مواد</button></div>
-      <button class="cmpb" type="button" data-cmp="str">أي باقة تناسبني؟ قارن <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتين</span></button>
+      <button class="cmpb" type="button" data-cmp="str">أي باقة تناسبني؟ قارن بين <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتين</span></button>
       <div class="fpks">
-        <div class="fpk" data-pk="p1"><small>الباقة الأولى<span class="fitb"></span></small><h3>التنفيذ والإدارة</h3><p class="ad">تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع.</p>
-          <ul class="ticks"><li>أنت تورّد المواد بنفسك</li><li>حصر كميات كل مرحلة قبل بدئها لتشتري بنفسك</li></ul>
-          <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>حصر كميات كل مرحلة قبل بدئها، لتشتري المواد بنفسك</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: الحديد والخرسانة والطابوق (يوردها المالك)، وتجهيز الأرض، وإسناد جوانب الحفر، وماء الموقع وكهرباؤه والحراسة.</p></details>
+        <div class="fpk" data-pk="p1"><small>الباقة الأولى<span class="fitb"></span></small><h3>التنفيذ والإدارة</h3><p class="ad">تشتري المواد بنفسك، ونحن ننفّذ وندير الموقع.</p>
+          <ul class="ticks"><li>المواد عليك</li><li>نسلّمك كميات كل مرحلة قبل بدئها لتشتري ما يلزم</li></ul>
+          <details class="more"><summary>تفاصيل الباقة كاملة</summary><ul class="ticks"><li>حصر كميات كل مرحلة قبل بدئها، لتشتري المواد بنفسك</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا في الموقع تتابع منها سير العمل</li><li>فحص الحديد والشدّة واعتمادها من الاستشاري والتأمين قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: الحديد والخرسانة والطابوق (يورّدها المالك)، وتجهيز الأرض، وتدعيم جوانب الحفر، وماء الموقع وكهرباؤه، والحراسة.</p></details>
           <button class="btn red" type="button" data-go="p1">اختر هذه الباقة</button></div>
-        <div class="fpk" data-pk="p2"><small>الباقة الثانية<span class="fitb"></span></small><h3>التنفيذ والتوريد والإدارة</h3><p class="ad">يورّد المقاول المواد وينفّذ ويدير الموقع في عقد واحد.</p>
-          <ul class="ticks"><li>المقاول يورّد كل المواد</li><li class="aj">إسناد جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li class="gn">الهيكل الخرساني كاملاً من القواعد</li><li class="gn">السور المؤقت ولوحة المشروع من أول يوم</li></ul>
-          <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">إسناد جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: تجهيز الأرض (الحفر والإحلال والدفان)<span class="gn">، وإسناد جوانب الحفر، وماء الموقع وكهرباؤه والحراسة</span>.</p></details>
+        <div class="fpk" data-pk="p2"><small>الباقة الثانية<span class="fitb"></span></small><h3>التنفيذ والتوريد والإدارة</h3><p class="ad">نورّد المواد وننفّذ وندير الموقع، في عقد واحد.</p>
+          <ul class="ticks"><li>نورّد لك كل المواد</li><li class="aj">تدعيم جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li class="gn">الهيكل الخرساني كاملاً من القواعد</li><li class="gn">السور المؤقت ولوحة المشروع من أول يوم</li></ul>
+          <details class="more"><summary>تفاصيل الباقة كاملة</summary><ul class="ticks"><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">تدعيم جوانب الحفر</li><li class="aj">ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا في الموقع تتابع منها سير العمل</li><li>فحص الحديد والشدّة واعتمادها من الاستشاري والتأمين قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex">غير مشمول: تجهيز الأرض (الحفر والإحلال والدفان)<span class="gn">، وتدعيم جوانب الحفر، وماء الموقع وكهرباؤه والحراسة</span>.</p></details>
           <button class="btn red" type="button" data-go="p2">اختر هذه الباقة</button></div>
-        <div class="fpk" data-pk="p3"><small>الباقة الثالثة<span class="fitb"></span></small><h3>تجهيز الأرض والتنفيذ والتوريد والإدارة</h3><p class="ad">يجهّز المقاول الأرض، ثم يورّد المواد وينفّذ ويدير الموقع.</p>
+        <div class="fpk" data-pk="p3"><small>الباقة الثالثة<span class="fitb"></span></small><h3>تجهيز الأرض والتنفيذ والتوريد والإدارة</h3><p class="ad">نجهّز الأرض، ثم نورّد المواد وننفّذ وندير الموقع.</p>
           <ul class="ticks"><li>كل ما في الباقة الثانية</li><li>الحفر والإحلال والدفان</li><li>دفان الحوش</li></ul>
-          <details class="more"><summary>كل تفاصيل الباقة</summary><ul class="ticks"><li>الحفر</li><li>الإحلال والدفان داخل المبنى وحول القواعد</li><li>دفان الحوش</li><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">إسناد جوانب الحفر</li><li>ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا للموقع تتابع منها العمل</li><li>اعتماد الاستشاري والتأمين على الحديد والشدّة قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex gn">غير مشمول: إسناد جوانب الحفر (يُسعّر عند الحاجة).</p></details>
+          <details class="more"><summary>تفاصيل الباقة كاملة</summary><ul class="ticks"><li>الحفر</li><li>الإحلال والدفان داخل المبنى وحول القواعد</li><li>دفان الحوش</li><li>توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق</li><li class="aj">تدعيم جوانب الحفر</li><li>ماء الموقع وكهرباؤه والحراسة</li><li>الهيكل الخرساني كاملاً: القواعد والرقاب والميد والأعمدة والأسقف والدرج</li><li>الطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية</li><li>السور الدائم والوارش وسترة السطح</li><li>سباكة وكهرباء العظم</li><li>المسامير والشنبر والفواصل وسلك الربط</li><li>السور المؤقت ولوحة المشروع من أول يوم</li><li>كاميرا في الموقع تتابع منها سير العمل</li><li>فحص الحديد والشدّة واعتمادها من الاستشاري والتأمين قبل كل صبة</li><li>ضمان 10 سنوات حسب كود البناء السعودي</li></ul><p class="ex gn">غير مشمول: تدعيم جوانب الحفر (نسعّره عند الحاجة).</p></details>
           <button class="btn red" type="button" data-go="p3">اختر هذه الباقة</button></div>
       </div>
-      <fieldset class="xtra" id="xtra"><legend>أعمال تضيفها لباقتك <span>اختياري</span></legend><p>غير مشمولة في الباقة. اختر ما تريد أن يتولاه المقاول، ويُسعّر مع عرضك.</p>
-        <label><input type="checkbox" name="xt" value="dig"><span>الحفر والإحلال والدفان</span></label><label><input type="checkbox" name="xt" value="shore"><span>إسناد جوانب الحفر</span></label><label><input type="checkbox" name="xt" value="util"><span>ماء الموقع وكهرباؤه</span></label><label><input type="checkbox" name="xt" value="guard"><span>حراسة الموقع</span></label></fieldset>
-      <p class="fnote">وفي <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتين</span>: الهيكل الخرساني كاملاً، والطابوق، والسور الدائم والوارش، وسباكة وكهرباء العظم، وكاميرا للموقع، وضمان 10 سنوات.</p><p class="fnote">ولا يشمل السعر في كل الباقات: عزل الممبرين، والرسوم الحكومية، ورسوم شركتي الماء والكهرباء.</p>
+      <fieldset class="xtra" id="xtra"><legend>أعمال إضافية <span>اختياري</span></legend><p>غير مشمولة في الباقة. اختر ما تريدنا أن نتولاه، ونسعّره لك مع العرض.</p>
+        <label><input type="checkbox" name="xt" value="dig"><span>الحفر والإحلال والدفان</span></label><label><input type="checkbox" name="xt" value="shore"><span>تدعيم جوانب الحفر</span></label><label><input type="checkbox" name="xt" value="util"><span>ماء الموقع وكهرباؤه</span></label><label><input type="checkbox" name="xt" value="guard"><span>حراسة الموقع</span></label></fieldset>
+      <p class="fnote">وتشمل <span class="aj3">الباقات الثلاث</span><span class="gn3">الباقتان</span>: الهيكل الخرساني كاملاً، والطابوق، والسور الدائم والوارش، وسباكة وكهرباء العظم، وكاميرا في الموقع، وضمان 10 سنوات.</p><p class="fnote">ولا تشمل أي باقة: عزل الممبرين، والرسوم الحكومية، ورسوم شركتي الماء والكهرباء.</p>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-fin" hidden>
-      <h2>كيف تريد التشطيب؟</h2><p>تشطيب المبنى كاملاً، أو بنود محددة فقط.</p>
+      <h2>كيف تريد التشطيب؟</h2><p>تشطيب المبنى كاملاً، أو بنود محددة منه.</p>
       <div class="opts">
-        <button class="opt" data-go="finpk"><b>التشطيب الكامل مع المواد</b><span>خمس باقات تختار منها، تشمل المواد والتنفيذ والإدارة.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="opt" data-go="fin"><b>التشطيب الكامل بدون مواد</b><span>مصنعية فقط: التنفيذ والإدارة، والمواد من المالك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="opt" data-go="finpk"><b>التشطيب الكامل مع المواد</b><span>خمس باقات تشمل المواد والتنفيذ والإدارة، وتختار منها ما يناسبك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="opt" data-go="fin"><b>التشطيب الكامل بدون مواد</b><span>مصنعية فقط: ننفّذ وندير، والمواد عليك.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="opt" data-go="items"><b>بنود محددة</b><span>بند واحد أو أكثر، مع المواد أو بدونها.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
       <button class="back" data-back>رجوع</button>
@@ -478,71 +480,71 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
         <label><input type="checkbox" value="insul"><span>العزل</span></label>
       </div>
       <fieldset class="matq"><legend>من يورّد المواد؟</legend>
-        <label><input type="radio" name="mat" value="company"><span>المقاول يورّدها</span></label>
-        <label><input type="radio" name="mat" value="owner"><span>أنا أورّدها (مصنعية فقط)</span></label>
+        <label><input type="radio" name="mat" value="company"><span>نورّدها نحن</span></label>
+        <label><input type="radio" name="mat" value="owner"><span>أورّدها بنفسي (مصنعية فقط)</span></label>
       </fieldset>
       <p class="err" id="items-err" role="alert"></p>
-      <button class="btn red" type="button" id="items-go" style="justify-content:center;width:100%">متابعة</button>
+      <button class="btn red" type="button" id="items-go" style="justify-content:center;width:100%">التالي</button>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-finpk" hidden>
-      <h2>اختر باقة التشطيب</h2><p>الباقات الخمس تشمل المواد والتنفيذ والإدارة. كل باقة تشمل ما في التي قبلها وتضيف عليها.</p>
-      <button class="cmpb" type="button" data-cmp="fin">أي باقة تناسبني؟ قارن الباقات الخمس</button>
+      <h2>اختر باقة التشطيب</h2><p>الباقات الخمس تشمل المواد والتنفيذ والإدارة، وكل باقة تضم ما قبلها وتزيد عليه.</p>
+      <button class="cmpb" type="button" data-cmp="fin">أي باقة تناسبني؟ قارن بين الباقات الخمس</button>
       <div class="fpks">
         <div class="fpk"><h3>الباقة الأساسية</h3>
           <ul class="ticks"><li>الكهرباء والسباكة بالمواد</li><li>اللياسة والدهان والجبس بالمواد</li><li>العزل بالمواد</li><li>تركيب البلاط مع مواد التسوية</li></ul>
-          <p class="ex">غير مشمول: البلاط واللاصق والترويب (يوفرها المالك).</p>
+          <p class="ex">غير مشمول: البلاط واللاصق والترويب (يوفّرها المالك).</p>
           <button class="btn red" type="button" data-go="f1">اختر الباقة الأساسية</button></div>
-        <div class="fpk"><h3>الباقة المتقدمة</h3><p class="ad">كل ما في الأساسية، وتضيف:</p>
+        <div class="fpk"><h3>الباقة المتقدمة</h3><p class="ad">كل ما في الأساسية، ويُضاف إليها:</p>
           <ul class="ticks"><li>مواد البلاط الداخلي والدرج</li><li>الأبواب الداخلية</li><li>النوافذ</li><li>ماء الموقع وكهرباؤه</li></ul>
           <button class="btn red" type="button" data-go="f2">اختر الباقة المتقدمة</button></div>
-        <div class="fpk"><h3>الباقة المتميزة</h3><p class="ad">كل ما في المتقدمة، وتضيف:</p>
+        <div class="fpk"><h3>الباقة المتميزة</h3><p class="ad">كل ما في المتقدمة، ويُضاف إليها:</p>
           <ul class="ticks"><li>مواد البلاط الخارجي</li><li>الأبواب الخارجية والبوابات</li></ul>
           <button class="btn red" type="button" data-go="f3">اختر الباقة المتميزة</button></div>
-        <div class="fpk"><h3>الباقة الفاخرة</h3><p class="ad">كل ما في المتميزة، وتضيف:</p>
+        <div class="fpk"><h3>الباقة الفاخرة</h3><p class="ad">كل ما في المتميزة، ويُضاف إليها:</p>
           <ul class="ticks"><li>المطابخ</li><li>أنظمة التيار الخفيف</li><li>التجهيزات الداخلية</li><li>الأعمال الخارجية</li></ul>
           <button class="btn red" type="button" data-go="f4">اختر الباقة الفاخرة</button></div>
-        <div class="fpk"><h3>الباقة الشاملة</h3><p class="ad">كل ما في الفاخرة، وتضيف:</p>
+        <div class="fpk"><h3>الباقة الشاملة</h3><p class="ad">كل ما في الفاخرة، ويُضاف إليها:</p>
           <ul class="ticks"><li>المصعد</li><li>أعمال الديكور</li><li>المسبح إن وُجد في المخططات</li></ul>
           <button class="btn red" type="button" data-go="f5">اختر الباقة الشاملة</button></div>
       </div>
-      <p class="fnote">التكييف غير مشمول في الباقات، ويُضاف عند الطلب. ستصلك تفاصيل الباقة ومواصفات موادها مع عرض السعر.</p>
+      <p class="fnote">التكييف غير مشمول في الباقات، ونضيفه عند الطلب. وتصلك تفاصيل الباقة ومواصفات موادها مع عرض السعر.</p>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-finfit" hidden>
-      <h2>أخبرنا عن مشروعك</h2><p>إجابات قصيرة تساعد المهندس على تسعير مشروعك بدقة.</p>
+      <h2>أخبرنا عن مشروعك</h2><p>أسئلة قصيرة تساعد مهندسنا على تسعير مشروعك بدقة.</p>
       <div class="fit">
-        <fieldset class="chipq" id="fq-state" aria-describedby="e-fa-state"><legend>حالة المبنى</legend><label><input type="radio" name="fa-state" value="str"><span>العظم جارٍ</span></label><label><input type="radio" name="fa-state" value="done"><span>العظم منتهٍ</span></label><label><input type="radio" name="fa-state" value="old"><span>مبنى قائم يحتاج تشطيباً أو ترميماً</span></label></fieldset>
+        <fieldset class="chipq" id="fq-state" aria-describedby="e-fa-state"><legend>حالة المبنى</legend><label><input type="radio" name="fa-state" value="str"><span>العظم قيد التنفيذ</span></label><label><input type="radio" name="fa-state" value="done"><span>العظم مكتمل</span></label><label><input type="radio" name="fa-state" value="old"><span>مبنى قائم يحتاج تشطيباً أو ترميماً</span></label></fieldset>
         <p class="ferr" id="e-fa-state" role="alert"></p>
         <fieldset class="chipq" id="fq-floors" aria-describedby="e-fa-floors"><legend>عدد الأدوار</legend><label><input type="radio" name="fa-floors" value="g1"><span>دور واحد</span></label><label><input type="radio" name="fa-floors" value="g1a"><span>دور وملحق</span></label><label><input type="radio" name="fa-floors" value="g2"><span>دوران</span></label><label><input type="radio" name="fa-floors" value="g2a"><span>دوران وملحق</span></label><label><input type="radio" name="fa-floors" value="g3"><span>ثلاثة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g4"><span>أربعة أدوار</span></label><label class=biz><input type="radio" name="fa-floors" value="g5"><span>خمسة أدوار فأكثر</span></label></fieldset>
         <p class="ferr" id="e-fa-floors" role="alert"></p>
-        <fieldset class="chipq" id="fq-area" aria-describedby="e-fa-area"><legend>مسطح البناء التقريبي</legend><label><input type="radio" name="fa-area" value="a1"><span>أقل من 300 م²</span></label><label><input type="radio" name="fa-area" value="a2"><span>300 إلى 500 م²</span></label><label><input type="radio" name="fa-area" value="a3"><span>500 إلى 700 م²</span></label><label><input type="radio" name="fa-area" value="a4"><span>700 إلى 1000 م²</span></label><label><input type="radio" name="fa-area" value="a5"><span>أكثر من 1000 م²</span></label></fieldset>
+        <fieldset class="chipq" id="fq-area" aria-describedby="e-fa-area"><legend>مساحة البناء التقريبية</legend><label><input type="radio" name="fa-area" value="a1"><span>أقل من 300 م²</span></label><label><input type="radio" name="fa-area" value="a2"><span>300 إلى 500 م²</span></label><label><input type="radio" name="fa-area" value="a3"><span>500 إلى 700 م²</span></label><label><input type="radio" name="fa-area" value="a4"><span>700 إلى 1000 م²</span></label><label><input type="radio" name="fa-area" value="a5"><span>أكثر من 1000 م²</span></label></fieldset>
         <p class="ferr" id="e-fa-area" role="alert"></p>
         <fieldset class="chipq" id="fq-when" aria-describedby="e-fa-when"><legend>متى تريد البدء؟</legend><label><input type="radio" name="fa-when" value="now"><span>فوراً</span></label><label><input type="radio" name="fa-when" value="m1"><span>خلال شهر</span></label><label><input type="radio" name="fa-when" value="m3"><span>خلال 1 إلى 3 أشهر</span></label><label><input type="radio" name="fa-when" value="later"><span>بعد 3 أشهر</span></label></fieldset>
         <p class="ferr" id="e-fa-when" role="alert"></p>
-        <details class="fopt" id="fq-opt"><summary>تفاصيل اختيارية تساعد المهندس<span>الغرف، دورات المياه، وغيرها</span></summary>
+        <details class="fopt" id="fq-opt"><summary>تفاصيل اختيارية تساعد مهندسنا<span>الغرف ودورات المياه وغيرها</span></summary>
         <fieldset class="chipq" id="fq-rooms"><legend>عدد الغرف <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-rooms" value="r1"><span>3 أو أقل</span></label><label><input type="radio" name="fa-rooms" value="r2"><span>4 إلى 5</span></label><label><input type="radio" name="fa-rooms" value="r3"><span>6 إلى 7</span></label><label><input type="radio" name="fa-rooms" value="r4"><span>8 فأكثر</span></label></fieldset>
         <fieldset class="chipq" id="fq-baths"><legend>عدد دورات المياه <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-baths" value="w1"><span>2 أو أقل</span></label><label><input type="radio" name="fa-baths" value="w2"><span>3 إلى 4</span></label><label><input type="radio" name="fa-baths" value="w3"><span>5 إلى 6</span></label><label><input type="radio" name="fa-baths" value="w4"><span>7 فأكثر</span></label></fieldset>
-        <fieldset class="chipq" id="fq-tile" hidden><legend>ميزانيتك لمتر البلاط (المادة فقط) <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-tile" value="t1"><span>أقل من 40 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t2"><span>40 إلى 70 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t3"><span>70 إلى 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t4"><span>أكثر من 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t0"><span>لم أحدد بعد</span></label></fieldset>
+        <fieldset class="chipq" id="fq-tile" hidden><legend>ميزانيتك لسعر متر البلاط (المادة فقط) <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-tile" value="t1"><span>أقل من 40 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t2"><span>40 إلى 70 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t3"><span>70 إلى 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t4"><span>أكثر من 100 <span class="sar">⃁</span></span></label><label><input type="radio" name="fa-tile" value="t0"><span>لم أحدد بعد</span></label></fieldset>
         <fieldset class="chipq" id="fq-gypsum" hidden><legend>أين تريد الجبس؟ <span class="opt-l">اختياري</span></legend><label><input type="radio" name="fa-gypsum" value="all"><span>في كل البيت</span></label><label><input type="radio" name="fa-gypsum" value="some"><span>في المجالس والصالات فقط</span></label><label><input type="radio" name="fa-gypsum" value="none"><span>بدون جبس</span></label><label><input type="radio" name="fa-gypsum" value="t0"><span>لم أحدد بعد</span></label></fieldset>
-        <fieldset class="xtra" id="fq-add" hidden><legend>أعمال تريد تسعيرها معنا أيضاً <span>اختياري</span></legend><p>غير مشمولة في اختيارك. تُسعّر لك منفصلة.</p>
+        <fieldset class="xtra" id="fq-add" hidden><legend>أعمال أخرى تريد تسعيرها معنا <span>اختياري</span></legend><p>ليست ضمن اختيارك، ونسعّرها لك منفصلة.</p>
           <label data-x="ac"><input type="checkbox" name="fa-add" value="ac"><span>التكييف</span></label><label data-x="kitchen"><input type="checkbox" name="fa-add" value="kitchen"><span>المطابخ</span></label><label data-x="lc"><input type="checkbox" name="fa-add" value="lc"><span>الكاميرات والإنتركم</span></label><label data-x="garden"><input type="checkbox" name="fa-add" value="garden"><span>تنسيق الحديقة</span></label><label data-x="lift"><input type="checkbox" name="fa-add" value="lift"><span>المصعد</span></label></fieldset>
         </details>
       </div>
-      <button class="btn red" type="button" id="finfit-go" style="justify-content:center;width:100%">متابعة</button>
+      <button class="btn red" type="button" id="finfit-go" style="justify-content:center;width:100%">التالي</button>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-info" hidden>
       <div class="sumc"><div class="sumh"><div><small>طلبك</small><h3 id="rec-t"></h3></div><button class="chg" type="button" data-back>تغيير</button></div><ul class="sumchips" id="rec-l"></ul></div>
       <form class="ask" id="info" novalidate>
-        <div class="askh"><h3>بيانات التواصل</h3><p>لنرسل لك السعر ورابطاً تتابع فيه طلبك.</p></div>
+        <div class="askh"><h3>بيانات التواصل</h3><p>لنرسل لك السعر، ورابطاً تتابع منه طلبك.</p></div>
         <div class="two-f"><div class="field"><label for="w-name">الاسم</label><input id="w-name" name="name" autocomplete="given-name" aria-describedby="e-name" required><p class="ferr" id="e-name"></p></div><div class="field"><label for="w-fam">اسم العائلة</label><input id="w-fam" name="fam" autocomplete="family-name" aria-describedby="e-fam" required><p class="ferr" id="e-fam"></p></div></div>
         <div class="field"><label for="w-phone">رقم الجوال</label>
           <div class="tel" dir="ltr"><span aria-hidden="true">+966</span><input id="w-phone" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" maxlength="12" aria-describedby="h-phone e-phone" required></div>
-          <p class="hint" id="h-phone">نتواصل معك عبر واتساب على هذا الرقم.</p><p class="ferr" id="e-phone"></p></div>
+          <p class="hint" id="h-phone">نتواصل معك على واتساب عبر هذا الرقم.</p><p class="ferr" id="e-phone"></p></div>
         <fieldset class="field chipq"><legend>موقع المشروع</legend>
           <label><input type="radio" name="city" value="الخبر"><span>الخبر</span></label><label><input type="radio" name="city" value="الدمام"><span>الدمام</span></label><label><input type="radio" name="city" value="الظهران"><span>الظهران</span></label><label><input type="radio" name="city" value="القطيف"><span>القطيف</span></label><label><input type="radio" name="city" value="سيهات"><span>سيهات</span></label><label><input type="radio" name="city" value="صفوى"><span>صفوى</span></label><label><input type="radio" name="city" value="تاروت"><span>تاروت</span></label><label><input type="radio" name="city" value=""><span>مدينة أخرى</span></label>
         </fieldset>
@@ -551,32 +553,32 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
         <div class="hp" aria-hidden="true"><label>اتركه فارغاً<input name="hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="info-err" role="alert"></p>
         <button class="btn red" type="submit" style="justify-content:center">التالي: رفع المخططات</button>
-        <ol class="next"><li>ترفع مخططاتك</li><li>يراجعها المهندس ويسعّر مشروعك</li><li>يصلك السعر خلال يوم عمل</li></ol>
-        <p class="fine">نستخدم بياناتك للتواصل بخصوص طلبك فقط. <a href="/#privacy">الخصوصية</a></p>
+        <ol class="next"><li>ترفع مخططاتك</li><li>يراجعها مهندسنا ويسعّر مشروعك</li><li>يصلك السعر خلال يوم عمل</li></ol>
+        <p class="fine">نستخدم بياناتك للتواصل معك بشأن طلبك فقط. <a href="/#privacy">الخصوصية</a></p>
       </form>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q" id="s-files" hidden>
-      <h2>ارفع المخططات</h2><p>ملف لكل مخطط: PDF أو DWG أو صورة، حتى 15 ميجا للملف.</p>
+      <h2>ارفع المخططات</h2><p>ارفع كل مخطط في ملف: PDF أو DWG أو صورة، بحد أقصى 15 ميجا للملف.</p>
       <div class="cnt"><b id="cnt"></b><span class="bar2"><i id="cnt-bar"></i></span></div>
       <ul class="slots" id="slots"></ul>
       <p class="err" id="files-err" role="alert"></p>
       <button class="btn red" id="send" type="button" style="justify-content:center;width:100%" disabled>أرسل الطلب</button>
       <p class="fine" id="send-h" style="margin-top:var(--s-2)"></p>
-      <p class="fine" style="margin-top:var(--s-2)">ما ليس عندك الآن أرسله لاحقاً على واتساب، ونكمل التسعير بما وصلنا.</p>
+      <p class="fine" style="margin-top:var(--s-2)">وما ليس عندك الآن أرسله لاحقاً على واتساب، ونبدأ التسعير بما وصلنا.</p>
       <button class="back" data-back>رجوع</button>
     </div>
 
     <div class="q done" id="s-done" hidden>
-      <p class="big">وصل طلبك، شكراً لك.</p>
+      <p class="big">شكراً لك، وصلنا طلبك.</p>
       <p>رقم طلبك</p><span class="no" id="done-no"></span>
-      <ol class="nextd"><li><b>يراجع المهندس مخططاتك</b><span>يبدأ اليوم في أيام العمل</span></li><li><b>يتواصل معك فريق العناية بالعملاء بالسعر</b><span id="done-when">خلال يوم عمل</span></li><li><b>تجد السعر في صفحة طلبك</b><span>مع خطوات طلبك أولاً بأول</span></li></ol>
+      <ol class="nextd"><li><b>يراجع مهندسنا مخططاتك</b><span>نبدأ في أول يوم عمل</span></li><li><b>تتواصل معك خدمة العملاء بالسعر</b><span id="done-when">خلال يوم عمل</span></li><li><b>وتجد السعر في صفحة طلبك</b><span>مع كل خطوة أولاً بأول</span></li></ol>
       <p id="done-t" style="color:var(--muted);max-width:34em;margin:0 auto var(--s-6)"></p>
       <a class="btn red" id="done-track" href="#" hidden style="margin:0 var(--s-2) var(--s-2)">تابع طلبك</a><a class="btn ghost" href="/">العودة للرئيسية</a>
     </div>
     <dialog class="cmpd" id="cmpd" aria-labelledby="cmpd-t"><div class="cmpd-in"><div class="cmpd-h"><div><h3 id="cmpd-t"></h3><p id="cmpd-s"></p></div><button class="cmpx" type="button" id="cmpd-x" aria-label="إغلاق المقارنة">إغلاق</button></div><div class="cmpw"><table class="cmpt" id="cmpd-tb"></table></div><p class="cmpc" id="cmpd-c"></p></div></dialog>
-    <div class="cfg" id="cfg" hidden><div class="cfg-in"><div class="cfg-l" id="cfg-l"></div><a class="cfg-h" id="cfg-h" href="https://wa.me/966573763445" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><span>مساعدة</span></a></div></div>
+    <div class="cfg" id="cfg" hidden><div class="cfg-in"><div class="cfg-l" id="cfg-l"></div><a class="cfg-h" id="cfg-h" href="https://wa.me/966573763445" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><span>تواصل معنا</span></a></div></div>
   </div>
 </section>
 
@@ -625,13 +627,13 @@ function hoodSync(){var pc=document.querySelector('[name=pcity]:checked'),sl=$('
  sl.hidden=false;$('l-phood').textContent='الحي';$('l-phood').htmlFor='w-phsel';var o=sl.value==='_o';tx.hidden=!o;tx.placeholder='اكتب اسم الحي';if(!o)tx.value=sl.value}
 document.querySelectorAll('[name=pcity]').forEach(function(r){r.addEventListener('change',hoodSync)});
 document.getElementById('w-phsel').addEventListener('change',function(){hoodSync();fitCalc();if(this.value==='_o')$('w-phood').focus()});
-var XT={dig:'الحفر والإحلال والدفان',shore:'إسناد جوانب الحفر',util:'ماء الموقع وكهرباؤه',guard:'حراسة الموقع'};function EXS(){return AJ?[]:[].slice.call(document.querySelectorAll('#xtra input:checked')).map(function(i){return i.value})}
-var AJ=false,SHR='إسناد جوانب الحفر وماء الموقع وكهرباؤه والحراسة';
-function segSet(h){AJ=/[أاإآ]\s*جيال|ajyal/i.test(h||'');PK.p2.l=AJ?['المقاول يورّد المواد وينفّذ',SHR,'يبدأ من القواعد']:['المقاول يورّد المواد وينفّذ','يبدأ من القواعد'];document.querySelector('.fpks').classList.toggle('ajyal',AJ);$('s-spk').classList.toggle('ajyal-s',AJ);document.querySelector('.fpk[data-pk=p3]').style.display=AJ?'':'none';WHY.p1=AJ?WHY1[0]:WHY1[1]}
-var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بنفسك','المقاول ينفّذ ويدير الموقع','حصر كميات كل مرحلة قبل بدئها'],need:['arch','str']},
- p2:{t:'التنفيذ والتوريد والإدارة',l:['المقاول يورّد المواد وينفّذ',SHR,'يبدأ من القواعد'],need:['arch','str','soil']},
- p3:{t:'تجهيز الأرض والتنفيذ والتوريد والإدارة',l:['الحفر والإحلال والدفان','المقاول يورّد المواد وينفّذ',SHR],need:['arch','str','soil']},
- fin:{t:'التشطيب الكامل — مصنعية',l:['التنفيذ والإدارة','المواد من المالك','المصنعية بالمتر المربع أو بالنقطة'],need:['arch']},
+var XT={dig:'الحفر والإحلال والدفان',shore:'تدعيم جوانب الحفر',util:'ماء الموقع وكهرباؤه',guard:'حراسة الموقع'};function EXS(){return AJ?[]:[].slice.call(document.querySelectorAll('#xtra input:checked')).map(function(i){return i.value})}
+var AJ=false,SHR='تدعيم جوانب الحفر وماء الموقع وكهرباؤه والحراسة';
+function segSet(h){AJ=/[أاإآ]\s*جيال|ajyal/i.test(h||'');PK.p2.l=AJ?['نورّد المواد وننفّذ',SHR,'يبدأ من القواعد']:['نورّد المواد وننفّذ','يبدأ من القواعد'];document.querySelector('.fpks').classList.toggle('ajyal',AJ);$('s-spk').classList.toggle('ajyal-s',AJ);document.querySelector('.fpk[data-pk=p3]').style.display=AJ?'':'none';WHY.p1=AJ?WHY1[0]:WHY1[1]}
+var PK={p1:{t:'التنفيذ والإدارة',l:['المواد عليك','ننفّذ وندير الموقع','نسلّمك كميات كل مرحلة قبل بدئها'],need:['arch','str']},
+ p2:{t:'التنفيذ والتوريد والإدارة',l:['نورّد المواد وننفّذ',SHR,'يبدأ من القواعد'],need:['arch','str','soil']},
+ p3:{t:'تجهيز الأرض والتنفيذ والتوريد والإدارة',l:['الحفر والإحلال والدفان','نورّد المواد وننفّذ',SHR],need:['arch','str','soil']},
+ fin:{t:'التشطيب الكامل — مصنعية',l:['التنفيذ والإدارة','المواد عليك','المصنعية بالمتر المربع أو بالنقطة'],need:['arch']},
  fi:{t:'بنود تشطيب محددة',l:[],need:['arch']},
  f1:{t:'التشطيب — الباقة الأساسية',l:['الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد','تركيب البلاط مع مواد التسوية','البلاط واللاصق والترويب يوفرها المالك'],need:['arch']},
  f2:{t:'التشطيب — الباقة المتقدمة',l:['كل ما في الأساسية','مواد البلاط الداخلي والدرج','الأبواب الداخلية والنوافذ، وماء الموقع وكهرباؤه'],need:['arch']},
@@ -641,8 +643,8 @@ var PK={p1:{t:'التنفيذ والإدارة',l:['تورّد المواد بن
 var DOC={arch:'المخطط المعماري',str:'المخطط الإنشائي',archstr:'المعماري والإنشائي معاً',soil:'تقرير فحص التربة',elec:'مخطط الكهرباء',plumb:'مخطط السباكة',photos:'صور الموقع',other:'ملف آخر'};
 var LOAD=Math.random().toString(36).slice(2),SENDING=false,HREADY=false,steps=[].slice.call(document.querySelectorAll('.steps li')),hist=[],pkg=null,token=null,no=null,files=[];
 var $=function(id){return document.getElementById(id)};
-var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-spk':0,'s-fin':0,'s-finpk':0,'s-items':0,'s-finfit':0,'s-info':1,'s-files':2,'s-done':3};
-function show(id,push,pop){if(push!==false&&!pop&&HREADY)history.pushState({q:id,n:hist.length+1,L:LOAD},'');if(HREADY)$('resume').hidden=true;var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<=k||k===3?'on':i===k+1?'cur':''});var X=['بدأت طلبك. اختر ما يناسبك، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقي بياناتك ثم المخططات.','الخطوة الأخيرة. ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();if(HREADY)saveSoon();var h=$(id).querySelector('h2,h3,.big');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
+var STEP={'s-use':0,'s-have':0,'s-strpk':0,'s-fin':0,'s-spk':1,'s-finpk':1,'s-items':1,'s-finfit':1,'s-info':2,'s-files':3,'s-done':4};
+function show(id,push,pop){if(push!==false&&!pop&&HREADY)history.pushState({q:id,n:hist.length+1,L:LOAD},'');if(HREADY)$('resume').hidden=true;var tw=document.getElementById('tw');if(tw)tw.hidden=WORK==='fin'&&id!=='s-use'&&id!=='s-have';document.querySelectorAll('.q').forEach(function(q){q.hidden=q.id!==id});if(push!==false)hist.push(id);var k=STEP[id];steps.forEach(function(s,i){s.className=i<k||k===4?'on':i===k?'cur':''});var X=['أربع خطوات قصيرة، والسعر يصلك بعد مراجعة مخططاتك.','أربع خطوات قصيرة، والسعر يصلك بعد مراجعة مخططاتك.','قطعت نصف الطريق. بقيت بياناتك ثم المخططات.','الخطوة الأخيرة: ارفع المخططات وأرسل طلبك.',''];$('stepx').textContent=X[k]||'';CUR=id;if(window.cfgSync)cfgSync();if(HREADY)saveSoon();var h=$(id).querySelector('h2,h3,.big');if(h&&HREADY){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}var g=$(id).querySelector('.opts'),y=0;if(g){var r=g.getBoundingClientRect(),lim=innerHeight-(parseFloat(getComputedStyle(document.body).paddingBottom)||0);y=Math.max(0,Math.min(r.bottom+scrollY-lim+16,$(id).getBoundingClientRect().top+scrollY-100))}scrollTo({top:y,behavior:'smooth'})}
 var FLT={g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار',g4:'أربعة أدوار',g5:'خمسة أدوار فأكثر'},LDT={l1:'أرض أقل من 300 م²',l2:'أرض 300 إلى 400 م²',l3:'أرض 400 إلى 500 م²',l4:'أرض 500 إلى 700 م²',l5:'أرض أكثر من 700 م²'};
 function pick(p){pkg=p;if(FITV&&/^p[123]$/.test(p)){FITV.mat=p==='p1'?'without':'with';if(p==='p1')delete FITV.sup;else FITV.sup=supOf()}$('rec-t').textContent=PK[p].t;var c=FITSEEN&&/^p[123]$/.test(p)&&FITV?[FITV.mat==='without'?'غير شامل المواد':'شامل المواد',FLT[FITV.floors],LDT[FITV.land]]:PK[p].l;if(USE)c=[USET[USE]].concat(c);if(FASK&&/^(fin|fi|f[1-5])$/.test(p))c=c.concat([FAT.state[FASK.state],FFL[FASK.floors],FAT.area[FASK.area],FAT.when[FASK.when]].filter(Boolean));if(/^p[12]$/.test(p)){var xs=EXS();if(xs.length)c.push('إضافة: '+xs.map(function(k){return XT[k]}).join('، '))}var pc=FITSEEN&&/^p[123]$/.test(p)?document.querySelector('[name=pcity]:checked'):null,cf=document.querySelector('#info fieldset.chipq');var fc=$('f-city'),wc=$('w-city');if(pc){cf.hidden=true;fc.hidden=false;wc.value=pc.value;wc.readOnly=!!pc.value;wc.placeholder=pc.value?'':'مثال: الجبيل';$('l-loc').textContent='الحي';$('w-loc').placeholder='مثال: الشراع';if(pc.value)c.push(pc.value);var ph0=$('w-phood').value.trim();if(ph0&&!$('w-loc').value.trim())$('w-loc').value=ph0}else{cf.hidden=false;fc.hidden=true}$('rec-l').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');show('s-info')}
 document.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){USE=b.dataset.use;WORK=null;document.querySelectorAll('label.biz').forEach(function(x){x.hidden=USE!=='commercial'});var f4=document.querySelector('[name=fl]:checked');if(USE!=='commercial'&&f4&&/g4|g5/.test(f4.value))document.querySelector('[name=fl][value=g2a]').checked=true;show('s-have')})});
@@ -651,8 +653,8 @@ var FL={g1a:0.9,g2:1.2,g2a:1.5,g3:1.8,g4:2.4,g5:3.0},LD={l1:250,l2:350,l3:450,l4
 var BU=[['b1','أقل من 300 ألف',300e3],['b2','300 إلى 450 ألف',450e3],['b3','450 إلى 600 ألف',600e3],['b4','600 إلى 800 ألف',800e3],['b5','800 ألف إلى مليون',1e6],['b6','مليون إلى 1.3 مليون',1.3e6],['b7','أكثر من 1.3 مليون',Infinity]];
 // rough per comparison m², incl. VAT, from our own package quotes (internal; never shown): package 2 ≈ 1,050; package 3 ≈ +6% (ground preparation and yard backfill)
 var RATE={p1:370,p2:1050,p3:1115},FITV=null,FITSEEN=0;
-var WHY1=['تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع، ويسلّمك حصر كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقتان الثانية والثالثة تشملان المواد.','تورّد المواد بنفسك، وينفّذ المقاول ويدير الموقع، ويسلّمك حصر كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقة الثانية تشمل المواد.'],WHY={p1:WHY1[0],p3:'ميزانيتك تكفي الباقة الأشمل: يجهّز المقاول الأرض ويورّد المواد، وتستلم الهيكل جاهزاً من الأرض إلى السطح.',p2:'ميزانيتك تكفي التوريد والتنفيذ: يورّد المقاول المواد ويتابعها، وترتاح من شرائها وتنسيقها.',none:'ميزانيتك أقل من تقديرنا لمشروع بهذا الحجم مع المواد. يمكنك اختيار التنفيذ والإدارة بدون مواد، أو الباقة الأقرب ويساعدك فريق العناية بالعملاء في الخيارات.'};
-var USE=null,USET={home:'بيت للسكن',commercial:'مشروع تجاري'},QAT=['القطيف','سيهات','صفوى','تاروت'];
+var WHY1=['تشتري المواد بنفسك، ونحن ننفّذ وندير الموقع، ونسلّمك كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقتان الثانية والثالثة تشملان المواد.','تشتري المواد بنفسك، ونحن ننفّذ وندير الموقع، ونسلّمك كميات كل مرحلة قبل بدئها. وإن رأيت أن ميزانيتك تكفي، فالباقة الثانية تشمل المواد.'],WHY={p1:WHY1[0],p3:'ميزانيتك تكفي الباقة الأشمل: نجهّز الأرض ونورّد المواد، وتستلم الهيكل جاهزاً من الأرض إلى السطح.',p2:'ميزانيتك تكفي باقة التوريد والتنفيذ: نورّد المواد ونتابعها، وترتاح من شرائها وتنسيقها.',none:'ميزانيتك أقل من تقديرنا لمشروع بهذا الحجم مع المواد. يمكنك اختيار باقة التنفيذ والإدارة بدون مواد، أو الباقة الأقرب، وتساعدك خدمة العملاء في المفاضلة.'};
+var USE=null,USET={home:'مشروع سكني',commercial:'مشروع تجاري'},QAT=['القطيف','سيهات','صفوى','تاروت'];
 function supOf(){var o={};['steel','concrete','block','pipe'].forEach(function(k){var r=document.querySelector('[name=sp-'+k+']:checked');o[k]=r?r.value:''});return o}
 var PRICES={};fetch('https://zkbwrgulnsycqqfbwkee.supabase.co/functions/v1/bird-webhook/prices').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items)d.items.forEach(function(x){PRICES[x.k]=x});supDeltas()}).catch(function(){});
 function nf(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
@@ -676,11 +678,11 @@ var sel={items:[],mat:''};var IT={elec:'الكهرباء',plumb:'السباكة'
 $('s-items').addEventListener('change',function(){$('items-err').textContent=''});$('items-go').addEventListener('click',function(){var it=[].slice.call(document.querySelectorAll('#items input:checked')).map(function(i){return i.value});var m=document.querySelector('.matq input:checked');var e=$('items-err');e.textContent='';
  if(!it.length)return e.textContent='اختر بنداً واحداً على الأقل';if(!m)return e.textContent='اختر من يورّد المواد';
  sel={items:it,mat:m.value};fiL();finAsk('fi')});
-function fiL(){PK.fi.l=[(sel.items||[]).map(function(k){return IT[k]}).filter(Boolean).join('، '),sel.mat==='company'?'مع المواد: المقاول يورّد وينفّذ':'مصنعية فقط: المواد من المالك']}
+function fiL(){PK.fi.l=[(sel.items||[]).map(function(k){return IT[k]}).filter(Boolean).join('، '),sel.mat==='company'?'مع المواد: نورّد وننفّذ':'مصنعية فقط: المواد عليك']}
 // the finishing questions (owner, 7 Dec 2026): what sales would ask before pricing. Building state, floors, area and start date are required;
 // rooms, bathrooms, tile budget, gypsum and extra works are optional. Tile budget only when the contractor supplies the tiles; gypsum only when it is
 // in the work; extra works only for full finishing, without what the chosen package already holds.
-var FPEND=null,FASK=null,FAT={state:{str:'العظم جارٍ',done:'العظم منتهٍ',old:'مبنى قائم'},area:{a1:'أقل من 300 م²',a2:'300 إلى 500 م²',a3:'500 إلى 700 م²',a4:'700 إلى 1000 م²',a5:'أكثر من 1000 م²'},when:{now:'البدء فوراً',m1:'البدء خلال شهر',m3:'البدء خلال 1 إلى 3 أشهر',later:'البدء بعد 3 أشهر'}},FFL={g1:'دور واحد',g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار',g4:'أربعة أدوار',g5:'خمسة أدوار فأكثر'};
+var FPEND=null,FASK=null,FAT={state:{str:'العظم قيد التنفيذ',done:'العظم مكتمل',old:'مبنى قائم'},area:{a1:'أقل من 300 م²',a2:'300 إلى 500 م²',a3:'500 إلى 700 م²',a4:'700 إلى 1000 م²',a5:'أكثر من 1000 م²'},when:{now:'البدء فوراً',m1:'البدء خلال شهر',m3:'البدء خلال 1 إلى 3 أشهر',later:'البدء بعد 3 أشهر'}},FFL={g1:'دور واحد',g1a:'دور وملحق',g2:'دوران',g2a:'دوران وملحق',g3:'ثلاثة أدوار',g4:'أربعة أدوار',g5:'خمسة أدوار فأكثر'};
 function finAsk(g){FPEND=g;var fi=g==='fi',n=fi?0:g==='fin'?0:+g.slice(1);
  var tile=fi?(sel.items.indexOf('tile')>=0&&sel.mat==='company'):n>=2,gyp=fi?sel.items.indexOf('gypsum')>=0:true;
  $('fq-tile').hidden=!tile;$('fq-gypsum').hidden=!gyp;$('fq-add').hidden=fi;
@@ -689,7 +691,7 @@ function finAsk(g){FPEND=g;var fi=g==='fi',n=fi?0:g==='fin'?0:+g.slice(1);
  show('s-finfit')}
 function faVal(k){var r=document.querySelector('[name=fa-'+k+']:checked');return r&&!r.closest('[hidden]')?r.value:''}
 $('s-finfit').addEventListener('change',function(e){var n=e.target.name;if(n&&$('e-'+n))$('e-'+n).textContent=''});
-$('finfit-go').addEventListener('click',function(){var M={state:'اختر حالة المبنى',floors:'اختر عدد الأدوار',area:'اختر مسطح البناء التقريبي',when:'اختر موعد البدء'},first=null;
+$('finfit-go').addEventListener('click',function(){var M={state:'اختر حالة المبنى',floors:'اختر عدد الأدوار',area:'اختر مساحة البناء التقريبية',when:'اختر موعد البدء'},first=null;
  Object.keys(M).forEach(function(k){var ok=!!faVal(k);$('e-fa-'+k).textContent=ok?'':M[k];if(!ok&&!first)first=k});
  if(first){var f=document.querySelector('[name=fa-'+first+']'),fs=$('fq-'+first);if(fs)fs.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(f)f.focus({preventScroll:true});return}
  FASK={};['state','floors','area','rooms','baths','tile','gypsum','when'].forEach(function(k){var v=faVal(k);if(v)FASK[k]=v});
@@ -722,19 +724,19 @@ function slotsOf(){return (SLOTS[pkg]||['arch','elec','plumb']).concat(['other']
 function reqOf(){return slotsOf().filter(function(k){return k!=='other'&&(OPT[pkg]||[]).indexOf(k)<0})}
 function covered(k){return files.some(function(f){return f.ok&&(f.kind===k||(f.kind==='archstr'&&(k==='arch'||k==='str')))})}
 function drawSlots(){$('slots').innerHTML=slotsOf().map(function(k){var req=reqOf().indexOf(k)>=0;
- return '<li class="slot" data-k="'+k+'"><div class="slot-h"><b>'+(k==='other'?'ملفات أخرى':DOC[k])+'</b><small></small></div><ul class="sfiles"></ul><div class="slot-a"><label class="up"><input type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden data-k="'+k+'"><span>ارفع</span></label>'+(req?'<button class="lt" type="button" data-later="'+k+'">ليس عندي الآن</button>':'')+(k==='arch'?'<label class="both"><input type="checkbox" id="both"> الملف فيه الإنشائي أيضاً</label>':'')+'</div></li>'}).join('');
+ return '<li class="slot" data-k="'+k+'"><div class="slot-h"><b>'+(k==='other'?'ملفات أخرى':DOC[k])+'</b><small></small></div><ul class="sfiles"></ul><div class="slot-a"><label class="up"><input type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.webp,.heic" hidden data-k="'+k+'"><span>ارفع</span></label>'+(req?'<button class="lt" type="button" data-later="'+k+'">ليس عندي الآن</button>':'')+(k==='arch'?'<label class="both"><input type="checkbox" id="both"> الملف يضم الإنشائي أيضاً</label>':'')+'</div></li>'}).join('');
  [].slice.call($('slots').querySelectorAll('input[type=file]')).forEach(function(inp){inp.addEventListener('change',function(e){add(e.target.files,inp.dataset.k);e.target.value=''})});
  [].slice.call($('slots').querySelectorAll('[data-later]')).forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.later;later[k]=!later[k];need();saveSoon()})});
  [].slice.call($('slots').querySelectorAll('.slot')).forEach(function(li){['dragenter','dragover'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.add('over')})});['dragleave','drop'].forEach(function(t){li.addEventListener(t,function(e){e.preventDefault();li.classList.remove('over')})});li.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files,li.dataset.k)})});
  need()}
 function need(){var req=reqOf(),done=req.filter(covered).length;
  [].slice.call(document.querySelectorAll('.slot')).forEach(function(li){var k=li.dataset.k,c=k==='other'?files.some(function(f){return f.ok&&f.kind==='other'}):covered(k),lt=!c&&later[k];
-  li.classList.toggle('ok',c);li.classList.toggle('later',!!lt);li.querySelector('small').textContent=c?(k==='str'&&!files.some(function(f){return f.ok&&f.kind==='str'})?'✓ ضمن ملف المعماري':'✓ وصل'):lt?'ترسله لاحقاً':k==='other'?'اختياري':(OPT[pkg]||[]).indexOf(k)>=0?'إن وجد':'';
+  li.classList.toggle('ok',c);li.classList.toggle('later',!!lt);li.querySelector('small').textContent=c?(k==='str'&&!files.some(function(f){return f.ok&&f.kind==='str'})?'✓ ضمن ملف المعماري':'✓ وصل'):lt?'ترسله لاحقاً':k==='other'?'اختياري':(OPT[pkg]||[]).indexOf(k)>=0?'إن وُجد':'';
   var b=li.querySelector('[data-later]');if(b){b.hidden=c;b.textContent=lt?'تراجع':'ليس عندي الآن'}
-  var up=li.querySelector('.up span');if(up)up.textContent=c?'أضف ملفاً':'ارفع'});
- $('cnt').textContent=done+' من '+req.length+' وصلت';$('cnt-bar').style.width=Math.round(100*done/req.length)+'%';
+  var up=li.querySelector('.up span');if(up)up.textContent=c?'أضف ملفاً آخر':'ارفع'});
+ $('cnt').textContent='وصل '+done+' من '+req.length;$('cnt-bar').style.width=Math.round(100*done/req.length)+'%';
  var ok=files.some(function(f){return f.ok}),busy=files.some(function(f){return f.busy}),none=!ok&&req.every(function(k){return later[k]});
- if(SENDING){$('send').disabled=true;return}$('send').disabled=busy||(!ok&&!none);$('send').textContent=none?'أرسل الطلب بدون مخططات':!ok||done===req.length?'أرسل الطلب':'أرسل الموجود';
+ if(SENDING){$('send').disabled=true;return}$('send').disabled=busy||(!ok&&!none);$('send').textContent=none?'أرسل الطلب بدون مخططات':!ok||done===req.length?'أرسل الطلب':'أرسل ما رفعته';
  $('send-h').textContent=ok||none?'':'ليس عندك مخططات الآن؟ اختر «ليس عندي الآن» لكل مخطط، ويتواصل معك فريقنا لاستلامها.'}
 function add(list,k){[].slice.call(list).forEach(function(file){
  var kk=k==='arch'&&$('both')&&$('both').checked?'archstr':k==='other'?guess(file.name):k;if(k==='other'&&['arch','str','archstr','soil','elec','plumb'].indexOf(kk)>=0)kk='other';
@@ -745,11 +747,11 @@ function add(list,k){[].slice.call(list).forEach(function(file){
 var queue=Promise.resolve();
 // what happens next: with drawings the engineer starts; without them our team first collects them (the price clock starts then)
 function doneSteps(nd){var L=$('s-done').querySelectorAll('.nextd li');
- var T=nd?[['يتواصل معك فريق العناية بالعملاء','لاستلام المخططات منك، في أيام العمل'],['يراجع المهندس مخططاتك ويسعّر مشروعك','بعد وصولها'],['تجد السعر في صفحة طلبك','خلال يوم عمل من وصول المخططات']]:[['يراجع المهندس مخططاتك','يبدأ اليوم في أيام العمل'],['يتواصل معك فريق العناية بالعملاء بالسعر',''],['تجد السعر في صفحة طلبك','مع خطوات طلبك أولاً بأول']];
+ var T=nd?[['تتواصل معك خدمة العملاء','لاستلام المخططات منك في أيام العمل'],['يراجع مهندسنا مخططاتك ويسعّر مشروعك','بعد وصولها'],['وتجد السعر في صفحة طلبك','خلال يوم عمل من وصول المخططات']]:[['يراجع مهندسنا مخططاتك','نبدأ في أول يوم عمل'],['تتواصل معك خدمة العملاء بالسعر',''],['وتجد السعر في صفحة طلبك','مع كل خطوة أولاً بأول']];
  [].forEach.call(L,function(li,i){li.querySelector('b').textContent=T[i][0];if(T[i][1]||nd)li.querySelector('span').textContent=T[i][1]})}
 function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i');
- if(!/\.(pdf|dwg|dxf|jpe?g|png|webp|heic)$/i.test(f.file.name)){f.busy=false;st.textContent='نوع غير مدعوم — PDF أو DWG أو صور';st.className='st bad';need();return}
- if(f.file.size>15*1024*1024){f.busy=false;st.textContent='أكبر من 15 ميجا — أرسله على واتساب 0573763445';st.className='st bad';need();return}
+ if(!/\.(pdf|dwg|dxf|jpe?g|png|webp|heic)$/i.test(f.file.name)){f.busy=false;st.textContent='نوع الملف غير مدعوم — PDF أو DWG أو صور';st.className='st bad';need();return}
+ if(f.file.size>15*1024*1024){f.busy=false;st.textContent='الملف أكبر من 15 ميجا، أرسله على واتساب 0573763445';st.className='st bad';need();return}
  bar.style.width='30%';
  return new Promise(function(res){var rd=new FileReader();rd.onload=function(){bar.style.width='60%';var b64=String(rd.result).split(',')[1]||'';
   call({op:'file',file:{name:f.file.name,data:b64,kind:f.kind}}).then(function(j){f.busy=false;if(j._s===200){f.ok=true;f.i=j.i;saveSoon();bar.style.width='100%';st.textContent='تم الرفع';st.className='st ok'}else{st.textContent=j.error||'تعذّر الرفع';st.className='st bad'}need();res()}).catch(function(){f.busy=false;st.textContent='تعذّر الرفع — تحقق من الإنترنت';st.className='st bad';need();res()})};
@@ -757,7 +759,7 @@ function up(f){var st=f.li.querySelector('.st'),bar=f.li.querySelector('.bar2 i'
 $('send').addEventListener('click',function(){var b=this,err=$('files-err');err.textContent='';b.disabled=true;SENDING=true;b.textContent='جاري الإرسال…';
  var nodraw=!files.some(function(f){return f.ok});
  queue.then(function(){return call({op:'done',nodraw:nodraw||undefined,kinds:files.filter(function(f){return f.ok}).map(function(f){return {i:f.i,kind:f.kind}})})}).then(function(j){if(j._s!==200){SENDING=false;need();err.textContent=j.error||'تعذّر الإرسال — حاول مرة أخرى';return}
-  doneSteps(!!j.noDrawings);try{localStorage.removeItem(SKEY)}catch(e){}$('done-no').textContent=j.no;if(!j.noDrawings)$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'ونتواصل معك بخصوص ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»: فيه السعر وخطوات طلبك.'}show('s-done')}).catch(function(){SENDING=false;need();err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
+  doneSteps(!!j.noDrawings);try{localStorage.removeItem(SKEY)}catch(e){}$('done-no').textContent=j.no;if(!j.noDrawings)$('done-when').textContent=(j.promise||'خلال يوم عمل')+' إن شاء الله';$('done-t').textContent=j.missing&&j.missing.length?'وسنتواصل معك بشأن ما لم يصلنا: '+j.missing.join('، ')+'.':'';var dt=$('done-track');if(j.track){dt.href=j.track;dt.hidden=false;$('done-t').textContent+=(j.missing&&j.missing.length?' ':'')+'احفظ رابط «تابع طلبك»، ففيه السعر وكل خطوات طلبك.'}show('s-done')}).catch(function(){SENDING=false;need();err.textContent='تعذّر الاتصال — حاول مرة أخرى'})});
 
 var WORK=null,CUR='s-use',CFGX=false,BUDT={b1:'أقل من 300 ألف',b2:'300 إلى 450 ألف',b3:'450 إلى 600 ألف',b4:'600 إلى 800 ألف',b5:'800 ألف إلى مليون',b6:'مليون إلى 1.3 مليون',b7:'أكثر من 1.3 مليون'};
 function supName(k){var r=document.querySelector('[name=sp-'+k+']:checked');return r?r.parentNode.querySelector('.sn').textContent:''}
@@ -768,17 +770,17 @@ function cfgChips(){var c=[];if(USE)c.push(USET[USE]);if(WORK)c.push(WORK==='str
 window.cfgSync=function(){var bar=$('cfg'),l=$('cfg-l');if(!bar)return;var late=CUR==='s-info'||CUR==='s-files',c=late?[]:cfgChips();
  // the bar appears with the first choice (and stays for help on the last two steps); before that it only covers the first question
  var off=CUR==='s-done'||(!late&&!c.length);bar.hidden=off;document.body.classList.toggle('has-cfg',!off);if(off)return;
- l.innerHTML=c.length?'<small>اختيارك حتى الآن</small><ul class="cfg-c"></ul>':'<p>عندك سؤال عن طلبك؟</p><small>فريق العناية بالعملاء على واتساب</small>';
+ l.innerHTML=c.length?'<small>اختياراتك</small><ul class="cfg-c"></ul>':'<p>عندك سؤال؟</p><small>خدمة العملاء على واتساب</small>';
  if(c.length){var ul=l.querySelector('ul');ul.classList.toggle('all',CFGX);var show=CFGX||c.length<=3?c:c.slice(0,2);show.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
   if(c.length>3){var mb=document.createElement('button');mb.type='button';mb.className='cfg-m';mb.textContent=CFGX?'أقل':'+'+(c.length-2);mb.setAttribute('aria-expanded',CFGX?'true':'false');mb.setAttribute('aria-label',CFGX?'أخفِ بقية اختياراتك':'اعرض كل اختياراتك ('+c.length+')');mb.addEventListener('click',function(){CFGX=!CFGX;cfgSync();var b2=document.querySelector('.cfg-m');if(b2)b2.focus({preventScroll:true});var u2=document.querySelector('.cfg-c');if(u2)u2.scrollTop=0});var li2=document.createElement('li');li2.className='mli';li2.appendChild(mb);ul.appendChild(li2)}}
  var msg=(pkg&&(CUR==='s-info'||CUR==='s-files')?'السلام عليكم، عندي سؤال عن طلبي من موقع طاء: '+PK[pkg].t+'.':'السلام عليكم، أحتاج مساعدة في اختيار باقتي من موقع طاء.')+(c.length?'\nاختياري حتى الآن: '+c.join('، '):'');
- var h=$('cfg-h');h.href='https://wa.me/966573763445?text='+encodeURIComponent(msg);h.setAttribute('aria-label','تحتاج مساعدة في الاختيار؟ كلّم فريق العناية بالعملاء على واتساب')};
-var CMP={str:{t:'قارن باقات العظم',s:'ما يختلف بين الباقات. والسعر يصلك بعد مراجعة مخططاتك.',cols:[['p1','<span class="lg">الباقة </span>الأولى','التنفيذ والإدارة'],['p2','<span class="lg">الباقة </span>الثانية','التنفيذ والتوريد والإدارة'],['p3','<span class="lg">الباقة </span>الثالثة','تجهيز الأرض والتنفيذ والتوريد والإدارة']],
-  rows:[['حصر كميات كل مرحلة قبل بدئها لتشتري المواد بنفسك','100'],['توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق','011'],['إسناد جوانب الحفر','011','aj'],['ماء الموقع وكهرباؤه والحراسة','011','aj'],['الحفر والإحلال والدفان داخل المبنى وحول القواعد','001'],['دفان الحوش','001']],
-  common:'الهيكل الخرساني كاملاً، والطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية، والسور الدائم والوارش وسترة السطح، وسباكة وكهرباء العظم، والمسامير والشنبر والفواصل وسلك الربط، والسور المؤقت ولوحة المشروع، وكاميرا للموقع، واعتماد الاستشاري والتأمين قبل كل صبة، وضمان 10 سنوات حسب كود البناء السعودي.'},
- fin:{t:'قارن باقات التشطيب',s:'كل باقة تشمل ما في التي قبلها وتضيف عليها.',cols:[['f1','الأساسية'],['f2','المتقدمة'],['f3','المتميزة'],['f4','الفاخرة'],['f5','الشاملة']],
+ var h=$('cfg-h');h.href='https://wa.me/966573763445?text='+encodeURIComponent(msg);h.setAttribute('aria-label','عندك سؤال؟ كلّم خدمة العملاء على واتساب')};
+var CMP={str:{t:'قارن باقات العظم',s:'الفرق بين الباقات، والسعر يصلك بعد مراجعة مخططاتك.',cols:[['p1','<span class="lg">الباقة </span>الأولى','التنفيذ والإدارة'],['p2','<span class="lg">الباقة </span>الثانية','التنفيذ والتوريد والإدارة'],['p3','<span class="lg">الباقة </span>الثالثة','تجهيز الأرض والتنفيذ والتوريد والإدارة']],
+  rows:[['نسلّمك كميات كل مرحلة قبل بدئها لتشتري ما يلزم','100'],['توريد المواد: حديد سابك، والخرسانة الجاهزة، والطابوق','011'],['تدعيم جوانب الحفر','011','aj'],['ماء الموقع وكهرباؤه والحراسة','011','aj'],['الحفر والإحلال والدفان داخل المبنى وحول القواعد','001'],['دفان الحوش','001']],
+  common:'الهيكل الخرساني كاملاً، والطابوق المعزول للجدران الخارجية وطابوق الجدران الداخلية، والسور الدائم والوارش وسترة السطح، وسباكة وكهرباء العظم، والمسامير والشنبر والفواصل وسلك الربط، والسور المؤقت ولوحة المشروع، وكاميرا في الموقع، وفحص الحديد والشدّة واعتمادها من الاستشاري والتأمين قبل كل صبة، وضمان 10 سنوات حسب كود البناء السعودي.'},
+ fin:{t:'قارن باقات التشطيب',s:'كل باقة تضم ما قبلها وتزيد عليه.',cols:[['f1','الأساسية'],['f2','المتقدمة'],['f3','المتميزة'],['f4','الفاخرة'],['f5','الشاملة']],
   rows:[['مواد البلاط الداخلي والدرج','01111'],['الأبواب الداخلية','01111'],['النوافذ','01111'],['ماء الموقع وكهرباؤه','01111'],['مواد البلاط الخارجي','00111'],['الأبواب الخارجية والبوابات','00111'],['المطابخ','00011'],['أنظمة التيار الخفيف','00011'],['التجهيزات الداخلية','00011'],['الأعمال الخارجية','00011'],['المصعد','00001'],['أعمال الديكور','00001'],['المسبح إن وُجد في المخططات','00001']],
-  common:'الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد، وتركيب البلاط مع مواد التسوية. التكييف غير مشمول ويُضاف عند الطلب.'}};
+  common:'الكهرباء والسباكة واللياسة والدهان والجبس والعزل بالمواد، وتركيب البلاط مع مواد التسوية.'}};
 var CMPBACK=null;
 // answers kept on this device (critique 8 Dec 2026: a reload, Back or an app switch lost everything). Kept 7 days; the upload link
 // (token) only while the server still accepts it (6 h). Files themselves are on the server: only their names come back.
@@ -815,7 +817,7 @@ function openCmp(k,from){var d=CMP[k];if(k==='str'&&!AJ)d={t:d.t,s:d.s,cols:d.co
  var h='<thead><tr><th scope="col"><span class="sr">البند</span></th>'+d.cols.map(function(c,i){return '<th scope="col"'+hc(i)+'>'+c[1]+(c[0]===rec?'<small>نقترحها لك</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
  h+=d.rows.filter(function(r){return r[2]!=='aj'||AJ}).map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r[1].split('').map(function(v,i){return '<td'+hc(i)+'>'+(v==='1'?'<span class="y" aria-label="مشمول">✓</span>':'<span class="n" aria-label="غير مشمول">—</span>')+'</td>'}).join('')+'</tr>'}).join('');
  h+='</tbody><tfoot><tr><td></td>'+d.cols.map(function(c,i){return '<td'+hc(i)+'><button type="button" data-cp="'+c[0]+'" aria-label="اختر '+(c[2]||'الباقة '+c[1])+'">اختر</button></td>'}).join('')+'</tr></tfoot>';
- tb.innerHTML=h;$('cmpd-c').innerHTML='<b>'+(k==='str'?(AJ?'وفي الباقات الثلاث: ':'وفي الباقتين: '):'وفي الباقات الخمس: ')+'</b>'+d.common;
+ tb.innerHTML=h;$('cmpd-c').innerHTML='<b>'+(k==='str'?(AJ?'وتشمل الباقات الثلاث: ':'وتشمل الباقتان: '):'وتشمل الباقات الخمس: ')+'</b>'+d.common;
  [].slice.call(tb.querySelectorAll('[data-cp]')).forEach(function(bt){bt.addEventListener('click',function(){CMPBACK=null;$('cmpd').close();pick(bt.dataset.cp)})});
  var dl=$('cmpd');if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
 document.querySelectorAll('[data-cmp]').forEach(function(b){b.addEventListener('click',function(){openCmp(b.dataset.cmp,b)})});
