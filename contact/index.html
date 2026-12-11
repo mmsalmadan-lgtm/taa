@@ -418,6 +418,9 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 .hero.short.np{min-height:min(56vh,520px)}
 .hero.np .wrap{padding-top:calc(84px + var(--s-12))}
 .hero.np::after{background:linear-gradient(to top,var(--navy) 0%,var(--scrim-3) 100%)}
+/* phones: the text-only hero sizes to its content (no empty band above the headline); desks: a larger logo */
+@media (max-width:620px){.hero.np,.hero.short.np{min-height:0}.hero.np .wrap{padding-top:calc(84px + var(--s-8))}}
+@media (min-width:1041px){.logo{height:64px;width:94px}.logo img{height:64px}}
 .split>:only-child{grid-column:1/-1;max-width:44em}
 .tile.np{min-height:0;background:var(--navy);transition:background .2s}.tile.np:hover{background:var(--navy-2)}
 .tile.np{display:flex}.tile.np .in{position:static;padding:var(--s-8);flex:1;display:flex;flex-direction:column;align-items:flex-start}.tile.np .more{margin-top:auto}.tile.np h3{font-size:var(--fs-title)}
