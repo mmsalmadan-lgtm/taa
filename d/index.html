@@ -860,6 +860,23 @@ main>.kpis:not(.kpis~.kpis) :focus-visible{outline-color:var(--on-board)}
  .hsh h2{font-size:18px}
 }
 .unl .unlr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:8px;border-top:1px solid var(--line)}.unl .unlr .grow{flex:1;min-width:0}
+/* «خطة الحديد»: the delivery box follows the printed purchase order — number and weight on navy, one row per diameter */
+.stl{margin:14px 0 30px}.stlh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stlh h3{margin:0;font-family:var(--f-disp);font-size:18px}
+.stlt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.stlt .cacts{margin:0;padding:0;border:0}
+.stlk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin:14px 0 10px}.stlk span{display:block;font-size:12.5px;color:var(--muted)}.stlk b{font-family:var(--f-disp);font-size:22px;font-variant-numeric:tabular-nums}.stlk small,.stw small,.stwt small,.sttb small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.stlb{height:8px;border-radius:99px;background:var(--track);overflow:hidden}.stlb i{display:block;height:100%;background:var(--eng6,var(--ui));border-radius:99px}
+.stln{margin:12px 0}
+.stpo{border-top:1px solid var(--line)}.stpo:last-child{border-bottom:1px solid var(--line)}
+.stpo summary{display:flex;align-items:center;gap:8px 14px;padding:12px 2px;cursor:pointer;min-height:44px;list-style:none}.stpo summary::-webkit-details-marker{display:none}
+.stpo summary::before{content:"";flex:none;width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .18s var(--ease)}[dir="rtl"] .stpo summary::before{transform:rotate(-45deg)}.stpo[open] summary::before{transform:rotate(225deg)}[dir="rtl"] .stpo[open] summary::before{transform:rotate(-225deg)}
+.stt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.stt b{text-align:start;margin:0;padding:0}.stref{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;align-self:flex-start}.stw{white-space:nowrap;font-variant-numeric:tabular-nums}
+.stbd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding:2px 0 18px;align-items:start}.stbd>:not(.stdl){grid-column:1/-1;margin:0}.stbd>.cacts{border:0;padding:0}.stkv{max-width:460px}.stpdf{justify-self:start}
+.stdl{border:1px solid var(--board);border-radius:var(--r-m);overflow:hidden;background:var(--surface)}
+.stdl>header{display:flex;align-items:center;gap:12px;background:var(--board);color:var(--on-board);padding:10px 12px}.stdl .grow{flex:1;min-width:0}.stdl .grow b,.stdl .grow span{display:block;text-align:start}.stdl .grow span{font-size:12px;color:var(--on-board-m)}[dir="rtl"] .stdl .grow span{text-align:right}[dir="ltr"] .stdl .grow span{text-align:left}
+.stnn{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--brand);border-radius:6px;font-family:var(--f-disp);font-weight:700;font-size:18px}.stwt{text-align:center;line-height:1.2}.stwt b{display:block;font-family:var(--f-disp);font-size:19px;font-variant-numeric:tabular-nums}.stwt small{color:var(--on-board-m)}
+.sttb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sttb th{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk);padding:6px 4px;text-align:center}.sttb td{padding:9px 4px;text-align:center;border-top:1px solid var(--line);font-weight:600;white-space:nowrap}.sttb .std bdi{color:var(--brand)}.sttb .stlow bdi{color:var(--crit)}.sttb .stok bdi{color:var(--acc9)}
+.stft{padding:10px 12px;font-size:13.5px}.stft p{margin:6px 0 0}.stft .stno{font-weight:600}.stdl>.cacts{margin:0;padding:10px 12px}
+@media (max-width:560px){.stlk{grid-template-columns:1fr 1fr}.stpo summary{flex-wrap:nowrap;gap:8px 10px}.stpo .stw{font-size:14px}}
 </style>
 </head>
 <body>
@@ -909,6 +926,101 @@ const pct = (f) => Math.round((f || 0) * 100) + "%";
 const LK = "taa.dash.lang";
 let LANG = (() => { try { return localStorage.getItem(LK) === "en" ? "en" : "ar"; } catch { return "ar"; } })();
 const EN = {
+"اكتب اسم المورد": "Enter the supplier name",
+"سعر الطن غير منطقي — اكتبه بالريال قبل الضريبة": "The rate per ton does not look right. Enter it in SAR, excl. VAT",
+"أمر الشراء معتمد — لا يتغير سعره": "The purchase order is approved; its price cannot change",
+"كل أوامر الشراء معتمدة": "All purchase orders are approved",
+"سُجّل السعر ✅ على {n} أوامر شراء — عند المدير المالي": "Price recorded ✅ for {n} purchase orders. Waiting for finance",
+"سُجّل السعر ✅ {x}": "Price recorded ✅",
+"تغيير الموعد": "Change the date",
+"هذا الإجراء يُنفَّذ برمزك أنت": "This action uses your own PIN",
+"أمر الشراء معتمد — الكمية لا تُعدَّل": "The purchase order is approved; quantities cannot change",
+"وصلت هذه الدفعة": "This delivery has arrived",
+"اختر تاريخ وصول من اليوم فصاعداً": "Choose an arrival date from today onwards",
+"أكد تحقق شرط الدفعة: {x}": "Confirm that the delivery condition is met",
+"الدفعة {n} ({x}) لم تصل بعد — تُستلم قبل طلب التي تليها حتى لا يتكدس الحديد": "Delivery {n} has not arrived yet. Receive it before calling the next one, so steel does not pile up ({x})",
+"طُلبت الدفعة {n} ✅ للوصول {n}": "Delivery {n} called ✅ to arrive {n}",
+"الدفعة لم تُطلب بعد": "This delivery has not been called yet",
+"سُجّل استلام هذه الدفعة": "This delivery is already received",
+"اكتب رقم سند التسليم": "Enter the delivery note number",
+"سند التسليم {x} مسجّل مسبقاً": "Delivery note {x} is already recorded",
+"القطر {x} ليس في هذه الدفعة": "Diameter {x} is not in this delivery",
+"اكتب عدد {x} (صفر إذا لم يصل)": "Enter the count of {x} (zero if it did not arrive)",
+"عدد {x} غير صالح": "The count of {x} is not valid",
+"القطر {n} مكرر": "Diameter {n} is entered twice",
+"عدد {x} أكبر بكثير من المطلوب ({n}) — راجع العدّ": "The count of {x} is far above the order ({n}). Check the count",
+"اكتب عدداً واحداً واصلاً على الأقل": "Enter at least one count that arrived",
+"الإغلاق للدفعة الناقصة فقط": "Only a short delivery can be closed",
+"أُغلقت على المستلم — الفاتورة على المستلم فقط": "Closed on what was received; the invoice covers that only",
+"هذا الإجراء ليس من صلاحيتك": "You are not allowed to do this",
+"الإجمالي": "Total",
+"الإجمالي شامل الضريبة": "Total incl. VAT",
+"خطة الحديد": "Steel plan",
+"لا توجد خطة حديد بعد": "No steel plan yet",
+"أمر شراء لكل مرحلة، والتوريد على دفعات حتى لا يتكدس الحديد في الموقع. العدد بالسيخ، والناقص يبقى مفتوحاً على المورد.": "One purchase order per stage, supplied in deliveries so steel does not pile up on site. Counted in bars; any shortage stays open on the supplier.",
+"كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين": "Every step here is a trial: no commitments, no costs, no messages to staff",
+"مطلوب ولم يصل": "Called, not received",
+"بانتظار السعر": "Waiting for price",
+"معلّق": "On hold",
+"معلّقة": "On hold",
+"لم تُطلب": "Not called yet",
+"مطلوبة": "Called",
+"ناقصة": "Short",
+"وصلت": "Received",
+"الفاتورة غير مطابقة": "Invoice does not match",
+"مكتملة": "Complete",
+"سيخ": "bars",
+"لوح": "sheets",
+"طن": "ton",
+"مم": "mm",
+"م": "m",
+"القطر": "Diameter",
+"الطول": "Length",
+"الوزن": "Weight",
+"أمر الشراء PDF": "Purchase order PDF",
+"سعر الطن قبل الضريبة": "Rate per ton excl. VAT",
+"السعر أعلى من المستهدف في ملف التكاليف": "The rate is above the target in the cost file",
+"محضر الاستلام": "Receipt note",
+"متأخرة، موعدها {n}": "Late, due {n}",
+"الموعد {n}": "Due {n}",
+"بعد وصول الدفعة {n}": "After delivery {n} arrives",
+"أُغلقت على المستلم: {x}": "Closed on what was received: {x}",
+"أُرجع السعر: {x}": "Price returned: {x}",
+"تسجيل السعر": "Enter price",
+"المورد وسعر الطن": "Supplier and rate per ton",
+"اسم المورد *": "Supplier name *",
+"سعر الطن قبل الضريبة (ريال) *": "Rate per ton excl. VAT (SAR) *",
+"يطبق السعر على": "Apply the rate to",
+"كل أوامر الشراء غير المعتمدة": "All purchase orders not yet approved",
+"أمر الشراء هذا فقط": "This purchase order only",
+"اطلب الدفعة": "Call this delivery",
+"طلب توريد الدفعة": "Call a delivery",
+"تاريخ الوصول المطلوب *": "Required arrival date *",
+"تحقق شرط الدفعة، وأغلب حديد الدفعة السابقة رُكّب": "The delivery condition is met, and most of the previous delivery is fixed",
+"ملاحظة للمورد": "Note to the supplier",
+"تسجيل الاستلام": "Record receipt",
+"استلام الدفعة بالعدد": "Receive the delivery by count",
+"عدّ الأسياخ الواصلة فعلاً لكل قطر. الناقص يبقى مفتوحاً على المورد.": "Count the bars that actually arrived for each diameter. Any shortage stays open on the supplier.",
+"الواصل الآن *": "Arrived now *",
+"القطر (مم)": "Diameter (mm)",
+"رقم سند التسليم *": "Delivery note number *",
+"وزن الميزان (طن) إن وُجد": "Weighbridge weight (ton), if any",
+"ملاحظات (تلف، صدأ…)": "Notes (damage, rust…)",
+"إغلاق بالمستلم فقط": "Close on received only",
+"إغلاق الدفعة على المستلم": "Close the delivery on what was received",
+"الناقص لن يصل، والفاتورة تكون على المستلم فقط.": "The shortage will not arrive; the invoice covers what was received only.",
+"السبب *": "Reason *",
+"تعديل الكميات": "Edit quantities",
+"تعديل كميات الدفعة": "Edit the delivery quantities",
+"قبل اعتماد أمر الشراء فقط، وحسب جدول التفريد المعتمد.": "Only before the purchase order is approved, and per the approved bar schedule.",
+"الكميات *": "Quantities *",
+"سبب التعديل *": "Reason for the change *",
+"رفع التعليق": "Release the hold",
+"رفع تعليق أمر الشراء": "Release the purchase order",
+"راجع كميات الدفعة على المقاسات المعتمدة قبل رفع التعليق.": "Check the quantities against the approved dimensions before releasing.",
+"ما الذي اعتُمد ومرجعه (خطاب، لوحة، تاريخ) *": "What was approved and its reference (letter, drawing, date) *",
+"اعتماد أمر الشراء": "Approve purchase order",
+"إرجاع للمشتريات": "Return to procurement",
 "عرض واقعي ثلاثي الأبعاد": "Realistic 3D view",
 "جارٍ تجهيز العرض…": "Preparing the view…",
 "تعذّر تحميل مكتبة العرض ثلاثي الأبعاد": "The 3D library could not be loaded",
@@ -3319,7 +3431,7 @@ const TABS = [
   { v: "cmd", t: "مركز القيادة", fam: "var(--eng6)", g: "الأقسام" },
   { v: "sales", t: "المبيعات والعقود", ids: ["changes", "leads", "estimates", "quotes", "ccontracts", "variations"], fam: "var(--ui)", g: "الأقسام" },
   { v: "subc", t: "مقاولو الباطن والتعاقدات", ids: ["subreg", "opps", "offers", "awards"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
-  { v: "buy", t: "المشتريات والمواد", ids: ["reqs", "purchases", "sups", "matreq", "ownmat"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
+  { v: "buy", t: "المشتريات والمواد", ids: ["reqs", "purchases", "sups", "matreq", "ownmat", "steel"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
   { v: "site", t: "التنفيذ والجودة", ids: ["programme", "lookahead", "dailyplan", "ptasks", "constraints", "dreports", "teams", "quality", "defects", "insp", "findings", "gates", "qaplan", "bfqa", "pours", "units"], fam: "var(--eng6)", f: "eng", g: "الأقسام" },
   { v: "res", t: "الموارد والعمالة", ids: ["lreq", "ltsh", "lsup", "lwk", "linv"], fam: "var(--eng6)", f: "eng", g: "الأقسام" },
   { v: "money", t: "المالية ومراقبة التكلفة", ids: ["receipts", "claims", "custody", "subk", "subrec", "certs"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
@@ -5816,7 +5928,7 @@ function wallView(m) {
 // owner, 10 Nov 2026 («ادارة المشتريات مبعثرة»): three questions, three tabs — who do we owe (one card per supplier = his Qoyod
 // account, the hand-kept dues inside it), what did we buy (the Qoyod log, then the take-off budget), what do the sites ask for.
 // spec §2: material requirements → purchase requests and orders → deliveries, receipts, returns, stock → owner-supplied materials
-const BTABS = [{ k: "mreq", t: "متطلبات المواد", ids: ["matreq"] }, { k: "req", t: "طلبات وأوامر الشراء", ids: ["reqs", "purchases"] }, { k: "log", t: "التوريدات والاستلام", ids: [] }, { k: "own", t: "مواد المالك", ids: ["ownmat"] }, { k: "sups", t: "الموردون", ids: [], sups: true }];
+const BTABS = [{ k: "mreq", t: "متطلبات المواد", ids: ["matreq"] }, { k: "req", t: "طلبات وأوامر الشراء", ids: ["reqs", "purchases"] }, { k: "log", t: "التوريدات والاستلام", ids: [] }, { k: "steel", t: "خطة الحديد", ids: ["steel"] }, { k: "own", t: "مواد المالك", ids: ["ownmat"] }, { k: "sups", t: "الموردون", ids: [], sups: true }];
 let BT = "mreq";
 function buyView(m) {
   const T = TABS.find((x) => x.v === "buy");
@@ -5830,9 +5942,66 @@ function buyView(m) {
   const cur = avail.find((x) => x.k === BT);
   if (cur.k === "log") { plogBox(m); matBox(m); }
   if (cur.sups) supsView(m);
+  if (cur.k === "steel") return steelView(m);
   if (cur.k === "req" && !cur.ids.some((i) => sec(i))) m.append(el("div", "empty", "لا توجد طلبات من المواقع — تصل من البوت: طلب الموقع ← أمر الشراء ← الاستلام ← الفاتورة ← الدفع."));
   if (["mreq", "own"].includes(cur.k)) { for (const id of cur.ids) { const s = sec(id); if (s) m.append(secHead(s.title, s.table ? s.table.rows.length : undefined, noteOf(s)), ...cards(s, "acc")); } return; }
   for (const id of cur.ids) { const s = sec(id); if (!s) continue; m.append(secHead(id === "purchases" ? "دورة الشراء: الطلب ← المراجعة الفنية ← التسعير والميزانية ← الاعتماد ← أمر الشراء ← الاستلام ← الفاتورة ← الدفع ← الإغلاق" : s.title, s.table ? s.table.rows.length : undefined, noteOf(s)), ...cards(s, "acc")); }
+}
+// «خطة الحديد» (owner, 23 Dec 2026): one purchase order per stage, supplied in deliveries — each delivery its own box, as on the printed
+// order. The bot (core/steel.ts) decides what this person may see and press; prices are present only when it sent them.
+const STL = { draft: ["", "بانتظار السعر"], fin: ["warn", "بانتظار الاعتماد"], approved: ["ok", "معتمد"] };
+const SDL = { hold: ["bad", "معلّقة"], draft: ["", "قبل الاعتماد"], open: ["", "لم تُطلب"], called: ["eng", "مطلوبة"], partial: ["warn", "ناقصة"], received: ["ok", "وصلت"], invoiced: ["warn", "بانتظار الدفع"], diff: ["bad", "الفاتورة غير مطابقة"], paid: ["ok", "مكتملة"] };
+const SOPEN = new Map(); // which orders this person opened or closed, kept across redraws
+const L2 = (o, k) => (LANG === "en" ? o[k + "En"] || o.en || o[k] : o[k]);
+const ton2 = (n) => (+n || 0).toFixed(2);
+function steelView(m) {
+  const s = sec("steel"), A = s.data.acts, asec = { id: "steel", data: s.data }, def = (id) => A.find((x) => x.id === id);
+  const btns = (row, cls) => { const bar = el("div", "cacts"); for (const id of row.acts || []) { const d = def(id); if (d) bar.append(ebtn(id === "call" && row.data && row.data.date ? "تغيير الموعد" : d.label, () => actForm(asec, d, row), cls || (["edit", "reject", "invno", "close"].includes(id) || (id === "call" && row.data && row.data.date) ? "sbtn ebtn" : "pbtn stbtn"))); } return bar.children.length ? bar : null; };
+  m.append(secHead(s.title, undefined, s.note));
+  if ((s.data.add || []).length) { const bar = el("div", "ebar2"); for (const id of s.data.add) { const d = def(id); if (d) bar.append(ebtn(d.label, () => actForm(asec, d, null))); } m.append(bar); }
+  if (!s.data.plans.length) m.append(el("div", "empty", "لا توجد خطة حديد بعد"));
+  for (const pl of s.data.plans) {
+    const box = el("section", "stl"), hd = el("div", "stlh"), nm = el("h3", "", pl.project), code = el("bdi", "pcode", pl.prefix); code.dir = "ltr"; hd.append(nm, code); box.append(hd);
+    if (pl.trial) { const t = el("div", "banner warn stlt"); t.append(el("b", "", "تجربة"), el("span", "", "كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين")); const b = btns(pl.row, "sbtn ebtn"); if (b) t.append(b); box.append(t); }
+    const left = Math.max(0, pl.total - pl.got), nx = pl.next, st = el("div", "stlk");
+    const k = (l, v, u) => { const d = el("div"), b = el("b", "", v); if (u) b.append(" ", el("small", "", u)); d.append(el("span", "", l), b); st.append(d); };
+    k("الإجمالي", ton2(pl.total), "طن"); k("وصل", ton2(pl.got), "طن"); k("مطلوب ولم يصل", ton2(pl.called), "طن"); k("الباقي", ton2(left), "طن"); box.append(st);
+    const pb = el("div", "stlb"), f = el("i"); f.style.width = Math.min(100, pl.total ? (pl.got / pl.total) * 100 : 0) + "%"; pb.append(f); pb.setAttribute("role", "img"); pb.setAttribute("aria-label", ton2(pl.got) + " / " + ton2(pl.total)); box.append(pb);
+    if (nx) { const n = el("p", "stln"); n.append(el("span", "muted", "الدفعة القادمة"), " ", el("b", "", nx.n + " — " + L2(nx, "ar")), ...(nx.date ? [" ", el("span", "pill eng", dmy(nx.date))] : [])); box.append(n); }
+    // one order open by default: the first that waits for this person, else the one with the next delivery
+    const waits = (po) => (po.row.acts || []).some((a) => (a === "approve" || (a === "price" && po.st === "draft")) && !po.hold) || po.dl.some((x) => (x.row.acts || []).some((a) => !["edit", "call"].includes(a) || (a === "call" && !x.date)));
+    const first = pl.pos.find(waits) || pl.pos.find((po) => nx && po.dl.some((x) => x.n === nx.n)) || pl.pos[0];
+    for (const po of pl.pos) {
+      const key = pl.pid + "~" + po.no;
+      const d = el("details", "stpo"), sm = el("summary"); d.open = SOPEN.has(key) ? SOPEN.get(key) : po === first; d.ontoggle = () => SOPEN.set(key, d.open);
+      const ref = el("bdi", "stref", po.ref); ref.dir = "ltr"; const tt = el("span", "stt"); tt.append(ref, el("b", "", L2(po, "ar")));
+      const sx = po.hold && po.st !== "approved" ? ["bad", "معلّق"] : STL[po.st] || ["", po.st], w = el("span", "stw"); w.append(el("b", "", ton2(po.ton)), " ", el("small", "", "طن"));
+      sm.append(tt, w, el("span", "pill " + sx[0], sx[1])); d.append(sm);
+      const bd = el("div", "stbd");
+      if (po.hold) bd.append(el("div", "banner bad", L2(po.hold, "ar")));
+      if (po.rej) bd.append(el("div", "banner bad", "أُرجع السعر: " + po.rej));
+      if (po.rate) { const kv = el("div", "kv stkv"); kv.append(el("span", "", "المورد"), el("b", "", po.supplier), el("span", "", "سعر الطن قبل الضريبة"), el("b", po.over ? "wv" : "", fmt2(po.rate)), el("span", "", "الإجمالي شامل الضريبة"), el("b", "", fmt2(po.net * 1.15))); bd.append(kv); if (po.over) bd.append(el("div", "banner warn", "السعر أعلى من المستهدف في ملف التكاليف")); }
+      const pa = btns(po.row); if (pa) bd.append(pa);
+      if (po.pdf) bd.append(ebtn("أمر الشراء PDF", () => {}, "sbtn ebtn stpdf")), bd.lastChild.onclick = (e) => openDoc({ open: { t: "spo", id: po.pdf } }, e.currentTarget);
+      for (const x of po.dl) {
+        const c = el("article", "stdl"), h = el("header"), q = SDL[x.st] || ["", x.st], ttl = el("div", "grow"); ttl.append(el("b", "", L2(x, "ar")), el("span", "", LANG === "en" ? x.ar : x.en)); ttl.lastChild.lang = LANG === "en" ? "ar" : "en"; ttl.lastChild.dir = LANG === "en" ? "rtl" : "ltr";
+        const wt = el("div", "stwt"); wt.append(el("b", "", ton2(x.ton)), el("small", "", "طن")); h.append(el("span", "stnn", String(x.n)), ttl, wt); c.append(h);
+        const t = el("table", "sttb"), hr = el("tr"), showR = x.lines.some((l) => l.rcv !== null) && !["open", "draft", "hold"].includes(x.st); for (const z of ["القطر", "الطول", "العدد", ...(showR ? ["وصل"] : []), "الوزن"]) { const th = el("th", "", z); th.scope = "col"; hr.append(th); } t.append(hr);
+        const cell = (v, u, cls) => { const td = el("td", cls || ""), b = el("bdi", "", v); b.dir = "ltr"; td.append(b, " ", el("small", "", u)); return td; };
+        for (const l of x.lines) { const u = l.u === "sheet" ? "لوح" : "سيخ", tr = el("tr"); tr.append(cell("Ø" + l.d, "مم", "std"), cell(String(l.len), "م"), cell(l.qty.toLocaleString("en-US"), u), ...(showR ? [cell(String(l.rcv || 0), u, (l.rcv || 0) < l.qty ? "stlow" : "stok")] : []), cell(ton2(l.ton), "طن")); t.append(tr); }
+        c.append(t);
+        const ft = el("div", "stft"), pills = el("div", "tags"); pills.append(el("span", "pill " + q[0], q[1])); if (x.date) pills.append(el("span", "pill" + (x.late ? " bad" : ""), (x.late ? "متأخرة، موعدها " : "الموعد ") + dmy(x.date))); ft.append(pills);
+        if (x.st === "open" || x.st === "draft" || x.st === "hold") ft.append(el("p", "", x.wait ? "بعد وصول الدفعة " + x.wait : L2(x, "gate")));
+        if (x.note || x.noteEn) ft.append(el("p", "stno", L2(x, "note")));
+        if ((x.grn || []).length) { const g = el("p"); g.append("محضر الاستلام ", ...x.grn.flatMap((n, i) => { const b = el("bdi", "ref", n); b.dir = "ltr"; return i ? [" · ", b] : [b]; })); ft.append(g); }
+        if (x.short) ft.append(el("p", "", "أُغلقت على المستلم: " + x.short));
+        if (x.inv) { const g = el("p"); g.append("الفاتورة ", el("bdi", "", x.inv.no), " · " + ton2(x.inv.ton) + " طن · " + fmt2(x.inv.amount)); ft.append(g); for (const y of x.inv.why) ft.append(el("div", "banner bad", y)); }
+        c.append(ft); const da = btns(x.row); if (da) c.append(da); bd.append(c);
+      }
+      d.append(bd); box.append(d);
+    }
+    m.append(box);
+  }
 }
 // one card per subcontractor: his projects inside, where he reached, what he received, and every gap as an alert
 // search and folding of quiet accounts (kept across redraws); a card is «active» with an agreement, a balance, or a movement
