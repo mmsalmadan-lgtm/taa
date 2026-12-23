@@ -413,7 +413,10 @@ Known good totals (2026-11-09): contracts 14,259,433.75 · collected 7,751,477.4
   `…/bird-webhook/shop` (catalog / order / view). The business now belongs to Rent a Tool — open changes and decisions are in the bot
   repo's `HANDOFF.md` (VAT on the fee, Ali Reda as recipient, RAT payment, brand name, switching it on). Menu link «مواد» on index, price and store.
 
-## «خطة الحديد» (23 Dec 2026; server: taa-bot core/steel.ts)
-- Sub-tab of «المشتريات والمواد» (`BTABS` steel, `steelView`): figures of the plan, one `<details>` per purchase order (one open by default), one box per
-  delivery as on the printed order, buttons = the server's `row.acts` through `actForm`; prices only when the bot sent them; PDF = `openDoc` t `spo`.
-  English mode takes the plan's own English names (`L2`). Checked against the real bot code on a local server (four roles, 390 / 1280 / EN).
+## «خطة الحديد» and «مشاريعي» (23 Dec 2026; server: taa-bot core/steel.ts)
+- One record, two places (owner): the PROJECT page holds the plan (`recTab "steel"` «الحديد», `steelView(panel, "proj", pid)`: request → call → receive);
+  «المشتريات» ← «طلبات وأوامر الشراء» shows only what a project requested (`steelView(m, "buy")`: price, approve, issue, invoice, pay). `STPM` = the acts
+  that belong to the project page. Buttons are the server's `row.acts` through `actForm`; prices only when the bot sent them; PDF = `openDoc` t `spo`.
+- «مشاريعي» (`myProjects`, `mineP`, `MYROLES`): a site engineer / supervisor / MEP engineer lands on HIS projects (from `D.cmd.projects`, already limited by
+  the bot) and opens each one: overview (`cprojBody`, shared with `cprojDlg`) and steel. No amounts. «مساحتي» stays as his second page.
+- English mode takes the plan's own English names (`L2`). Checked on the real bot code on a local server (owner, supervisor, JR, finance, accountant).

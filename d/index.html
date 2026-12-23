@@ -875,7 +875,7 @@ main>.kpis:not(.kpis~.kpis) :focus-visible{outline-color:var(--on-board)}
 .stdl>header{display:flex;align-items:center;gap:12px;background:var(--board);color:var(--on-board);padding:10px 12px}.stdl .grow{flex:1;min-width:0}.stdl .grow b,.stdl .grow span{display:block;text-align:start}.stdl .grow span{font-size:12px;color:var(--on-board-m)}[dir="rtl"] .stdl .grow span{text-align:right}[dir="ltr"] .stdl .grow span{text-align:left}
 .stnn{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--brand);border-radius:6px;font-family:var(--f-disp);font-weight:700;font-size:18px}.stwt{text-align:center;line-height:1.2}.stwt b{display:block;font-family:var(--f-disp);font-size:19px;font-variant-numeric:tabular-nums}.stwt small{color:var(--on-board-m)}
 .sttb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sttb th{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk);padding:6px 4px;text-align:center}.sttb td{padding:9px 4px;text-align:center;border-top:1px solid var(--line);font-weight:600;white-space:nowrap}.sttb .std bdi{color:var(--brand)}.sttb .stlow bdi{color:var(--crit)}.sttb .stok bdi{color:var(--acc9)}
-.stft{padding:10px 12px;font-size:13.5px}.stft p{margin:6px 0 0}.stft .stno{font-weight:600}.stdl>.cacts{margin:0;padding:10px 12px}
+.stft{padding:10px 12px;font-size:13.5px}.stft p{margin:6px 0 0}.stft .stno{font-weight:600}.stbd>.strq{color:var(--muted);font-size:13.5px}.stdl>.cacts{margin:0;padding:10px 12px}
 @media (max-width:560px){.stlk{grid-template-columns:1fr 1fr}.stpo summary{flex-wrap:nowrap;gap:8px 10px}.stpo .stw{font-size:14px}}
 </style>
 </head>
@@ -926,6 +926,34 @@ const pct = (f) => Math.round((f || 0) * 100) + "%";
 const LK = "taa.dash.lang";
 let LANG = (() => { try { return localStorage.getItem(LK) === "en" ? "en" : "ar"; } catch { return "ar"; } })();
 const EN = {
+"مشاريعي": "My projects",
+"→ مشاريعي": "→ My projects",
+"الحديد": "Steel",
+"لم يُطلب": "Not requested",
+"عند المشتريات": "With purchasing",
+"جاهز للإصدار": "Ready to issue",
+"صدر": "Issued",
+"طلبات الحديد من المشاريع": "Steel requests from projects",
+"تطلبها إدارة المشروع، تسجل المشتريات السعر، يعتمده المدير المالي، ثم تصدر المشتريات أمر الشراء.": "Requested by the project's management; purchasing enters the price, finance approves it, then purchasing issues the purchase order.",
+"تجربة — لا ترسل للمورد": "Trial. Do not send to the supplier",
+"طلبه {x}، أول دفعة في الموقع {n}": "Requested by {x}, first delivery on site {n}",
+"قبل إصدار أمر الشراء": "Before the purchase order is issued",
+"هذا الطلب فقط": "This request only",
+"كل الطلبات غير المعتمدة": "All requests not yet approved",
+"إصدار أمر الشراء": "Issue purchase order",
+"يصدر أمر الشراء PDF ويُحسب التزاماً على المشروع. أرسله للمورد، والتوريد على دفعات يطلبها الموقع.": "The purchase order PDF is issued and counted as a commitment on the project. Send it to the supplier; the site calls each delivery.",
+"صدر أمر الشراء {x} ✅": "Purchase order {x} issued ✅",
+"لم يصل طلب من إدارة المشروع": "No request from the project yet",
+"ينتظر الاعتماد المالي": "Waiting for the financial approval",
+"سُجّل السعر ✅ على {n} طلبات — عند المدير المالي": "Price recorded ✅ for {n} requests. Waiting for finance",
+"أرسل للمشتريات": "Send to purchasing",
+"طلب شراء من إدارة المشروع": "Purchase request from the project",
+"يصل الطلب للمشتريات لتسعيره، وبعد الاعتماد المالي تصدر أمر الشراء.": "Purchasing prices the request and issues the order after the financial approval.",
+"متى تحتاج أول دفعة في الموقع *": "When is the first delivery needed on site *",
+"ملاحظة للمشتريات": "Note to purchasing",
+"أُرسل الطلب للمشتريات ✅": "Request sent to purchasing ✅",
+"عليك {n}": "{n} for you",
+"الحديد: وصل {n} من {n} طن": "Steel: {n} of {n} ton received",
 "اكتب اسم المورد": "Enter the supplier name",
 "سعر الطن غير منطقي — اكتبه بالريال قبل الضريبة": "The rate per ton does not look right. Enter it in SAR, excl. VAT",
 "أمر الشراء معتمد — لا يتغير سعره": "The purchase order is approved; its price cannot change",
@@ -3431,7 +3459,7 @@ const TABS = [
   { v: "cmd", t: "مركز القيادة", fam: "var(--eng6)", g: "الأقسام" },
   { v: "sales", t: "المبيعات والعقود", ids: ["changes", "leads", "estimates", "quotes", "ccontracts", "variations"], fam: "var(--ui)", g: "الأقسام" },
   { v: "subc", t: "مقاولو الباطن والتعاقدات", ids: ["subreg", "opps", "offers", "awards"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
-  { v: "buy", t: "المشتريات والمواد", ids: ["reqs", "purchases", "sups", "matreq", "ownmat", "steel"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
+  { v: "buy", t: "المشتريات والمواد", ids: ["reqs", "purchases", "sups", "matreq", "ownmat"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
   { v: "site", t: "التنفيذ والجودة", ids: ["programme", "lookahead", "dailyplan", "ptasks", "constraints", "dreports", "teams", "quality", "defects", "insp", "findings", "gates", "qaplan", "bfqa", "pours", "units"], fam: "var(--eng6)", f: "eng", g: "الأقسام" },
   { v: "res", t: "الموارد والعمالة", ids: ["lreq", "ltsh", "lsup", "lwk", "linv"], fam: "var(--eng6)", f: "eng", g: "الأقسام" },
   { v: "money", t: "المالية ومراقبة التكلفة", ids: ["receipts", "claims", "custody", "subk", "subrec", "certs"], fam: "var(--acc6)", f: "acc", g: "الأقسام" },
@@ -3688,11 +3716,11 @@ function renderTabs() {
   const row = $("tabRow"); row.replaceChildren(); delete row.dataset.g;
   for (const T of TABS) {
     if (D.chatOnly && T.v !== "bot") continue; // an executor: the assistant only
-    let show = T.v === "home" || T.v === "bot" || (T.v === "proj" ? !!(D.projects && D.projects.length) : T.v === "audit" ? !!D.projects : T.v === "money" ? !!(AUD || MTABS.some((x) => x.ids.some((i) => sec(i)))) : T.v === "data" ? !!(REG && REG.length) : T.v === "ws" ? !!D.ws : T.v === "cmd" ? !!D.cmd : T.v === "buy" ? canEdit() || T.ids.some((x) => sec(x)) : (T.ids || []).some((x) => sec(x)));
+    let show = T.v === "home" || T.v === "bot" || (T.v === "proj" ? !!(D.projects && D.projects.length) || mineP().length > 0 : T.v === "audit" ? !!D.projects : T.v === "money" ? !!(AUD || MTABS.some((x) => x.ids.some((i) => sec(i)))) : T.v === "data" ? !!(REG && REG.length) : T.v === "ws" ? !!D.ws : T.v === "cmd" ? !!D.cmd : T.v === "buy" ? canEdit() || T.ids.some((x) => sec(x)) || steelBuys() : (T.ids || []).some((x) => sec(x)));
     if (!show) continue;
     if (T.g && row.dataset.g !== T.g) { row.dataset.g = T.g; row.append(el("div", "tgrp", T.g)); }
     const b = el("button", "tab"); b.type = "button"; b.style.setProperty("--fam", T.fam);
-    b.append(icon(T.v), el("span", "", T.t));
+    b.append(icon(T.v), el("span", "", T.v === "proj" && !D.projects ? "مشاريعي" : T.t));
     if (T.v === "home" && !D.ws) { const w = sec("wait"); if (w && w.table.rows.length) b.append(el("span", "n", String(w.table.rows.length))); }
     if (T.v === "ws" && D.ws.counts.today) b.append(el("span", "n", String(D.ws.counts.today)));
     if (view === T.v || (view === "more" && T.v === "home")) b.setAttribute("aria-current", "page");
@@ -5257,6 +5285,11 @@ function dsec(title, items, emptyT) {
 }
 function cprojDlg(p, money) {
   const body = $("dlgBody"); body.replaceChildren(el("h3", "", p.name + (p.code ? " — " + p.code : "")));
+  cprojBody(p, money, body);
+  const bar = el("div", "dbar"), close = el("button", "sbtn", "إغلاق"); close.type = "button"; close.onclick = () => $("dlg").close(); bar.append(close); body.append(bar);
+  $("dlg").showModal();
+}
+function cprojBody(p, money, body) {
   const hd = el("div", "cptop"); hd.append(stBadge(p.status), el("span", "fresh " + p.fresh, FRESH[p.fresh] + (p.fieldAt ? " · آخر تحديث ميداني " + dmy(p.fieldAt) : ""))); body.append(hd);
   body.append(dsec("المسؤولون", ["المهندس: " + ((p.engineer || []).join("، ") || "غير محدد"), "مشرف الموقع: " + ((p.siteLead || []).join("، ") || "غير محدد")]));
   if (p.problems.length) body.append(dsec("المشاكل", p.problems));
@@ -5270,8 +5303,6 @@ function cprojDlg(p, money) {
   body.append(dsec("التمويل", [p.funding.t]));
   { const av = (((D.cmd || {}).assist || {}).views || []).find((v) => String(v.pid) === String(p.id)); if (av) body.append(assistBlock(av)); }
   body.append(dsec("التحصيل التالي", p.next ? [String(p.next.label) + (p.next.date ? " · متوقع " + dmy(p.next.date) : "") + (money && p.next.amount !== undefined ? " · " + fmt(p.next.amount) : "")] : [], "لا تحصيل مجدول في التوقع"));
-  const bar = el("div", "dbar"), close = el("button", "sbtn", "إغلاق"); close.type = "button"; close.onclick = () => $("dlg").close(); bar.append(close); body.append(bar);
-  $("dlg").showModal();
 }
 function ivCard(x) {
   const today = rToday(), late = !!(x.due && x.due < today && x.status !== "resolved");
@@ -5928,57 +5959,74 @@ function wallView(m) {
 // owner, 10 Nov 2026 («ادارة المشتريات مبعثرة»): three questions, three tabs — who do we owe (one card per supplier = his Qoyod
 // account, the hand-kept dues inside it), what did we buy (the Qoyod log, then the take-off budget), what do the sites ask for.
 // spec §2: material requirements → purchase requests and orders → deliveries, receipts, returns, stock → owner-supplied materials
-const BTABS = [{ k: "mreq", t: "متطلبات المواد", ids: ["matreq"] }, { k: "req", t: "طلبات وأوامر الشراء", ids: ["reqs", "purchases"] }, { k: "log", t: "التوريدات والاستلام", ids: [] }, { k: "steel", t: "خطة الحديد", ids: ["steel"] }, { k: "own", t: "مواد المالك", ids: ["ownmat"] }, { k: "sups", t: "الموردون", ids: [], sups: true }];
+const BTABS = [{ k: "mreq", t: "متطلبات المواد", ids: ["matreq"] }, { k: "req", t: "طلبات وأوامر الشراء", ids: ["reqs", "purchases"] }, { k: "log", t: "التوريدات والاستلام", ids: [] }, { k: "own", t: "مواد المالك", ids: ["ownmat"] }, { k: "sups", t: "الموردون", ids: [], sups: true }];
 let BT = "mreq";
 function buyView(m) {
   const T = TABS.find((x) => x.v === "buy");
   m.append(page("ش", T.t, "ما يلزم كل نشاط ومن يورّده، ما طُلب واشتُري، ما وصل وقُبل، وما على المالك", T.fam));
-  const avail = BTABS.filter((x) => x.ids.some((i) => sec(i)) || (x.sups && (canEdit() || !!regEnt("suppliers") || !!sec("supcards"))) || (x.k === "log" && canEdit()));
+  const avail = BTABS.filter((x) => x.ids.some((i) => sec(i)) || (x.sups && (canEdit() || !!regEnt("suppliers") || !!sec("supcards"))) || (x.k === "log" && canEdit()) || (x.k === "req" && steelBuys()));
   if (!avail.length) return;
   if (!avail.some((x) => x.k === BT)) BT = avail[0].k;
   const st = el("div", "sub-tabs mtabs");
-  for (const x of avail) { const n = x.k === "req" ? ["reqs"].reduce((t, i) => t + (((sec(i) || {}).table || { rows: [] }).rows.length), 0) : 0; const b = el("button", "", x.t + (n ? " (" + n + ")" : "")); b.type = "button"; b.setAttribute("aria-current", String(BT === x.k)); b.onclick = () => { BT = x.k; draw(); }; st.append(b); }
+  for (const x of avail) { const n = x.k === "req" ? ["reqs"].reduce((t, i) => t + (((sec(i) || {}).table || { rows: [] }).rows.length), 0) + steelOpen() : 0; const b = el("button", "", x.t + (n ? " (" + n + ")" : "")); b.type = "button"; b.setAttribute("aria-current", String(BT === x.k)); b.onclick = () => { BT = x.k; draw(); }; st.append(b); }
   m.append(st);
   const cur = avail.find((x) => x.k === BT);
   if (cur.k === "log") { plogBox(m); matBox(m); }
   if (cur.sups) supsView(m);
-  if (cur.k === "steel") return steelView(m);
-  if (cur.k === "req" && !cur.ids.some((i) => sec(i))) m.append(el("div", "empty", "لا توجد طلبات من المواقع — تصل من البوت: طلب الموقع ← أمر الشراء ← الاستلام ← الفاتورة ← الدفع."));
+  if (cur.k === "req" && steelBuys()) steelView(m, "buy");
+  if (cur.k === "req" && !steelOpen() && !cur.ids.some((i) => sec(i))) m.append(el("div", "empty", "لا توجد طلبات من المواقع — تصل من البوت: طلب الموقع ← أمر الشراء ← الاستلام ← الفاتورة ← الدفع."));
   if (["mreq", "own"].includes(cur.k)) { for (const id of cur.ids) { const s = sec(id); if (s) m.append(secHead(s.title, s.table ? s.table.rows.length : undefined, noteOf(s)), ...cards(s, "acc")); } return; }
   for (const id of cur.ids) { const s = sec(id); if (!s) continue; m.append(secHead(id === "purchases" ? "دورة الشراء: الطلب ← المراجعة الفنية ← التسعير والميزانية ← الاعتماد ← أمر الشراء ← الاستلام ← الفاتورة ← الدفع ← الإغلاق" : s.title, s.table ? s.table.rows.length : undefined, noteOf(s)), ...cards(s, "acc")); }
 }
 // «خطة الحديد» (owner, 23 Dec 2026): one purchase order per stage, supplied in deliveries — each delivery its own box, as on the printed
 // order. The bot (core/steel.ts) decides what this person may see and press; prices are present only when it sent them.
-const STL = { draft: ["", "بانتظار السعر"], fin: ["warn", "بانتظار الاعتماد"], approved: ["ok", "معتمد"] };
-const SDL = { hold: ["bad", "معلّقة"], draft: ["", "قبل الاعتماد"], open: ["", "لم تُطلب"], called: ["eng", "مطلوبة"], partial: ["warn", "ناقصة"], received: ["ok", "وصلت"], invoiced: ["warn", "بانتظار الدفع"], diff: ["bad", "الفاتورة غير مطابقة"], paid: ["ok", "مكتملة"] };
+// Two places, one record (owner, 23 Dec 2026: «المفروض في صفحة المشروع. المشتريات يجيهم طلب من إدارة المشروع والمشتريات تصدر أمر
+// الشراء»): the PROJECT page holds the whole plan and the steps of whoever runs the project; purchasing sees only what was requested.
+const STL = { draft: ["", "لم يُطلب"], req: ["warn", "عند المشتريات"], fin: ["warn", "بانتظار الاعتماد"], ok: ["eng", "جاهز للإصدار"], approved: ["ok", "صدر"] };
+const STPM = ["import", "endtrial", "request", "edit", "release", "call", "recv"];
+const steelPlans = () => ((sec("steel") || {}).data || {}).plans || [];
+const steelBuys = () => steelPlans().some((x) => x.buy && x.pos.some((p) => p.st !== "draft"));
+const steelOpen = () => steelPlans().reduce((t, x) => t + (x.buy ? x.pos.filter((p) => ["req", "fin", "ok"].includes(p.st)).length : 0), 0);
+const steelOf = (pid) => steelPlans().find((x) => x.pid === pid);
+// the projects of a person who has no company-wide list (site engineer, supervisor, MEP): his own, from the command centre's records
+const mineP = () => (D.projects || !D.cmd || !(D.roles || []).some((x) => MYROLES.includes(x)) ? [] : D.cmd.projects || []);
+const SDL = { hold: ["bad", "معلّقة"], draft: ["", "قبل إصدار أمر الشراء"], open: ["", "لم تُطلب"], called: ["eng", "مطلوبة"], partial: ["warn", "ناقصة"], received: ["ok", "وصلت"], invoiced: ["warn", "بانتظار الدفع"], diff: ["bad", "الفاتورة غير مطابقة"], paid: ["ok", "مكتملة"] };
 const SOPEN = new Map(); // which orders this person opened or closed, kept across redraws
 const L2 = (o, k) => (LANG === "en" ? o[k + "En"] || o.en || o[k] : o[k]);
 const ton2 = (n) => (+n || 0).toFixed(2);
-function steelView(m) {
-  const s = sec("steel"), A = s.data.acts, asec = { id: "steel", data: s.data }, def = (id) => A.find((x) => x.id === id);
-  const btns = (row, cls) => { const bar = el("div", "cacts"); for (const id of row.acts || []) { const d = def(id); if (d) bar.append(ebtn(id === "call" && row.data && row.data.date ? "تغيير الموعد" : d.label, () => actForm(asec, d, row), cls || (["edit", "reject", "invno", "close"].includes(id) || (id === "call" && row.data && row.data.date) ? "sbtn ebtn" : "pbtn stbtn"))); } return bar.children.length ? bar : null; };
-  m.append(secHead(s.title, undefined, s.note));
-  if ((s.data.add || []).length) { const bar = el("div", "ebar2"); for (const id of s.data.add) { const d = def(id); if (d) bar.append(ebtn(d.label, () => actForm(asec, d, null))); } m.append(bar); }
-  if (!s.data.plans.length) m.append(el("div", "empty", "لا توجد خطة حديد بعد"));
+function steelView(m, mode, pid) {
+  const s = sec("steel"); if (!s) return;
+  const buy = mode === "buy", A = s.data.acts, asec = { id: "steel", data: s.data }, def = (id) => A.find((x) => x.id === id);
+  const btns = (row, cls) => { const bar = el("div", "cacts"); for (const id of row.acts || []) { const d = def(id); if (d && STPM.includes(id) !== buy) bar.append(ebtn(id === "call" && row.data && row.data.date ? "تغيير الموعد" : d.label, () => actForm(asec, d, row), cls || (["edit", "reject", "invno", "close"].includes(id) || (id === "call" && row.data && row.data.date) ? "sbtn ebtn" : "pbtn stbtn"))); } return bar.children.length ? bar : null; };
+  if (buy) m.append(secHead("طلبات الحديد من المشاريع", steelOpen(), "تطلبها إدارة المشروع، تسجل المشتريات السعر، يعتمده المدير المالي، ثم تصدر المشتريات أمر الشراء."));
+  else {
+    const im = (s.data.add || []).includes("import") && def("import"), pl0 = steelOf(pid);
+    if (im && (!pl0 || pl0.trial)) { const bar = el("div", "ebar2"); bar.append(ebtn(pl0 ? "استبدال الخطة" : "+ إدخال خطة الحديد", () => actForm(asec, im, { id: "", data: { project: pid } }))); m.append(bar); }
+    if (!pl0) { m.append(el("div", "empty", "لا توجد خطة حديد لهذا المشروع بعد")); return; }
+  }
   for (const pl of s.data.plans) {
-    const box = el("section", "stl"), hd = el("div", "stlh"), nm = el("h3", "", pl.project), code = el("bdi", "pcode", pl.prefix); code.dir = "ltr"; hd.append(nm, code); box.append(hd);
-    if (pl.trial) { const t = el("div", "banner warn stlt"); t.append(el("b", "", "تجربة"), el("span", "", "كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين")); const b = btns(pl.row, "sbtn ebtn"); if (b) t.append(b); box.append(t); }
+    const list = buy ? pl.pos.filter((p) => p.st !== "draft") : pl.pos; if (buy ? !pl.buy || !list.length : pl.pid !== pid) continue;
+    const box = el("section", "stl"), hd = el("div", "stlh"), nm = el("h3", "", pl.project), code = el("bdi", "pcode", pl.prefix); code.dir = "ltr"; hd.append(nm, code); if (buy) box.append(hd);
+    if (pl.trial && buy) box.append(el("div", "banner warn", "تجربة — لا ترسل للمورد"));
+    if (pl.trial && !buy) { const t = el("div", "banner warn stlt"); t.append(el("b", "", "تجربة"), el("span", "", "كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين")); const b = btns(pl.row, "sbtn ebtn"); if (b) t.append(b); box.append(t); }
     const left = Math.max(0, pl.total - pl.got), nx = pl.next, st = el("div", "stlk");
     const k = (l, v, u) => { const d = el("div"), b = el("b", "", v); if (u) b.append(" ", el("small", "", u)); d.append(el("span", "", l), b); st.append(d); };
-    k("الإجمالي", ton2(pl.total), "طن"); k("وصل", ton2(pl.got), "طن"); k("مطلوب ولم يصل", ton2(pl.called), "طن"); k("الباقي", ton2(left), "طن"); box.append(st);
-    const pb = el("div", "stlb"), f = el("i"); f.style.width = Math.min(100, pl.total ? (pl.got / pl.total) * 100 : 0) + "%"; pb.append(f); pb.setAttribute("role", "img"); pb.setAttribute("aria-label", ton2(pl.got) + " / " + ton2(pl.total)); box.append(pb);
-    if (nx) { const n = el("p", "stln"); n.append(el("span", "muted", "الدفعة القادمة"), " ", el("b", "", nx.n + " — " + L2(nx, "ar")), ...(nx.date ? [" ", el("span", "pill eng", dmy(nx.date))] : [])); box.append(n); }
+    k("الإجمالي", ton2(pl.total), "طن"); k("وصل", ton2(pl.got), "طن"); k("مطلوب ولم يصل", ton2(pl.called), "طن"); k("الباقي", ton2(left), "طن"); if (!buy) box.append(st);
+    const pb = el("div", "stlb"), f = el("i"); f.style.width = Math.min(100, pl.total ? (pl.got / pl.total) * 100 : 0) + "%"; pb.append(f); pb.setAttribute("role", "img"); pb.setAttribute("aria-label", ton2(pl.got) + " / " + ton2(pl.total)); if (!buy) box.append(pb);
+    if (nx && !buy) { const n = el("p", "stln"); n.append(el("span", "muted", "الدفعة القادمة"), " ", el("b", "", nx.n + " — " + L2(nx, "ar")), ...(nx.date ? [" ", el("span", "pill eng", dmy(nx.date))] : [])); box.append(n); }
     // one order open by default: the first that waits for this person, else the one with the next delivery
-    const waits = (po) => (po.row.acts || []).some((a) => (a === "approve" || (a === "price" && po.st === "draft")) && !po.hold) || po.dl.some((x) => (x.row.acts || []).some((a) => !["edit", "call"].includes(a) || (a === "call" && !x.date)));
-    const first = pl.pos.find(waits) || pl.pos.find((po) => nx && po.dl.some((x) => x.n === nx.n)) || pl.pos[0];
-    for (const po of pl.pos) {
-      const key = pl.pid + "~" + po.no;
+    const mine = (acts) => (acts || []).filter((a) => STPM.includes(a) !== buy && a !== "edit" && a !== "release");
+    const waits = (po) => mine(po.row.acts).some((a) => a !== "request" && !(a === "price" && po.st === "fin")) || po.dl.some((x) => mine(x.row.acts).some((a) => a !== "call" || !x.date));
+    const first = list.find(waits) || (!buy && list.find((po) => mine(po.row.acts).includes("request"))) || list.find((po) => nx && po.dl.some((x) => x.n === nx.n)) || list[0];
+    for (const po of list) {
+      const key = (buy ? "b~" : "") + pl.pid + "~" + po.no;
       const d = el("details", "stpo"), sm = el("summary"); d.open = SOPEN.has(key) ? SOPEN.get(key) : po === first; d.ontoggle = () => SOPEN.set(key, d.open);
       const ref = el("bdi", "stref", po.ref); ref.dir = "ltr"; const tt = el("span", "stt"); tt.append(ref, el("b", "", L2(po, "ar")));
-      const sx = po.hold && po.st !== "approved" ? ["bad", "معلّق"] : STL[po.st] || ["", po.st], w = el("span", "stw"); w.append(el("b", "", ton2(po.ton)), " ", el("small", "", "طن"));
+      const sx = po.hold && po.st !== "approved" ? ["bad", "معلّق"] : buy && po.st === "req" ? ["warn", "بانتظار السعر"] : STL[po.st] || ["", po.st], w = el("span", "stw"); w.append(el("b", "", ton2(po.ton)), " ", el("small", "", "طن"));
       sm.append(tt, w, el("span", "pill " + sx[0], sx[1])); d.append(sm);
       const bd = el("div", "stbd");
       if (po.hold) bd.append(el("div", "banner bad", L2(po.hold, "ar")));
+      if (po.req) { const q = el("p", "strq"); q.append("طلبه " + po.req.name + "، أول دفعة في الموقع " + dmy(po.req.date)); bd.append(q); if (po.req.note) bd.append(el("p", "strq", po.req.note)); }
       if (po.rej) bd.append(el("div", "banner bad", "أُرجع السعر: " + po.rej));
       if (po.rate) { const kv = el("div", "kv stkv"); kv.append(el("span", "", "المورد"), el("b", "", po.supplier), el("span", "", "سعر الطن قبل الضريبة"), el("b", po.over ? "wv" : "", fmt2(po.rate)), el("span", "", "الإجمالي شامل الضريبة"), el("b", "", fmt2(po.net * 1.15))); bd.append(kv); if (po.over) bd.append(el("div", "banner warn", "السعر أعلى من المستهدف في ملف التكاليف")); }
       const pa = btns(po.row); if (pa) bd.append(pa);
@@ -6194,6 +6242,7 @@ function drawView() {
   if (view === "money") return moneyView(m);
   if (view === "site") return siteView(m);
   if (view === "buy") return buyView(m);
+  if (view === "proj" && !D.projects) return myProjects(m);
   if (view === "proj") return rec ? record(m) : projects(m);
   if (view === "data") return renderData(m);
   if (view === "sales") return salesContracts(m);
@@ -8176,6 +8225,29 @@ function homeBasic(m) {
   if (!ks.length && !w && !list.length) m.append(el("div", "empty", "لا يوجد شيء الآن"));
 }
 
+// «مشاريعي» (owner, 23 Dec 2026: «محمد نظيف عنده صفحة بمشاريعه، وسعيد ويزن كذلك»): the projects a site engineer, supervisor or MEP
+// engineer is assigned to, and each one's page. The bot already limits the records to his projects; no amounts here.
+const MYROLES = ["مهندس الموقع", "المهندس المشرف", "مهندس الكهرباء والسباكة"];
+function myProjects(m) {
+  const all = mineP(), p = rec && all.find((x) => String(x.id) === String(rec)); if (!p) rec = null;
+  if (p) {
+    const back = el("button", "back", "→ مشاريعي"); back.type = "button"; back.onclick = () => { rec = null; draw(); }; m.append(back);
+    const tf = document.createDocumentFragment(); if (p.code) tf.append(el("span", "pcode", p.code)); tf.append(document.createTextNode(p.name)); m.append(page("م", tf, "", "var(--acc6)"));
+    const T = [["ov", "نظرة عامة"], ...(steelOf(p.id) ? [["steel", "الحديد"]] : [])]; if (!T.some((x) => x[0] === recTab)) recTab = "ov";
+    const st = el("div", "sub-tabs"), panel = el("div", "panel");
+    for (const [k, t] of T) { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-current", String(recTab === k)); b.onclick = () => { recTab = k; draw(); }; st.append(b); }
+    m.append(st, panel); if (recTab === "steel") steelView(panel, "proj", p.id); else cprojBody(p, false, panel);
+    return;
+  }
+  m.append(page("م", "مشاريعي", all.length + " مشروع", "var(--acc6)"));
+  const g = el("div", "grid");
+  for (const x of [...all].sort((a, b) => String(a.code).localeCompare(String(b.code)))) {
+    const c = cprojCard(x, false), pl = steelOf(x.id); c.onclick = () => { rec = x.id; recTab = pl ? "steel" : "ov"; draw(); window.scrollTo(0, 0); };
+    if (pl) { const n = pl.pos.reduce((t, po) => t + po.dl.filter((d) => (d.row.acts || []).some((a) => a === "recv" || (a === "call" && !d.date))).length, 0) || (pl.pos.some((po) => po.st !== "draft" && po.st !== "approved") ? 0 : pl.pos.some((po) => (po.row.acts || []).includes("request")) ? 1 : 0); const tg = el("div", "tags"); tg.append(el("span", "pill eng", "الحديد: وصل " + ton2(pl.got) + " من " + ton2(pl.total) + " طن")); if (n) tg.append(el("span", "pill warn", "عليك " + n)); c.append(tg); }
+    g.append(c);
+  }
+  m.append(g);
+}
 function projects(m) {
   const all = D.projects || [];
   const sum = (k) => all.reduce((t, p) => t + p.x[k], 0);
@@ -8391,9 +8463,11 @@ function record(m) {
     ...((() => { const a = AUD && AUD.P[p.name]; if (!a || !a.contract) return []; return a.unknown ? [{ label: "الربح المتوقع", value: "—", sub: "حدّث المراحل والمصروف", f: "in" }] : [{ label: "الربح المتوقع", value: acc(a.profit), neg: a.profit < 0, sub: (Math.round(a.margin * 1000) / 10) + "% · الإنجاز " + Math.round(a.prog * 100) + "%", f: "in", flag: a.est ? ["warn", "تقديري — راجع المراحل والمصروف"] : a.margin < 0 ? ["bad", "خاسر"] : a.margin < 0.10 ? ["warn", "أقل من 10%"] : null }]; })())]));
   const st = el("div", "sub-tabs"), panel = el("div", "panel");
   const T = [["ov", "نظرة عامة"], ["inst", "الدفعات", p.contracts.reduce((t, k) => t + k.inst.length, 0)], ["exp", "المصروف", p.exp.length], ["subs", "مقاولو الباطن", subsOf(p).who.length], ["docs", "المستندات", (p.docs || []).length], ["notes", "ملاحظات التدقيق"]];
+  if (sec("steel") && (steelOf(p.id) || (p.kind === "str" && (sec("steel").data.add || []).includes("import")))) T.splice(1, 0, ["steel", "الحديد"]); else if (recTab === "steel") recTab = "ov";
   for (const [k, t, n] of T) { const b = el("button", "", t + (n !== undefined ? " (" + n + ")" : "")); b.type = "button"; b.setAttribute("aria-current", String(recTab === k)); b.onclick = () => { recTab = k; draw(); }; st.append(b); }
   m.append(st, panel);
   if (recTab === "ov") overview(p, panel);
+  else if (recTab === "steel") steelView(panel, "proj", p.id);
   else if (recTab === "inst") {
     if (!p.contracts.length) panel.append(el("div", "empty", "لا يوجد عقد مسجّل"));
     const ed = canEdit(), lumpOnly = p.contracts.length && p.contracts.every((k) => k.lump);
@@ -8709,7 +8783,7 @@ async function load1(keep, quiet) {
     $("who").textContent = nameOf(D.name); $("who").title = $("who").textContent; $("roles").textContent = D.roles.join(" · ") + " · آخر تحديث " + new Date(D.at).toLocaleTimeString(LANG === "en" ? "en-GB" : "ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
     const mo = $("mode"); mo.hidden = false; mo.replaceChildren(el("span", "bl", "الوضع: "), document.createTextNode(D.mode)); mo.className = "badge" + (D.mode === "فعلي" ? " ok" : D.mode === "إيقاف آمن" ? " bad" : "");
     $("reload").hidden = $("pinBtn").hidden = $("outBtn").hidden = $("bellBtn").hidden = false; pushSync();
-    if (!keep) view = D.ws && !D.ws.team ? "ws" : "home"; // management lands on the company overview; everyone else on his own workspace
+    if (!keep) view = mineP().length ? "proj" : D.ws && !D.ws.team ? "ws" : "home"; // whoever runs projects lands on HIS projects (owner, 23 Dec 2026); management lands on the company overview; everyone else on his own workspace
     draw();
     if (!D.chatOnly && (!keep || !AUD)) refreshAud();
   } catch (e) { if (quiet) return; fail("تعذّر الاتصال", "تحقق من الإنترنت ثم اضغط تحديث."); $("reload").hidden = false; }
