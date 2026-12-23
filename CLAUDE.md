@@ -420,3 +420,6 @@ Known good totals (2026-11-09): contracts 14,259,433.75 · collected 7,751,477.4
 - «مشاريعي» (`myProjects`, `mineP`, `MYROLES`): a site engineer / supervisor / MEP engineer lands on HIS projects (from `D.cmd.projects`, already limited by
   the bot) and opens each one: overview (`cprojBody`, shared with `cprojDlg`) and steel. No amounts. «مساحتي» stays as his second page.
 - English mode takes the plan's own English names (`L2`). Checked on the real bot code on a local server (owner, supervisor, JR, finance, accountant).
+- «المواد» (same day): the project tab holds every material, for structural and finishing projects. `steelView`: material chips (`MATF`), «كل المواد» = progress per
+  material against its ceiling + what waits for this person + «مواد بلا حصر»; one material = its orders. Buttons «+ طلب مادة», «طلب زيادة», «لا نحتاج الباقي» come from the
+  bot's acts. `actForm` lines: `fixed` (no add/delete), `hide` / `ro` columns, option labels in English as the third value.
