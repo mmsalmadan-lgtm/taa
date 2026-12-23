@@ -876,6 +876,8 @@ main>.kpis:not(.kpis~.kpis) :focus-visible{outline-color:var(--on-board)}
 .stnn{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--brand);border-radius:6px;font-family:var(--f-disp);font-weight:700;font-size:18px}.stwt{text-align:center;line-height:1.2}.stwt b{display:block;font-family:var(--f-disp);font-size:19px;font-variant-numeric:tabular-nums}.stwt small{color:var(--on-board-m)}
 .sttb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sttb th{font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk);padding:6px 4px;text-align:center}.sttb td{padding:9px 4px;text-align:center;border-top:1px solid var(--line);font-weight:600;white-space:nowrap}.sttb .std bdi{color:var(--brand)}.sttb .stlow bdi{color:var(--crit)}.sttb .stok bdi{color:var(--acc9)}
 .stft{padding:10px 12px;font-size:13.5px}.stft p{margin:6px 0 0}.stft .stno{font-weight:600}.stbd>.strq{color:var(--muted);font-size:13.5px}.stdl>.cacts{margin:0;padding:10px 12px}
+.mchips{margin:4px 0 12px}.mrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 24px}.mrow{display:block;width:100%;min-height:44px;padding:12px 2px;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:start;cursor:pointer}.mrh{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px}.mrq{font-variant-numeric:tabular-nums;white-space:nowrap}.mrq small{color:var(--muted)}.mhd{margin:22px 0 8px;font-size:15px}.mmiss{border-top:1px solid var(--line);padding:4px 2px}.mmiss summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.mmiss p{margin:0 0 10px}.mmiss p b{display:block}
+.sttb .sti{text-align:start;white-space:normal;padding-inline-start:12px}.sttb .sti small{display:block}.stws{font-size:15px!important}.roc{display:block;min-width:8em;padding:4px 0;font-weight:600}
 @media (max-width:560px){.stlk{grid-template-columns:1fr 1fr}.stpo summary{flex-wrap:nowrap;gap:8px 10px}.stpo .stw{font-size:14px}}
 </style>
 </head>
@@ -946,6 +948,74 @@ const EN = {
 "لم يصل طلب من إدارة المشروع": "No request from the project yet",
 "ينتظر الاعتماد المالي": "Waiting for the financial approval",
 "سُجّل السعر ✅ على {n} طلبات — عند المدير المالي": "Price recorded ✅ for {n} requests. Waiting for finance",
+"طلبات المواد من المشاريع": "Material requests from projects",
+"+ طلب مادة": "+ Request a material",
+"طلب مادة": "Request a material",
+"طلب مادة للمشروع": "Material request for the project",
+"يصل الطلب للمشتريات للتسعير، ثم الاعتماد المالي، ثم أمر الشراء.": "Purchasing prices the request, finance approves it, then the order is issued.",
+"الأصناف *": "Items *",
+"الصنف": "Item",
+"المواصفة أو المقاس": "Specification or size",
+"متى تحتاجها في الموقع *": "When is it needed on site *",
+"+ مواد من الحصر": "+ Materials from the take-off",
+"إضافة مواد من الحصر": "Add materials from the take-off",
+"تُضاف أوامر شراء باقي المواد لخطة المشروع. لا يُرسل شيء للمشتريات حتى تطلبه إدارة المشروع.": "Orders for the other materials are added to the project's plan. Nothing goes to purchasing until the project requests it.",
+"استبدال خطة الحديد": "Replace the steel plan",
+"لا توجد مواد مخططة لهذا المشروع بعد": "No planned materials for this project yet",
+"السقف (الحصر)": "Ceiling (take-off)",
+"زيادة معتمدة": "Approved extra",
+"صدر أمر شرائه": "Ordered",
+"وصل الموقع": "Arrived on site",
+"الباقي من السقف": "Left under the ceiling",
+"أمر واحد": "1 order",
+"{n} أوامر": "{n} orders",
+"مواد بلا حصر ({n})": "Materials with no take-off ({n})",
+"ليس لها سقف بعد. تُطلب من «طلب مادة» حتى تُحصر.": "No ceiling yet. Use «Request a material» until they are taken off.",
+"تنتظر منك": "Waiting for you",
+"لا شيء ينتظر منك. اختر مادة لترى أوامرها.": "Nothing is waiting for you. Choose a material to see its orders.",
+"سعر الوحدة": "Unit price",
+"بانتظار مراجعة الإدارة": "Waiting for management's review",
+"أُلغيت": "Cancelled",
+"أُلغيت: {x}": "Cancelled: {x}",
+"زيادة على {x} ({n}%)": "Extra on {x} ({n}%)",
+"القيمة قبل الضريبة بالسعر الحالي {n}": "Value excl. VAT at the current price {n}",
+"اعتمدها {x}": "Approved by {x}",
+"طلبها {x}": "Requested by {x}",
+"المورد والأسعار": "Supplier and prices",
+"سعر كل صنف لوحدته قبل الضريبة.": "Price per unit of each item, excl. VAT.",
+"الأسعار *": "Prices *",
+"سعر الوحدة قبل الضريبة": "Unit price excl. VAT",
+"سحب الطلب": "Withdraw the request",
+"سحب الطلب من المشتريات": "Withdraw the request from purchasing",
+"قبل إصدار أمر الشراء فقط.": "Only before the purchase order is issued.",
+"اكتب الواصل فعلاً لكل صنف. الناقص يبقى مفتوحاً على المورد.": "Enter what really arrived for each item. Anything missing stays open with the supplier.",
+"هذه آخر كمية، والباقي ما نحتاجه": "This is the last quantity; the rest is not needed",
+"ملاحظات (تلف، نقص…)": "Notes (damage, shortage…)",
+"طلب زيادة": "Request an extra",
+"زيادة فوق السقف": "Extra above the ceiling",
+"الكمية المطلوبة فوق كمية الحصر فقط. تراجعها الإدارة وتعتمدها قبل التسعير والتوريد.": "Only the quantity above the take-off. Management reviews it before pricing and supply.",
+"الزيادة المطلوبة *": "Extra needed *",
+"الزيادة": "Extra",
+"اشرح: وين راحت الكمية، وكم الباقي في الموقع *": "Explain: where the quantity went and what is left on site *",
+"تاريخ الحاجة في الموقع *": "Needed on site by *",
+"اعتماد الزيادة": "Approve the extra",
+"بعد اعتمادك يذهب الطلب للمشتريات للتسعير ثم الاعتماد المالي.": "After your approval it goes to purchasing for a price, then to finance.",
+"رفض الزيادة": "Refuse the extra",
+"تغيير من المالك أو المكتب الهندسي": "Change by the owner or the design office",
+"نقص في الحصر": "Missed in the take-off",
+"هالك أعلى من المخطط": "More waste than planned",
+"تلف أو فقد في الموقع": "Damaged or lost on site",
+"إعادة تنفيذ": "Rework",
+"تقدر تطلب أقل من كمية الدفعة، والباقي يبقى محفوظاً لك ضمن السقف.": "You may call less than the delivery; the rest stays available under the ceiling.",
+"الكمية المطلوبة الآن": "Quantity needed now",
+"تحقق شرط الدفعة، وأغلب مواد الدفعة السابقة رُكّبت": "The delivery condition is met, and most of the previous delivery is fixed",
+"تغيير موعد الدفعة": "Change the delivery date",
+"لا نحتاج الباقي": "The rest is not needed",
+"إلغاء المتبقي": "Cancel the balance",
+"ما تُطلب هذه الكمية ولا تُدفع، ويُقفل أمر الشراء على ما وصل.": "This quantity is neither supplied nor paid; the order closes on what arrived.",
+"اكتب سعر: {x}": "Enter the price: {x}",
+"السعر غير صالح: {x}": "The price is not valid: {x}",
+"لا توجد أوامر": "No orders",
 "أرسل للمشتريات": "Send to purchasing",
 "طلب شراء من إدارة المشروع": "Purchase request from the project",
 "يصل الطلب للمشتريات لتسعيره، وبعد الاعتماد المالي تصدر أمر الشراء.": "Purchasing prices the request and issues the order after the financial approval.",
@@ -3669,15 +3739,16 @@ function actForm(s, d, row) {
     else if (f.type === "bool") { lab.textContent = ""; const w = el("label", "chk"), c = el("input"); c.type = "checkbox"; c.id = id; c.checked = v === undefined ? false : !!v; w.append(c, document.createTextNode(" " + f.label)); box.append(w); get[f.key] = () => c.checked; }
     else if (f.type === "multi") { const w = el("div", "multi"), chosen = new Set(v || []); for (const o of f.options || []) { const l = el("label"), c = el("input"); c.type = "checkbox"; c.value = o.v; c.checked = chosen.has(o.v); l.append(c, el("span", "", o.t)); w.append(l); } if (!(f.options || []).length) w.append(el("span", "muted", "لا يوجد")); box.append(w); get[f.key] = () => [...w.querySelectorAll("input:checked")].map((x) => x.value); }
     else if (f.type === "lines") {
-      const cols = f.cols || [], t = el("table", "items"), hd = el("tr"); for (const c of [...cols.map((x) => x.t), ""]) hd.append(el("th", "", c)); t.append(hd);
+      const cols = f.cols || [], t = el("table", "items"), hd = el("tr"); for (const c of [...cols.filter((x) => !x.hide).map((x) => x.t), ...(f.fixed ? [] : [""])]) hd.append(el("th", "", c)); t.append(hd);
       const addRow = (r) => { const tr = el("tr"), ins = cols.map((c) => { const val = r && r[c.k] !== undefined && r[c.k] !== null ? r[c.k] : "";
-          let i; if (c.opts) { i = el("select"); for (const [ov, ot] of c.opts) { const o = el("option", "", ot); o.value = ov; i.append(o); } if (val !== "") i.value = val; } else { i = el("input"); i.type = "text"; i.value = val; i.style.minWidth = c.num ? "4.5em" : "6.5em"; }
-          if (c.num) { i.inputMode = "decimal"; i.dir = "ltr"; } i.setAttribute("aria-label", c.t); return i; });
-        for (const i of ins) { const td = el("td"); td.append(i); tr.append(td); } const del = el("button", "sbtn", "حذف"); del.type = "button"; del.onclick = () => tr.remove(); const td = el("td"); td.append(del); tr.append(td);
+          let i; if (c.hide || c.ro) { i = el("span", c.ro ? "roc" : "", c.ro ? L2(r, c.k) : ""); i.value = val; return i; }
+          if (c.opts) { i = el("select"); i.style.minWidth = "11em"; for (const [ov, ot, oe] of c.opts) { const o = el("option", "", LANG === "en" && oe ? oe : ot); o.value = ov; i.append(o); } if (val !== "") i.value = val; } else { i = el("input"); i.type = "text"; i.value = val; i.style.minWidth = c.num ? "4.5em" : "6.5em"; }
+          if (c.num) { i.inputMode = "decimal"; i.dir = "ltr"; } i.setAttribute("aria-label", c.t + (r && r.name ? ": " + L2(r, "name") : "")); if (c.num && r && r.hint) i.placeholder = r.hint; return i; });
+        ins.forEach((i, k) => { if (cols[k].hide) return; const td = el("td"); td.append(i); tr.append(td); }); if (!f.fixed) { const del = el("button", "sbtn", "حذف"); del.type = "button"; del.onclick = () => tr.remove(); const td = el("td"); td.append(del); tr.append(td); }
         tr._v = () => Object.fromEntries(cols.map((c, k) => [c.k, ins[k].value])); t.append(tr); };
-      for (const r of v || []) addRow(r); if (!(v || []).length) addRow(null);
+      for (const r of v || []) addRow(r); if (!(v || []).length && !f.fixed) addRow(null);
       const more = el("button", "sbtn", "+ سطر"); more.type = "button"; more.onclick = () => addRow(null);
-      const w = el("div"); w.style.overflowX = "auto"; w.append(t); box.append(w, more);
+      const w = el("div"); w.style.overflowX = "auto"; w.append(t); box.append(w, ...(f.fixed ? [] : [more]));
       get[f.key] = () => [...t.querySelectorAll("tr")].filter((x) => x._v).map((x) => x._v()).filter((o) => Object.values(o).some((y) => String(y).trim()));
     }
     if (f.hint) box.append(el("div", "hint", f.hint));
@@ -5982,68 +6053,91 @@ function buyView(m) {
 // order. The bot (core/steel.ts) decides what this person may see and press; prices are present only when it sent them.
 // Two places, one record (owner, 23 Dec 2026: «المفروض في صفحة المشروع. المشتريات يجيهم طلب من إدارة المشروع والمشتريات تصدر أمر
 // الشراء»): the PROJECT page holds the whole plan and the steps of whoever runs the project; purchasing sees only what was requested.
-const STL = { draft: ["", "لم يُطلب"], req: ["warn", "عند المشتريات"], fin: ["warn", "بانتظار الاعتماد"], ok: ["eng", "جاهز للإصدار"], approved: ["ok", "صدر"] };
-const STPM = ["import", "endtrial", "request", "edit", "release", "call", "recv"];
+const STL = { xrev: ["warn", "بانتظار مراجعة الإدارة"], draft: ["", "لم يُطلب"], req: ["warn", "عند المشتريات"], fin: ["warn", "بانتظار الاعتماد"], ok: ["eng", "جاهز للإصدار"], approved: ["ok", "صدر"] };
+const STPM = ["import", "endtrial", "add", "new", "request", "cancel", "edit", "edit2", "release", "call", "recall", "skip", "recv", "recv2", "extra", "xok", "xno"];
+const STQ = ["edit", "edit2", "reject", "invno", "close", "cancel", "recall", "skip", "extra", "xno", "add"]; // quiet buttons
+const matCan = (pid) => (((sec("steel") || {}).data || {}).can || []).find((c) => c.pid === pid); // may this person ask for a material on this project
+const MATF = new Map(); // the material chosen on each project, kept across redraws
+const qf = (n) => (+n || 0).toLocaleString("en-US", { maximumFractionDigits: 3 });
 const steelPlans = () => ((sec("steel") || {}).data || {}).plans || [];
-const steelBuys = () => steelPlans().some((x) => x.buy && x.pos.some((p) => p.st !== "draft"));
+const steelBuys = () => steelPlans().some((x) => x.buy && x.pos.some((p) => !["draft", "xrev"].includes(p.st)));
 const steelOpen = () => steelPlans().reduce((t, x) => t + (x.buy ? x.pos.filter((p) => ["req", "fin", "ok"].includes(p.st)).length : 0), 0);
 const steelOf = (pid) => steelPlans().find((x) => x.pid === pid);
 // the projects of a person who has no company-wide list (site engineer, supervisor, MEP): his own, from the command centre's records
 const mineP = () => (D.projects || !D.cmd || !(D.roles || []).some((x) => MYROLES.includes(x)) ? [] : D.cmd.projects || []);
-const SDL = { hold: ["bad", "معلّقة"], draft: ["", "قبل إصدار أمر الشراء"], open: ["", "لم تُطلب"], called: ["eng", "مطلوبة"], partial: ["warn", "ناقصة"], received: ["ok", "وصلت"], invoiced: ["warn", "بانتظار الدفع"], diff: ["bad", "الفاتورة غير مطابقة"], paid: ["ok", "مكتملة"] };
+const SDL = { hold: ["bad", "معلّقة"], draft: ["", "قبل إصدار أمر الشراء"], open: ["", "لم تُطلب"], called: ["eng", "مطلوبة"], partial: ["warn", "ناقصة"], received: ["ok", "وصلت"], invoiced: ["warn", "بانتظار الدفع"], diff: ["bad", "الفاتورة غير مطابقة"], paid: ["ok", "مكتملة"], off: ["", "أُلغيت"] };
 const SOPEN = new Map(); // which orders this person opened or closed, kept across redraws
 const L2 = (o, k) => (LANG === "en" ? o[k + "En"] || o.en || o[k] : o[k]);
 const ton2 = (n) => (+n || 0).toFixed(2);
 function steelView(m, mode, pid) {
   const s = sec("steel"); if (!s) return;
   const buy = mode === "buy", A = s.data.acts, asec = { id: "steel", data: s.data }, def = (id) => A.find((x) => x.id === id);
-  const btns = (row, cls) => { const bar = el("div", "cacts"); for (const id of row.acts || []) { const d = def(id); if (d && STPM.includes(id) !== buy) bar.append(ebtn(id === "call" && row.data && row.data.date ? "تغيير الموعد" : d.label, () => actForm(asec, d, row), cls || (["edit", "reject", "invno", "close"].includes(id) || (id === "call" && row.data && row.data.date) ? "sbtn ebtn" : "pbtn stbtn"))); } return bar.children.length ? bar : null; };
-  if (buy) m.append(secHead("طلبات الحديد من المشاريع", steelOpen(), "تطلبها إدارة المشروع، تسجل المشتريات السعر، يعتمده المدير المالي، ثم تصدر المشتريات أمر الشراء."));
+  const btns = (row, cls) => { const bar = el("div", "cacts"); for (const id of row.acts || []) { const d = def(id); if (d && STPM.includes(id) !== buy) bar.append(ebtn(d.label, () => actForm(asec, d, row), cls || (STQ.includes(id) ? "sbtn ebtn" : "pbtn stbtn"))); } return bar.children.length ? bar : null; };
+  if (buy) m.append(secHead("طلبات المواد من المشاريع", steelOpen(), "تطلبها إدارة المشروع، تسجل المشتريات السعر، يعتمده المدير المالي، ثم تصدر المشتريات أمر الشراء."));
   else {
-    const im = (s.data.add || []).includes("import") && def("import"), pl0 = steelOf(pid);
-    if (im && (!pl0 || pl0.trial)) { const bar = el("div", "ebar2"); bar.append(ebtn(pl0 ? "استبدال الخطة" : "+ إدخال خطة الحديد", () => actForm(asec, im, { id: "", data: { project: pid } }))); m.append(bar); }
-    if (!pl0) { m.append(el("div", "empty", "لا توجد خطة حديد لهذا المشروع بعد")); return; }
+    const im = (s.data.add || []).includes("import") && def("import"), pl0 = steelOf(pid), me = matCan(pid), nw = me && A.find((x) => x.id === "new" && x.kind === me.kind), bar = el("div", "ebar2");
+    if (nw) bar.append(ebtn(nw.label, () => actForm(asec, nw, { id: pid }), "pbtn stbtn"));
+    if (im && me && me.kind === "str" && (!pl0 || pl0.trial)) bar.append(ebtn(pl0 ? "استبدال خطة الحديد" : "+ إدخال خطة الحديد", () => actForm(asec, im, { id: "", data: { project: pid } })));
+    if (pl0) { const b = btns(pl0.row, "sbtn ebtn"); if (b) bar.append(...b.children); }
+    if (bar.children.length) m.append(bar);
+    if (!pl0 || !pl0.pos.length) { m.append(el("div", "empty", "لا توجد مواد مخططة لهذا المشروع بعد")); return; }
   }
   for (const pl of s.data.plans) {
-    const list = buy ? pl.pos.filter((p) => p.st !== "draft") : pl.pos; if (buy ? !pl.buy || !list.length : pl.pid !== pid) continue;
+    let list = buy ? pl.pos.filter((p) => !["draft", "xrev"].includes(p.st)) : pl.pos; if (buy ? !pl.buy || !list.length : pl.pid !== pid) continue;
     const box = el("section", "stl"), hd = el("div", "stlh"), nm = el("h3", "", pl.project), code = el("bdi", "pcode", pl.prefix); code.dir = "ltr"; hd.append(nm, code); if (buy) box.append(hd);
     if (pl.trial && buy) box.append(el("div", "banner warn", "تجربة — لا ترسل للمورد"));
-    if (pl.trial && !buy) { const t = el("div", "banner warn stlt"); t.append(el("b", "", "تجربة"), el("span", "", "كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين")); const b = btns(pl.row, "sbtn ebtn"); if (b) t.append(b); box.append(t); }
-    const left = Math.max(0, pl.total - pl.got), nx = pl.next, st = el("div", "stlk");
-    const k = (l, v, u) => { const d = el("div"), b = el("b", "", v); if (u) b.append(" ", el("small", "", u)); d.append(el("span", "", l), b); st.append(d); };
-    k("الإجمالي", ton2(pl.total), "طن"); k("وصل", ton2(pl.got), "طن"); k("مطلوب ولم يصل", ton2(pl.called), "طن"); k("الباقي", ton2(left), "طن"); if (!buy) box.append(st);
-    const pb = el("div", "stlb"), f = el("i"); f.style.width = Math.min(100, pl.total ? (pl.got / pl.total) * 100 : 0) + "%"; pb.append(f); pb.setAttribute("role", "img"); pb.setAttribute("aria-label", ton2(pl.got) + " / " + ton2(pl.total)); if (!buy) box.append(pb);
-    if (nx && !buy) { const n = el("p", "stln"); n.append(el("span", "muted", "الدفعة القادمة"), " ", el("b", "", nx.n + " — " + L2(nx, "ar")), ...(nx.date ? [" ", el("span", "pill eng", dmy(nx.date))] : [])); box.append(n); }
+    if (pl.trial && !buy) { const t = el("div", "banner warn stlt"); t.append(el("b", "", "تجربة"), el("span", "", "كل خطوة هنا للتجربة: لا التزامات ولا تكاليف ولا رسائل للموظفين")); box.append(t); }
+    const nx = pl.next, M = pl.mats || []; let pick = MATF.get(pl.pid); if (!M.some((x) => x.k === pick)) pick = M.length === 1 ? M[0].k : "";
+    const prog = (x) => { const f = el("div", "stlb"), i = el("i"), t = (x.cap || 0) + (x.extra || 0) || x.issued || 0; i.style.width = Math.min(100, t ? (x.got / t) * 100 : 0) + "%"; f.append(i); f.setAttribute("role", "img"); f.setAttribute("aria-label", qf(x.got) + " / " + qf(t)); return f; };
+    if (!buy) {
+      if (M.length > 1) { const ch = el("div", "hsum mchips"); for (const x of [{ k: "", t: "كل المواد", en: "All materials" }, ...M]) { const b = el("button", "chip", LANG === "en" ? x.en : x.t); b.type = "button"; b.setAttribute("aria-pressed", String(pick === x.k)); b.onclick = () => { MATF.set(pl.pid, x.k); draw(); }; ch.append(b); } box.append(ch); }
+      const x = M.find((y) => y.k === pick);
+      if (x && x.u) {
+        const u = LANG === "en" ? x.uEn : x.u, st = el("div", "stlk"), k = (l, v) => { const d = el("div"), b = el("b", "", x.k === "rebar" ? ton2(v) : qf(v)); b.append(" ", el("small", "", u)); d.append(el("span", "", l), b); st.append(d); };
+        if (x.cap !== null) k("السقف (الحصر)", x.cap); if (x.extra) k("زيادة معتمدة", x.extra); k("صدر أمر شرائه", x.issued); k("وصل الموقع", x.got); if (x.cap !== null) k("الباقي من السقف", Math.max(0, x.cap + (x.extra || 0) - x.got)); box.append(st, prog(x));
+      }
+      if (!pick) {
+        const t = el("div", "mrows"); for (const y of M) { const b = el("button", "mrow"), u = LANG === "en" ? y.uEn : y.u, tot = (y.cap || 0) + (y.extra || 0) || y.issued || 0, v = el("bdi", "", y.u ? (y.k === "rebar" ? ton2(y.got) + " / " + ton2(tot) : qf(y.got) + " / " + qf(tot)) : ""); v.dir = "ltr"; b.type = "button"; const h = el("span", "mrh"), q = el("span", "mrq"); if (y.u && tot) q.append(v, " ", el("small", "", u)); else q.append(el("small", "", y.n === 1 ? "أمر واحد" : y.n + " أوامر")); h.append(el("b", "", LANG === "en" ? y.en : y.t), q); b.append(h); if (y.u && tot) b.append(prog(y)); b.onclick = () => { MATF.set(pl.pid, y.k); draw(); }; t.append(b); }
+        box.append(t);
+        if ((pl.miss || []).length) { const d = el("details", "mmiss"), sm = el("summary", "", "مواد بلا حصر (" + pl.miss.length + ")"); d.append(sm, el("p", "small muted", "ليس لها سقف بعد. تُطلب من «طلب مادة» حتى تُحصر.")); for (const z of pl.miss) { const p = el("p"); p.append(el("b", "", L2(z, "ar")), el("span", "", LANG === "en" ? z.whyEn : z.why)); d.append(p); } box.append(d); }
+      } else list = list.filter((p) => p.mat === pick);
+    }
+    if (nx && !buy && list.some((p) => p.dl.some((x) => x.n === nx.n))) { const n = el("p", "stln"), z = list.flatMap((p) => p.dl).find((x) => x.n === nx.n); n.append(el("span", "muted", "الدفعة القادمة"), " ", el("b", "", z.k + " — " + L2(nx, "ar")), ...(nx.date ? [" ", el("span", "pill eng", dmy(nx.date))] : [])); box.append(n); }
     // one order open by default: the first that waits for this person, else the one with the next delivery
-    const mine = (acts) => (acts || []).filter((a) => STPM.includes(a) !== buy && a !== "edit" && a !== "release");
-    const waits = (po) => mine(po.row.acts).some((a) => a !== "request" && !(a === "price" && po.st === "fin")) || po.dl.some((x) => mine(x.row.acts).some((a) => a !== "call" || !x.date));
+    const mine = (acts) => (acts || []).filter((a) => STPM.includes(a) !== buy && !["edit", "edit2", "release", "cancel", "extra", "skip", "recall"].includes(a));
+    const waits = (po) => mine(po.row.acts).some((a) => a !== "request" && !(["price", "price2"].includes(a) && po.st === "fin")) || po.dl.some((x) => mine(x.row.acts).some((a) => a !== "call" || !x.date));
     const first = list.find(waits) || (!buy && list.find((po) => mine(po.row.acts).includes("request"))) || list.find((po) => nx && po.dl.some((x) => x.n === nx.n)) || list[0];
+    if (!buy && !pick) { list = list.filter(waits); box.append(el("h4", "mhd", list.length ? "تنتظر منك" : "لا شيء ينتظر منك. اختر مادة لترى أوامرها.")); }
     for (const po of list) {
-      const key = (buy ? "b~" : "") + pl.pid + "~" + po.no;
+      const gen = po.mat !== "rebar", key = (buy ? "b~" : "") + pl.pid + "~" + po.no;
       const d = el("details", "stpo"), sm = el("summary"); d.open = SOPEN.has(key) ? SOPEN.get(key) : po === first; d.ontoggle = () => SOPEN.set(key, d.open);
-      const ref = el("bdi", "stref", po.ref); ref.dir = "ltr"; const tt = el("span", "stt"); tt.append(ref, el("b", "", L2(po, "ar")));
-      const sx = po.hold && po.st !== "approved" ? ["bad", "معلّق"] : buy && po.st === "req" ? ["warn", "بانتظار السعر"] : STL[po.st] || ["", po.st], w = el("span", "stw"); w.append(el("b", "", ton2(po.ton)), " ", el("small", "", "طن"));
+      const ref = el("bdi", "stref", po.ref); ref.dir = "ltr"; const tt = el("span", "stt"); tt.append(ref, el("b", "", L2(po, "ar"))); if (buy || !pick) tt.append(el("small", "muted", LANG === "en" ? po.matE : po.matT));
+      const sx = po.hold && po.st !== "approved" ? ["bad", "معلّق"] : buy && po.st === "req" ? ["warn", "بانتظار السعر"] : STL[po.st] || ["", po.st], w = el("span", "stw"); if (gen) w.append(el("b", "", LANG === "en" ? po.sumEn : po.sum)); else w.append(el("b", "", ton2(po.ton)), " ", el("small", "", "طن"));
       sm.append(tt, w, el("span", "pill " + sx[0], sx[1])); d.append(sm);
       const bd = el("div", "stbd");
       if (po.hold) bd.append(el("div", "banner bad", L2(po.hold, "ar")));
+      if (po.x) { const q = el("div", "banner warn"); q.append(el("b", "", "زيادة على " + po.xof + (po.x.pct !== null ? " (" + po.x.pct + "%)" : "")), el("br"), el("span", "", po.x.cause), document.createTextNode(": " + po.x.why)); if (po.x.value) q.append(el("br"), el("span", "", "القيمة قبل الضريبة بالسعر الحالي " + fmt2(po.x.value))); q.append(el("br"), el("span", "", po.x.ok ? "اعتمدها " + po.x.ok : "طلبها " + po.x.name)); bd.append(q); }
       if (po.req) { const q = el("p", "strq"); q.append("طلبه " + po.req.name + "، أول دفعة في الموقع " + dmy(po.req.date)); bd.append(q); if (po.req.note) bd.append(el("p", "strq", po.req.note)); }
       if (po.rej) bd.append(el("div", "banner bad", "أُرجع السعر: " + po.rej));
+      if (gen && po.net) { const kv = el("div", "kv stkv"); kv.append(el("span", "", "المورد"), el("b", "", po.supplier), el("span", "", "الإجمالي شامل الضريبة"), el("b", "", fmt2(po.net * 1.15))); bd.append(kv); }
       if (po.rate) { const kv = el("div", "kv stkv"); kv.append(el("span", "", "المورد"), el("b", "", po.supplier), el("span", "", "سعر الطن قبل الضريبة"), el("b", po.over ? "wv" : "", fmt2(po.rate)), el("span", "", "الإجمالي شامل الضريبة"), el("b", "", fmt2(po.net * 1.15))); bd.append(kv); if (po.over) bd.append(el("div", "banner warn", "السعر أعلى من المستهدف في ملف التكاليف")); }
       const pa = btns(po.row); if (pa) bd.append(pa);
       if (po.pdf) bd.append(ebtn("أمر الشراء PDF", () => {}, "sbtn ebtn stpdf")), bd.lastChild.onclick = (e) => openDoc({ open: { t: "spo", id: po.pdf } }, e.currentTarget);
       for (const x of po.dl) {
         const c = el("article", "stdl"), h = el("header"), q = SDL[x.st] || ["", x.st], ttl = el("div", "grow"); ttl.append(el("b", "", L2(x, "ar")), el("span", "", LANG === "en" ? x.ar : x.en)); ttl.lastChild.lang = LANG === "en" ? "ar" : "en"; ttl.lastChild.dir = LANG === "en" ? "rtl" : "ltr";
-        const wt = el("div", "stwt"); wt.append(el("b", "", ton2(x.ton)), el("small", "", "طن")); h.append(el("span", "stnn", String(x.n)), ttl, wt); c.append(h);
-        const t = el("table", "sttb"), hr = el("tr"), showR = x.lines.some((l) => l.rcv !== null) && !["open", "draft", "hold"].includes(x.st); for (const z of ["القطر", "الطول", "العدد", ...(showR ? ["وصل"] : []), "الوزن"]) { const th = el("th", "", z); th.scope = "col"; hr.append(th); } t.append(hr);
+        const wt = el("div", "stwt"); if (gen) wt.append(el("b", "stws", LANG === "en" ? x.sumEn : x.sum)); else wt.append(el("b", "", ton2(x.ton)), el("small", "", "طن")); h.append(el("span", "stnn", String(x.k)), ttl, wt); c.append(h);
+        const t = el("table", "sttb"), hr = el("tr"), showR = x.lines.some((l) => l.rcv !== null) && !["open", "draft", "hold"].includes(x.st); for (const z of gen ? ["الصنف", "الكمية", ...(showR ? ["وصل"] : []), ...(x.lines.some((l) => l.rate) ? ["سعر الوحدة"] : [])] : ["القطر", "الطول", "العدد", ...(showR ? ["وصل"] : []), "الوزن"]) { const th = el("th", "", z); th.scope = "col"; hr.append(th); } t.append(hr);
         const cell = (v, u, cls) => { const td = el("td", cls || ""), b = el("bdi", "", v); b.dir = "ltr"; td.append(b, " ", el("small", "", u)); return td; };
-        for (const l of x.lines) { const u = l.u === "sheet" ? "لوح" : "سيخ", tr = el("tr"); tr.append(cell("Ø" + l.d, "مم", "std"), cell(String(l.len), "م"), cell(l.qty.toLocaleString("en-US"), u), ...(showR ? [cell(String(l.rcv || 0), u, (l.rcv || 0) < l.qty ? "stlow" : "stok")] : []), cell(ton2(l.ton), "طن")); t.append(tr); }
+        if (gen) for (const l of x.lines) { const tr = el("tr"), a = el("td", "sti"), u = LANG === "en" ? l.uEn : l.u, sp = LANG === "en" ? l.specEn || l.spec : l.spec; a.append(el("b", "", L2(l, "ar"))); if (sp) a.append(el("small", "", sp)); if (l.est) a.append(el("span", "pill warn", "تقديري")); tr.append(a, cell(qf(l.qty), u), ...(showR ? [cell(qf(l.rcv), u, (l.rcv || 0) < l.qty ? "stlow" : "stok")] : []), ...(l.rate ? [cell(fmt2(l.rate), "")] : [])); t.append(tr); }
+        else for (const l of x.lines) { const u = l.u === "sheet" ? "لوح" : "سيخ", tr = el("tr"); tr.append(cell("Ø" + l.d, "مم", "std"), cell(String(l.len), "م"), cell(l.qty.toLocaleString("en-US"), u), ...(showR ? [cell(String(l.rcv || 0), u, (l.rcv || 0) < l.qty ? "stlow" : "stok")] : []), cell(ton2(l.ton), "طن")); t.append(tr); }
         c.append(t);
         const ft = el("div", "stft"), pills = el("div", "tags"); pills.append(el("span", "pill " + q[0], q[1])); if (x.date) pills.append(el("span", "pill" + (x.late ? " bad" : ""), (x.late ? "متأخرة، موعدها " : "الموعد ") + dmy(x.date))); ft.append(pills);
         if (x.st === "open" || x.st === "draft" || x.st === "hold") ft.append(el("p", "", x.wait ? "بعد وصول الدفعة " + x.wait : L2(x, "gate")));
         if (x.note || x.noteEn) ft.append(el("p", "stno", L2(x, "note")));
         if ((x.grn || []).length) { const g = el("p"); g.append("محضر الاستلام ", ...x.grn.flatMap((n, i) => { const b = el("bdi", "ref", n); b.dir = "ltr"; return i ? [" · ", b] : [b]; })); ft.append(g); }
+        if (x.off) ft.append(el("p", "", "أُلغيت: " + x.off));
         if (x.short) ft.append(el("p", "", "أُغلقت على المستلم: " + x.short));
-        if (x.inv) { const g = el("p"); g.append("الفاتورة ", el("bdi", "", x.inv.no), " · " + ton2(x.inv.ton) + " طن · " + fmt2(x.inv.amount)); ft.append(g); for (const y of x.inv.why) ft.append(el("div", "banner bad", y)); }
+        if (x.inv) { const g = el("p"); g.append("الفاتورة ", el("bdi", "", x.inv.no), (gen ? " · " : " · " + ton2(x.inv.ton) + " طن · ") + fmt2(x.inv.amount)); ft.append(g); for (const y of x.inv.why) ft.append(el("div", "banner bad", y)); }
         c.append(ft); const da = btns(x.row); if (da) c.append(da); bd.append(c);
       }
       d.append(bd); box.append(d);
@@ -8233,7 +8327,7 @@ function myProjects(m) {
   if (p) {
     const back = el("button", "back", "→ مشاريعي"); back.type = "button"; back.onclick = () => { rec = null; draw(); }; m.append(back);
     const tf = document.createDocumentFragment(); if (p.code) tf.append(el("span", "pcode", p.code)); tf.append(document.createTextNode(p.name)); m.append(page("م", tf, "", "var(--acc6)"));
-    const T = [["ov", "نظرة عامة"], ...(steelOf(p.id) ? [["steel", "الحديد"]] : [])]; if (!T.some((x) => x[0] === recTab)) recTab = "ov";
+    const T = [["ov", "نظرة عامة"], ...(steelOf(p.id) || matCan(p.id) ? [["steel", "المواد"]] : [])]; if (!T.some((x) => x[0] === recTab)) recTab = "ov";
     const st = el("div", "sub-tabs"), panel = el("div", "panel");
     for (const [k, t] of T) { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-current", String(recTab === k)); b.onclick = () => { recTab = k; draw(); }; st.append(b); }
     m.append(st, panel); if (recTab === "steel") steelView(panel, "proj", p.id); else cprojBody(p, false, panel);
@@ -8243,7 +8337,7 @@ function myProjects(m) {
   const g = el("div", "grid");
   for (const x of [...all].sort((a, b) => String(a.code).localeCompare(String(b.code)))) {
     const c = cprojCard(x, false), pl = steelOf(x.id); c.onclick = () => { rec = x.id; recTab = pl ? "steel" : "ov"; draw(); window.scrollTo(0, 0); };
-    if (pl) { const n = pl.pos.reduce((t, po) => t + po.dl.filter((d) => (d.row.acts || []).some((a) => a === "recv" || (a === "call" && !d.date))).length, 0) || (pl.pos.some((po) => po.st !== "draft" && po.st !== "approved") ? 0 : pl.pos.some((po) => (po.row.acts || []).includes("request")) ? 1 : 0); const tg = el("div", "tags"); tg.append(el("span", "pill eng", "الحديد: وصل " + ton2(pl.got) + " من " + ton2(pl.total) + " طن")); if (n) tg.append(el("span", "pill warn", "عليك " + n)); c.append(tg); }
+    if (pl && pl.pos.length) { const n = pl.pos.reduce((t, po) => t + po.dl.filter((d) => (d.row.acts || []).some((a) => ["recv", "recv2", "call"].includes(a))).length, 0) || (pl.pos.some((po) => po.st !== "draft" && po.st !== "approved") ? 0 : pl.pos.some((po) => (po.row.acts || []).includes("request")) ? 1 : 0); const tg = el("div", "tags"); if (pl.total) tg.append(el("span", "pill eng", "الحديد: وصل " + ton2(pl.got) + " من " + ton2(pl.total) + " طن")); if (n) tg.append(el("span", "pill warn", "عليك " + n)); c.append(tg); }
     g.append(c);
   }
   m.append(g);
@@ -8463,7 +8557,7 @@ function record(m) {
     ...((() => { const a = AUD && AUD.P[p.name]; if (!a || !a.contract) return []; return a.unknown ? [{ label: "الربح المتوقع", value: "—", sub: "حدّث المراحل والمصروف", f: "in" }] : [{ label: "الربح المتوقع", value: acc(a.profit), neg: a.profit < 0, sub: (Math.round(a.margin * 1000) / 10) + "% · الإنجاز " + Math.round(a.prog * 100) + "%", f: "in", flag: a.est ? ["warn", "تقديري — راجع المراحل والمصروف"] : a.margin < 0 ? ["bad", "خاسر"] : a.margin < 0.10 ? ["warn", "أقل من 10%"] : null }]; })())]));
   const st = el("div", "sub-tabs"), panel = el("div", "panel");
   const T = [["ov", "نظرة عامة"], ["inst", "الدفعات", p.contracts.reduce((t, k) => t + k.inst.length, 0)], ["exp", "المصروف", p.exp.length], ["subs", "مقاولو الباطن", subsOf(p).who.length], ["docs", "المستندات", (p.docs || []).length], ["notes", "ملاحظات التدقيق"]];
-  if (sec("steel") && (steelOf(p.id) || (p.kind === "str" && (sec("steel").data.add || []).includes("import")))) T.splice(1, 0, ["steel", "الحديد"]); else if (recTab === "steel") recTab = "ov";
+  if (steelOf(p.id) || matCan(p.id)) T.splice(1, 0, ["steel", "المواد"]); else if (recTab === "steel") recTab = "ov";
   for (const [k, t, n] of T) { const b = el("button", "", t + (n !== undefined ? " (" + n + ")" : "")); b.type = "button"; b.setAttribute("aria-current", String(recTab === k)); b.onclick = () => { recTab = k; draw(); }; st.append(b); }
   m.append(st, panel);
   if (recTab === "ov") overview(p, panel);
