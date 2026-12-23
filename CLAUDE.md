@@ -412,3 +412,8 @@ Known good totals (2026-11-09): contracts 14,259,433.75 · collected 7,751,477.4
 - `store/index.html` = taaa.sa/store («مواد»), built on the price page's shell (same head, header, footer, ticker); talks to the bot's
   `…/bird-webhook/shop` (catalog / order / view). The business now belongs to Rent a Tool — open changes and decisions are in the bot
   repo's `HANDOFF.md` (VAT on the fee, Ali Reda as recipient, RAT payment, brand name, switching it on). Menu link «مواد» on index, price and store.
+
+## «خطة الحديد» (23 Dec 2026; server: taa-bot core/steel.ts)
+- Sub-tab of «المشتريات والمواد» (`BTABS` steel, `steelView`): figures of the plan, one `<details>` per purchase order (one open by default), one box per
+  delivery as on the printed order, buttons = the server's `row.acts` through `actForm`; prices only when the bot sent them; PDF = `openDoc` t `spo`.
+  English mode takes the plan's own English names (`L2`). Checked against the real bot code on a local server (four roles, 390 / 1280 / EN).
