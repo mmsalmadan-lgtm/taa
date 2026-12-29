@@ -440,6 +440,125 @@ footer{background:var(--navy);color:var(--on-dark);padding:var(--s-20) 0 var(--s
 @media (max-width:620px){.sheet{padding:var(--s-6)}.sheet dl{grid-template-columns:1fr;gap:var(--s-1)}.sheet dd{margin-bottom:var(--s-2)}}
 """
 
+CSS += r'''
+/* «دار» layer (owner, 30 Dec 2026: «ابغى موقعنا نفسه» dar.com) — its manner, our content: a near-black ground for the hero,
+   the dark sections and the footer, large light display type, square corners, numbered service tiles, counting figures, a wide
+   services menu. No pictures yet (owner: «بدون صور حالياً»): the hero is a drawn elevation that draws itself once. */
+:root{--ink:#0f1115;--ink-2:#191c22;--ink-line:rgb(255 255 255/.12);--fs-mega:clamp(40px,6.4vw,96px);--fs-head:clamp(28px,3.4vw,48px);--r-sm:2px;--r-md:2px;--r-lg:2px}
+.dark,.paths,footer,.hero,.hero.np{background-color:var(--ink)}
+h2.big,.split h2,.band h2,.tile h3{font-weight:400;letter-spacing:-.5px}
+.btn{border-radius:0;font-weight:500}.btn.red{background:var(--primary)}
+.btn.line{border-color:rgb(255 255 255/.4)}
+.top.solid,.top.scrolled{box-shadow:none;border-bottom:1px solid var(--line)}
+.nav a,.mm-b{font-weight:400}
+.nav .cta{border-radius:0}
+/* hero */
+.dh{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink);color:var(--on-dark);padding:0;overflow:hidden}
+.dh .wrap{position:relative;z-index:2;width:100%;padding-top:calc(84px + var(--s-12));padding-bottom:var(--s-12)}
+.dh .crumb{opacity:.6;letter-spacing:.02em}
+.dh h1{font-size:var(--fs-mega);line-height:1.08;font-weight:300;margin:0 0 var(--s-8);max-width:8.4em;letter-spacing:-1.5px}
+.dh h1 em{font-style:normal;color:var(--primary)}
+.dh .lede{font-size:var(--fs-lede);opacity:.72;max-width:34em;margin:0 0 var(--s-10)}
+.dh .elev{position:absolute;left:-2%;top:50%;transform:translateY(-40%);width:min(600px,38vw);height:auto;z-index:1;opacity:.55;pointer-events:none}
+.dh .elev *{fill:none;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.dh .elev .gr{stroke-opacity:.35}.dh .elev .dm{stroke:var(--primary);stroke-opacity:.9}
+.dh .elev text{fill:#fff;stroke:none;font-size:11px;opacity:.55;font-family:var(--f)}
+.js .dh .elev path,.js .dh .elev line,.js .dh .elev rect,.js .dh .elev polyline{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:draw 2.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dh-bottom{position:relative;z-index:2;border-top:1px solid var(--ink-line)}
+.dh-bottom .wrap{padding-top:var(--s-6);padding-bottom:var(--s-6);display:flex;justify-content:space-between;gap:var(--s-6);flex-wrap:wrap;font-size:var(--fs-sm);opacity:.7}
+.dh-bottom a{text-decoration:none}.dh-bottom a:hover{opacity:1;text-decoration:underline}
+.scroll-cue{display:inline-flex;align-items:center;gap:var(--s-2)}
+.scroll-cue i{width:1px;height:28px;background:currentColor;display:inline-block;animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:1040px){.dh .elev{width:120vw;left:-10vw;top:auto;bottom:30%;transform:none;opacity:.22}}
+@media (max-width:720px){.dh{min-height:88vh;min-height:88svh}.dh h1{letter-spacing:-.5px}}
+/* figures that count */
+.figs{background:var(--ink);color:var(--on-dark);padding:var(--s-20) 0}
+.figs .lab{font-size:var(--fs-sm);opacity:.6;margin:0 0 var(--s-10)}
+.figs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink-line)}
+.figs li{padding:var(--s-8) var(--s-6) 0;border-inline-start:1px solid var(--ink-line)}.figs li:first-child{border-inline-start:0;padding-inline-start:0}
+.figs b{display:block;font-size:clamp(48px,6vw,88px);font-weight:300;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.figs b small{font-size:.35em;letter-spacing:0;margin-inline-start:var(--s-1);opacity:.6}
+.figs span{display:block;margin-top:var(--s-4);opacity:.7;font-size:var(--fs-body)}
+.figs .src{margin:var(--s-10) 0 0;font-size:var(--fs-sm);opacity:.5}
+@media (max-width:900px){.figs ul{grid-template-columns:1fr 1fr;row-gap:var(--s-10)}.figs li:nth-child(3){border-inline-start:0;padding-inline-start:0}}
+/* numbered services */
+.secs{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(260px,auto);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sec{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-8);padding:var(--s-8);background:var(--surface);text-decoration:none;transition:background .25s,color .25s}
+.sec.big{grid-row:span 2;background:var(--ink);color:var(--on-dark)}
+.sec small{font-size:var(--fs-sm);font-variant-numeric:tabular-nums;opacity:.6}
+.sec h3{font-size:clamp(24px,2.4vw,36px);font-weight:400;line-height:1.2;margin:0 0 var(--s-2)}
+.sec.big h3{font-size:clamp(32px,3.6vw,56px);font-weight:300}
+.sec p{margin:0;opacity:.72;max-width:26em}
+.sec .go{display:inline-flex;width:48px;height:48px;border:1px solid currentColor;align-items:center;justify-content:center;opacity:.5;transition:opacity .2s,background .2s,color .2s}
+.sec .go svg{width:20px;height:20px}
+.sec:hover{background:var(--ink-2);color:var(--on-dark)}.sec:hover .go{opacity:1;background:var(--primary);border-color:var(--primary);color:#fff}
+.sec svg.ic{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.8}
+@media (max-width:900px){.secs{grid-template-columns:1fr 1fr}.sec.big{grid-column:1/-1;grid-row:auto;min-height:320px}}
+@media (max-width:560px){.secs{grid-template-columns:1fr}.sec{min-height:220px}}
+/* «نظامنا» — the dark feature with the phone (in place of dar's video) */
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s-16);align-items:center}
+.feat h2{font-size:var(--fs-head);font-weight:300;line-height:1.2;margin:0 0 var(--s-6)}
+.feat p{opacity:.75;margin:0 0 var(--s-6);max-width:34em}
+.feat ol{list-style:none;margin:0 0 var(--s-8);padding:0;border-top:1px solid var(--ink-line)}
+.feat ol li{display:grid;grid-template-columns:48px 1fr;gap:var(--s-4);padding:var(--s-4) 0;border-bottom:1px solid var(--ink-line)}
+.feat ol small{opacity:.5;font-variant-numeric:tabular-nums}.feat ol b{font-weight:500}.feat ol span{display:block;opacity:.65;font-size:var(--fs-sm)}
+.feat .phone{position:static;max-width:340px;justify-self:center}.feat .phone .dev{background:#000;box-shadow:0 0 0 1px var(--ink-line)}
+.feat .phone figcaption{color:var(--on-dark-2)}.feat .phone .scr{color:var(--text)}.feat .phone .hd{color:var(--on-dark)}
+@media (max-width:1040px){.feat{grid-template-columns:1fr;gap:var(--s-10)}}
+/* section label in dar's manner: a short line and a small label above the heading */
+.lab2{display:flex;align-items:center;gap:var(--s-4);font-size:var(--fs-sm);margin:0 0 var(--s-6);opacity:.7}
+.lab2::before{content:"";width:40px;height:1px;background:currentColor}
+.head2{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-8);margin-bottom:var(--s-12);flex-wrap:wrap}
+.head2 h2{font-size:var(--fs-head);font-weight:300;line-height:1.15;margin:0;max-width:16em;letter-spacing:-.5px}
+/* careers band */
+.join2{background:var(--surface-2);padding:var(--s-28) 0}
+.join2 .wrap{display:grid;grid-template-columns:1fr auto;gap:var(--s-8);align-items:end}
+.join2 h2{font-size:var(--fs-mega);font-weight:300;line-height:1.05;margin:0;letter-spacing:-1.5px}
+.join2 p{margin:var(--s-6) 0 0;color:var(--muted);max-width:34em}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:var(--primary)}
+@media (max-width:900px){.join2{padding:var(--s-20) 0}.join2 .wrap{grid-template-columns:1fr}}
+/* the wide services menu */
+.mm{position:relative;display:flex}
+.mm-b{font:inherit;font-size:var(--fs-body);color:inherit;background:none;border:0;cursor:pointer;padding:var(--s-2) var(--s-4);display:inline-flex;align-items:center;gap:var(--s-2);opacity:.92;border-radius:var(--r-sm)}
+.mm-b::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.mm-b[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.mm-b:hover,.mm-b[aria-current]{opacity:1}
+.mm-p{position:fixed;inset-inline:0;top:84px;background:var(--ink);color:var(--on-dark);border-top:1px solid var(--ink-line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s var(--ease),visibility 0s .2s}
+.mm-p::after{content:"";position:absolute;top:100%;inset-inline:0;height:100vh;background:rgb(0 0 0/.5)}
+.mm.open .mm-p{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s var(--ease)}
+.mm-in{max-width:var(--wrap);margin:0 auto;padding:var(--s-12) var(--s-8);display:grid;grid-template-columns:2.4fr 1fr;gap:var(--s-12)}
+.mm-col{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink-line)}
+.mm-i{display:grid;gap:var(--s-1);padding:var(--s-6) var(--s-6) var(--s-6) 0;border-bottom:1px solid var(--ink-line);text-decoration:none;opacity:1!important;background:none!important;border-radius:0!important}
+.mm-col .mm-i:nth-child(even){padding-inline-start:var(--s-6);border-inline-start:1px solid var(--ink-line)}
+.mm-i small{opacity:.5;font-size:var(--fs-sm)}.mm-i b{font-size:var(--fs-title);font-weight:400}.mm-i span{opacity:.6;font-size:var(--fs-sm);line-height:1.6}
+.mm-i:hover b{color:var(--primary)}
+.mm-side{border-top:1px solid var(--ink-line);padding-top:var(--s-6)}.mm-side p{opacity:.7;margin:0 0 var(--s-4)}.mm-side .more{color:var(--on-dark)}
+@media (max-width:1040px){
+ .nav{inset:84px 0 0 0;background:var(--ink);color:var(--on-dark);overflow-y:auto;padding:var(--s-4) var(--s-6) var(--s-10)}
+ .nav.open{box-shadow:none}
+ .nav a{font-size:var(--fs-title);border-color:var(--ink-line);padding:var(--s-4) 0}
+ .nav .cta{font-size:var(--fs-body)}
+ .mm{flex-direction:column}.mm-b{width:100%;justify-content:space-between;font-size:var(--fs-title);padding:var(--s-4) 0;border-bottom:1px solid var(--ink-line);border-radius:0;min-height:56px}
+ .mm-p{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;display:none;background:none}
+ .mm.open .mm-p{display:block}
+ .mm-in{padding:0;grid-template-columns:1fr;gap:0}.mm-col{grid-template-columns:1fr;border:0}
+ .nav .mm-i,.nav .mm-col .mm-i:nth-child(even){padding:var(--s-4) var(--s-4);border-inline-start:0}
+ .mm-p::after{display:none}.mm-i span{display:none}
+ .mm-side{display:none}}
+@media (min-width:1041px){.top:has(.mm.open){background:var(--ink);color:var(--on-dark);box-shadow:none;border-bottom-color:var(--ink-line)}
+ .top:has(.mm.open) .logo .lw{opacity:1}.top:has(.mm.open) .logo .ln{opacity:0}}
+.hero.np::after{background:linear-gradient(to top,var(--ink) 0%,rgb(15 17 21/.6) 100%)}
+.hero h1{font-weight:300;font-size:clamp(36px,5vw,72px);letter-spacing:-1px;line-height:1.1}
+.pkg{box-shadow:none}.pkg.hl{border-color:var(--ink)}
+/* footer in dar's manner: a big line on top */
+footer{background:var(--ink)}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-8);flex-wrap:wrap;padding-bottom:var(--s-12);margin-bottom:var(--s-12);border-bottom:1px solid var(--ink-line)}
+.ft-top p{font-size:clamp(26px,3vw,44px);font-weight:300;line-height:1.2;margin:0;max-width:18em}
+@media (prefers-reduced-motion:reduce){.js .dh .elev *{animation:none!important;stroke-dashoffset:0!important}.scroll-cue i{animation:none}}
+'''
+
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 
 NAV = [("index.html", "الرئيسية"), ("services-structure.html", "العظم"), ("services-finishing.html", "التشطيبات"),
@@ -452,10 +571,22 @@ WA = "https://wa.me/966573763445"
 ACTBAR = f'<div class="actbar" id="actbar"><a class="btn red" href="price.html">اطلب عرض سعر</a><a class="btn wa" href="{WA}" rel="noopener">واتساب</a></div>'
 
 JS = r"""
+
+(function(){document.documentElement.classList.add('js');
+var m=document.querySelector('.mm');if(m){var b=m.querySelector('.mm-b'),set=function(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')};
+b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'))});
+document.addEventListener('click',function(e){if(m.classList.contains('open')&&!e.target.closest('.mm-in,.mm-b'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+m.querySelectorAll('.mm-p a').forEach(function(a){a.addEventListener('click',function(){set(false)})})}
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ns=document.querySelectorAll('[data-n]');
+if(!rm&&ns.length&&'IntersectionObserver' in window){ns.forEach(function(el){el.textContent='0'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.n,t0=performance.now(),d=1400;
+(function f(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});
+ns.forEach(function(el){io.observe(el)})}})();
 (function(){var t=document.getElementById('top');if(!t.classList.contains('solid')){var f=function(){t.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',f,{passive:true});f()}
 var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');function s(){n.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');document.body.classList.toggle('menu-open',o)});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('#nav,.menu-btn')){e.preventDefault();e.stopPropagation();s()}},true);n.addEventListener('click',function(e){if(e.target.closest('a'))s()});addEventListener('keydown',function(e){if(e.key==='Escape')s()});
-var ab=document.getElementById('actbar'),hb=document.querySelector('.hero .btns');if(ab){document.body.classList.add('has-ab');if(hb&&'IntersectionObserver' in window)new IntersectionObserver(function(e){ab.classList.toggle('off',e[0].isIntersecting)}).observe(hb)}
+var ab=document.getElementById('actbar'),hb=document.querySelector('.hero .btns,.dh .btns');if(ab){document.body.classList.add('has-ab');if(hb&&'IntersectionObserver' in window)new IntersectionObserver(function(e){ab.classList.toggle('off',e[0].isIntersecting)}).observe(hb)}
 var fb=document.querySelectorAll('.filters button');fb.forEach(function(x){x.addEventListener('click',function(){fb.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var k=x.dataset.k;document.querySelectorAll('[data-kind]').forEach(function(c){c.hidden=!(k==='all'||c.dataset.kind.indexOf(k)>=0)})})});
 var a=document.getElementById('ask');if(a)a.addEventListener('submit',function(e){e.preventDefault();var v=function(n){var el=a.elements[n];return el?(el.value||'').trim():''};var L=['السلام عليكم، أرغب في عرض سعر.'];if(v('name'))L.push('الاسم: '+v('name'));var k=a.querySelector('input[name=kind]:checked');if(k)L.push('نوع العمل: '+k.value);if(v('loc'))L.push('الموقع: '+v('loc'));if(v('note'))L.push('ملاحظات: '+v('note'));L.push('سأرفق المخططات في المحادثة.');window.open('https://wa.me/966573763445?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')});
 })();
@@ -466,13 +597,35 @@ def live(html):
     html = re.sub(r'href="([a-z-]+\.html)"', lambda m: f'href="{URL.get(m.group(1), m.group(1))}"', html)
     return html.replace('"../assets/', '"/assets/').replace('"../cr-logo.png"', '"/cr-logo.png"').replace('"../vat-logo.png"', '"/vat-logo.png"')
 
-def nav_html(current=None, wa=False):
+MEGA_KEYS = ("services-structure.html", "services-finishing.html", "/store/")
+def mega_html(current=None):
+    """«خدماتنا»: one button opening a wide panel (owner, 30 Dec 2026: the dar.com look — a big menu with the sections)."""
+    on = " aria-current=page" if current in MEGA_KEYS else ""
+    item = lambda h, n, t, d: (f'<a class="mm-i" href="{h}"{" aria-current=page" if h == current else ""}><small>{n}</small>'
+                               f'<b>{t}</b><span>{d}</span></a>')
+    return (f'<div class="mm"><button class="mm-b" type="button" aria-expanded="false" aria-controls="mm-p"{on}>خدماتنا</button>'
+            f'<div class="mm-p" id="mm-p"><div class="mm-in">'
+            f'<div class="mm-col">{item("services-structure.html","01","أعمال العظم","ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.")}'
+            f'{item("services-finishing.html","02","أعمال التشطيبات","خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.")}'
+            f'{item("/store/","03","مواد البناء","اطلب المواد من موردين معتمدين، بالسعر المنشور.")}'
+            f'{item("price.html","04","اطلب عرض سعر","أرسل مخططاتك، ويصلك السعر خلال يوم عمل.")}</div>'
+            f'<div class="mm-side"><p>مقاول عام لأعمال العظم والتشطيبات للفلل والمباني السكنية في المنطقة الشرقية.</p>'
+            f'<a class="more" href="{WA}" rel="noopener">واتساب المبيعات {ARROW}</a></div>'
+            f'</div></div></div>')
+
+def nav_html(current=None, wa=False, mega=False):
+    nav = NAV
+    if mega:
+        nav = [n for n in NAV if n[0] not in MEGA_KEYS]
+        links = "".join((f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' + (mega_html(current) if h == "index.html" else "")) for h, t in nav)
+        if wa: links += f'<a class="wa" href="{WA}" rel="noopener">واتساب المبيعات</a>'
+        return links + '<a class="cta" href="price.html">اطلب عرض سعر</a>'
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
     if wa: links += f'<a class="wa" href="{WA}" rel="noopener">واتساب المبيعات</a>'
     return links + '<a class="cta" href="price.html">اطلب عرض سعر</a>'
 
 def page(fname, title, desc, body, hero=True, current=None, extra=""):
-    navlinks = nav_html(current, wa=True)
+    navlinks = nav_html(current, wa=True, mega=True)
     url = SITE + URL.get(fname, "/")
     meta = ('<meta name="robots" content="noindex, nofollow">' if not LIVE or fname == "404.html" else
             f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_SA">\n'
@@ -492,7 +645,7 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
 {meta}
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#1d2533">
+<meta name="theme-color" content="#0f1115">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -518,6 +671,7 @@ def page(fname, title, desc, body, hero=True, current=None, extra=""):
 
 FOOTER = """<footer>
   <div class="wrap">
+    <div class="ft-top"><p>عندك مخططات؟ أرسلها ونعطيك سعراً مبنياً عليها.</p><a class="btn red" href="price.html">اطلب عرض سعر</a></div>
     <div class="ft">
       <div>
         <img class="ft-logo" src="../assets/logo-white.png" alt="مؤسسة طاء الرائدة" width="111" height="76">
@@ -609,78 +763,103 @@ HOME_PROJECTS = "" if LIVE else f"""<section class="grey">
   </div>
 </section>
 """
+# A drawn villa elevation (our own drawing, no real project): the hero's picture until real photos exist. Each stroke draws once (CSS
+# «draw»); under reduced motion it is simply there.
+ELEV = """<svg class="elev" viewBox="0 0 860 420" aria-hidden="true" focusable="false">
+  <line class="gr" x1="0" y1="380" x2="860" y2="380" style="--len:860"/>
+  <line class="gr" x1="40" y1="396" x2="820" y2="396" style="--len:780;--d:.2s"/>
+  <rect x="120" y="240" width="560" height="140" style="--len:1400;--d:.2s"/>
+  <rect x="120" y="110" width="560" height="130" style="--len:1400;--d:.5s"/>
+  <polyline points="100,110 700,110" style="--len:600;--d:.7s"/>
+  <polyline points="100,240 700,240" style="--len:600;--d:.6s"/>
+  <rect x="380" y="62" width="300" height="48" style="--len:700;--d:.9s"/>
+  <line x1="120" y1="94" x2="380" y2="94" style="--len:260;--d:1s"/>
+  <line x1="120" y1="94" x2="120" y2="110" style="--len:16;--d:1s"/>
+  <rect x="160" y="280" width="90" height="70" style="--len:320;--d:1.1s"/>
+  <rect x="290" y="280" width="70" height="100" style="--len:340;--d:1.2s"/>
+  <rect x="400" y="280" width="120" height="70" style="--len:380;--d:1.3s"/>
+  <rect x="560" y="280" width="90" height="70" style="--len:320;--d:1.4s"/>
+  <rect x="160" y="150" width="90" height="62" style="--len:304;--d:1.5s"/>
+  <rect x="290" y="150" width="70" height="62" style="--len:264;--d:1.6s"/>
+  <rect x="400" y="150" width="120" height="62" style="--len:364;--d:1.7s"/>
+  <rect x="560" y="150" width="90" height="62" style="--len:304;--d:1.8s"/>
+  <line x1="290" y1="330" x2="360" y2="330" style="--len:70;--d:1.3s"/>
+  <line class="dm" x1="120" y1="410" x2="680" y2="410" style="--len:560;--d:1.9s"/>
+  <line class="dm" x1="120" y1="404" x2="120" y2="416" style="--len:12;--d:1.9s"/>
+  <line class="dm" x1="680" y1="404" x2="680" y2="416" style="--len:12;--d:1.9s"/>
+  <line class="dm" x1="720" y1="110" x2="720" y2="380" style="--len:270;--d:2s"/>
+  <line class="dm" x1="714" y1="110" x2="726" y2="110" style="--len:12;--d:2s"/>
+  <line class="dm" x1="714" y1="240" x2="726" y2="240" style="--len:12;--d:2s"/>
+  <line class="dm" x1="714" y1="380" x2="726" y2="380" style="--len:12;--d:2s"/>
+  <text x="400" y="430" text-anchor="middle">الواجهة الأمامية</text>
+</svg>"""
+NUM = lambda n: f'<b data-n="{n}">{n}</b>'
 home = f"""
-<section class="hero" style="padding:0" aria-labelledby="h1">
-  {photo("hero","hero.svg","فيلا سكنية من تنفيذ المؤسسة")}
+<section class="dh" aria-labelledby="h1">
+  {ELEV}
   <div class="wrap">
     <p class="crumb">مقاول عام · المنطقة الشرقية</p>
-    <h1 id="h1">نبني بيتك كما رُسم، مرحلةً مرحلة.</h1>
+    <h1 id="h1">نبني بيتك كما رُسم، <em>مرحلةً مرحلة.</em></h1>
     <p class="lede">أعمال العظم والتشطيبات للفلل والمباني السكنية، وفق المخططات المعتمدة وتحت رقابة الاستشاري.</p>
-    <div class="btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a>{'<a class="btn line" href="https://wa.me/966573763445">واتساب المبيعات</a>' if LIVE else '<a class="btn line" href="projects.html">شاهد مشاريعنا</a>'}</div>
-    {ASSURE}
+    <div class="btns hero-btns"><a class="btn red" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn line" href="#services">اكتشف خدماتنا</a></div>
+  </div>
+  <div class="dh-bottom"><div class="wrap"><span class="scroll-cue"><i aria-hidden="true"></i>{ASSURE.replace('<p class="assure">','').replace('</p>','')}</span><a href="{WA}" rel="noopener">واتساب المبيعات <span class="ltr">0573763445</span></a></div></div>
+</section>
+
+<section class="figs" aria-label="أرقامنا">
+  <div class="wrap">
+    <p class="lab2">أرقامنا</p>
+    <ul class="rv">
+      <li>{NUM(37)}<span>مشروعاً منذ 2024</span></li>
+      <li>{NUM(18)}<span>مشروع عظم</span></li>
+      <li>{NUM(19)}<span>مشروع تشطيبات</span></li>
+      <li><b data-n="10">10</b><span>سنوات ضمان على الهيكل الإنشائي</span></li>
+    </ul>
+    <p class="src">حتى ديسمبر 2026.</p>
   </div>
 </section>
-<div class="paths" aria-label="من أين تبدأ؟">
-  <div class="wrap">
-    <h2>من أين تبدأ؟</h2>
-    <a class="path" href="services-structure.html"><b>أرض أريد بناءها {ARROW}</b><span>أعمال العظم كاملة، من تجهيز الأرض إلى سترة السطح والسور.</span></a>
-    <a class="path" href="services-finishing.html"><b>مبنى عظم أريد تشطيبه {ARROW}</b><span>خمس باقات تشمل المواد، أو المصنعية فقط، أو بنود محددة.</span></a>
-    <a class="path" href="join.html"><b>أنا مقاول باطن أو مورد {ARROW}</b><span>نعمل مع فرق وموردين ملتزمين بالمواعيد والجودة.</span></a>
-  </div>
-</div>
 
-<section>
+<section id="services">
   <div class="wrap">
-    <div class="split rv">
-      {photo("about","structure.svg","هيكل خرساني أثناء التنفيذ")}
-      <div>
-        <p class="eyebrow">عن المؤسسة</p>
-        <h2>نُسعِّر من المخططات المعتمدة، وننفّذ ما فيها كما هو.</h2>
-        <p>ويصلك من الموقع كل يوم تقرير: من حضر، وما أُنجز، وصور نهاية اليوم، وما ينتظر الاعتماد قبل الخطوة التالية.</p>
-        <a class="more" href="about.html">تعرّف علينا {ARROW}</a>
-      </div>
-      {SHEET if LIVE else ""}
+    <div class="head2 rv"><div><p class="lab2">خدماتنا</p><h2>العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
+    <div class="secs rv">
+      <a class="sec big" href="services-structure.html"><small>01</small><div><h3>أعمال العظم</h3><p>من الحفر إلى سترة السطح والسور، شاملةً سباكة وكهرباء العظم والطابوق المعزول. ثلاث باقات، والجودة واحدة.</p></div><span class="go">{ARROW}</span></a>
+      <a class="sec" href="services-finishing.html"><small>02</small><div><h3>أعمال التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p></div><span class="go">{ARROW}</span></a>
+      <a class="sec" href="/store/"><small>03</small><div><h3>مواد البناء</h3><p>اطلب المواد من موردين معتمدين، بالسعر المنشور.</p></div><span class="go">{ARROW}</span></a>
+      <a class="sec" href="price.html"><small>04</small><div><h3>عرض سعر</h3><p>أرسل مخططاتك، ويصلك السعر خلال يوم عمل.</p></div><span class="go">{ARROW}</span></a>
+      <a class="sec" href="join.html"><small>05</small><div><h3>للموردين والموظفين</h3><p>نعمل مع من يلتزم بالمواعيد والجودة.</p></div><span class="go">{ARROW}</span></a>
     </div>
   </div>
 </section>
 
-<section class="grey">
-  <div class="wrap">
-    <div class="head rv"><div><h2 class="big">مرحلةً مرحلة، ولا خرسانة قبل الاعتماد.</h2></div><p><b class="work">{WORK}</b> النقاط الحمراء نقاط توقف: لا ننتقل إلى المرحلة التالية قبل اعتمادها.</p></div>
-    {RAIL}
-    <a class="more stages-more" href="services-structure.html">تفاصيل كل مرحلة {ARROW}</a>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head c rv"><div><p class="eyebrow">خدماتنا</p><h2 class="big">العظم والتشطيبات، تحت إدارة واحدة.</h2></div></div>
-    <div class="tiles">
-      <a class="tile rv" href="services-structure.html">{photo("structure","rebar.svg","حديد سقف قبل الصب")}<div class="in"><h3>أعمال العظم</h3><p>ثلاث باقات، من التنفيذ والإدارة إلى تجهيز الأرض والتوريد كاملاً.</p><span class="more">تفاصيل الباقات {ARROW}</span></div></a>
-      <a class="tile rv" href="services-finishing.html">{photo("finishing","finishing.svg","تشطيب داخلي")}<div class="in"><h3>أعمال التشطيبات</h3><p>خمس باقات بالمواد، أو المصنعية فقط، أو بنود محددة.</p><span class="more">باقات التشطيب {ARROW}</span></div></a>
+<section class="dark">
+  <div class="wrap feat">
+    <div class="rv">
+      <p class="lab2">نظامنا</p>
+      <h2>كل مرحلة مسجّلة، بالصور، وبمن اعتمدها ومتى.</h2>
+      <p>يصلك من الموقع كل يوم تقرير: من حضر، وما أُنجز، وما ينتظر الاعتماد. ولا يُغطّى أي عمل قبل فحصه واعتماده.</p>
+      <ol>
+        <li><small>01</small><div><b>إذن بدء العمل</b><span>المخطط المعتمد وآخر نسخة منه، والمواد، وجاهزية الموقع والسلامة.</span></div></li>
+        <li><small>02</small><div><b>الفحص قبل التغطية</b><span>يفحصه مهندس الموقع ويصوّره، ثم يعتمده الاستشاري ومفتش التأمين.</span></div></li>
+        <li><small>03</small><div><b>لكل ملاحظة مسؤول وموعد</b><span>ولا تُغلق إلا بصور الإصلاح بعد مراجعتها.</span></div></li>
+        <li><small>04</small><div><b>الاستلام بالاختبار</b><span>مقاومة العزل، وضغط خطوط التغذية، والغمر بالماء 48 ساعة.</span></div></li>
+      </ol>
+      <a class="more" style="color:var(--on-dark)" href="about.html">تعرّف علينا {ARROW}</a>
     </div>
-  </div>
-</section>
-
-{HOME_PROJECTS}
-<section class="grey">
-  <div class="wrap">
-    <div class="head rv"><div><p class="eyebrow">الجودة</p><h2 class="big">كيف نتحقق من الجودة.</h2></div><p>خطوات مسجّلة في نظام المشروع لكل مرحلة، بالصور، وبمن اعتمدها ومتى.</p></div>
-    <div class="qa-wrap">
-    <ol class="qa rv">
-      <li><small>قبل البدء</small><h3>إذن بدء العمل</h3><p>لا يبدأ أي بند قبل التأكد من المخطط المعتمد وآخر نسخة منه، وتوفّر المواد، وجاهزية الموقع والسلامة.</p></li>
-      <li><small>قبل التغطية</small><h3>الفحص والاعتماد</h3><p>يفحص مهندس الموقع العمل ويصوّره قبل أن يُغطّى، ثم تعتمده الجهات المطلوبة في خطة الفحص، كالاستشاري ومفتش التأمين.</p></li>
-      <li><small>عند الملاحظة</small><h3>لكل ملاحظة مسؤول وموعد</h3><p>تُسجَّل كل ملاحظة باسم المسؤول عنها وموعد إصلاحها، ولا تُغلق إلا بصور الإصلاح بعد مراجعتها.</p></li>
-      <li><small>عند التسليم</small><h3>الاستلام بالاختبار</h3><p>اختبارات قبل الاستلام، مثل مقاومة العزل في الكهرباء، وضغط خطوط التغذية في السباكة، والغمر بالماء 48 ساعة للعزل.</p></li>
-    </ol>
     {PHONE}
-    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="head rv"><div><p class="eyebrow">التزاماتنا</p><h2 class="big">قواعد لا نتنازل عنها.</h2></div><p>ثابتة في كل مشروع، مهما كانت الباقة أو السعر.</p></div>
+    <div class="head2 rv"><div><p class="lab2">مراحل العظم</p><h2>مرحلةً مرحلة، ولا خرسانة قبل الاعتماد.</h2></div><a class="more" href="services-structure.html">تفاصيل كل مرحلة {ARROW}</a></div>
+    {RAIL}
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap">
+    <div class="head2 rv"><div><p class="lab2">التزاماتنا</p><h2>قواعد لا نتنازل عنها.</h2></div></div>
     <div class="commit c3 rv">
       <div><h3>الكميات</h3><p>حصر كميات للمالك قبل كل مرحلة.</p></div>
       <div><h3>الموقع</h3><p>السور المؤقت ولوحة المشروع قبل بدء الحفر، وإسناد جوانب الحفر عند الحاجة.</p></div>
@@ -689,9 +868,9 @@ home = f"""
   </div>
 </section>
 
-<section class="grey">
+<section>
   <div class="wrap">
-    <div class="head c rv"><div><h2 class="big">قبل أن تطلب</h2></div></div>
+    <div class="head2 rv"><div><p class="lab2">أسئلة متكررة</p><h2>قبل أن تطلب</h2></div></div>
     <div class="faq rv">
       <details><summary>أبدأ بلا مخططات؟</summary><p>ابدأ طلبك الآن، وما ليس عندك من المخططات أرسله لاحقاً على واتساب، ونكمل التسعير. السعر النهائي مبني على المخططات المعتمدة.</p></details>
       <details><summary>على أي أساس يُحسب السعر؟</summary><p>على المخططات الإنشائية والمعمارية المعتمدة لمشروعك. السعر إجمالي، ويحدد عرض السعر ما يشمله وما لا يشمله.</p></details>
@@ -701,7 +880,12 @@ home = f"""
   </div>
 </section>
 
-<div class="band"><div class="wrap"><div><h2>عندك مخططات جاهزة؟ أرسلها ونعطيك سعراً مبنياً عليها.</h2>{ASSURE}</div><div class="btns"><a class="btn" href="price.html">اطلب عرض سعر {ARROW}</a><a class="btn wa" href="https://wa.me/966573763445" rel="noopener">واتساب</a></div></div></div>
+<section class="join2">
+  <div class="wrap">
+    <div class="rv"><p class="lab2">اعمل معنا</p><h2>انضم إلى فريقنا.</h2><p>موردون وموظفون. نعمل مع من يلتزم بالمواعيد والجودة.</p></div>
+    <a class="btn ink" href="join.html">انضم إلينا {ARROW}</a>
+  </div>
+</section>
 """
 
 # ---------- structure ----------
@@ -1299,7 +1483,7 @@ else:
         s = open(path, encoding="utf-8").read()
         s2 = re.sub(r'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">.*?</nav>',
                     lambda m: live(f'<nav class="nav" id="nav" aria-label="القائمة الرئيسية">{nav_html(cur)}</nav>'), s, count=1, flags=re.S)
-        s2 = re.sub(r"<footer>.*?</footer>", lambda m: live(FOOTER), s2, count=1, flags=re.S)
+        s2 = re.sub(r"<footer>.*?</footer>", lambda m: live(re.sub(r'\s*<div class="ft-top">.*?</div>\n', "\n", FOOTER, count=1, flags=re.S)), s2, count=1, flags=re.S)
         canon = f'<link rel="canonical" href="{SITE}/{rel[:-len("index.html")]}">'
         if canon not in s2: s2 = s2.replace("<title>", canon + "\n<title>", 1)
         assert s2.count("<footer>") == 1 and "/#partners" not in s2, rel
